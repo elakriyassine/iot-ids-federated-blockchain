@@ -3,7 +3,7 @@
 Projet de fin d'études — Master Big Data, Intelligence Artificielle et Applications Avancées, Université Ibn Tofail
 (Kénitra), soutenu en novembre deux mille vingt-six. Auteur : Yassine EL AKRI. Encadrante : Pr. Najat RAFALIA.
 
-Projet de fin d'études. Des agents IoT entraînent ensemble un modèle de détection d'intrusions sans partager leurs
+Des agents IoT entraînent ensemble un modèle de détection d'intrusions sans partager leurs
 données (apprentissage fédéré). Ils se surveillent par un vote croisé avec confiance et exclusion, échangent par un
 système multi-agents SPADE / XMPP et scellent chaque round sur une blockchain privée Hyperledger Besu. Chaque alerte
 est expliquée (SHAP, attention), rattachée à MITRE ATT&CK et décrite dans un rapport d'incident hybride
@@ -31,17 +31,37 @@ Trois interfaces Streamlit lisent ces résultats : `demo_lab/` (console SOC en d
 
 ## Aperçu
 
-**Centre de détection** : flux de trafic, injection d'attaque et alertes.
+### Page un — Centre de détection
+
+*Centre de détection : flux, injection, trafic en direct.*
 
 ![Centre de détection](docs/images/p1_detection.png)
 
-**Explication d'une alerte** : contributions SHAP des variables.
+*Alertes et explication SHAP d'une alerte.*
 
-![Explication SHAP d'une alerte](docs/images/p1_shap.png)
+![Alertes et explication SHAP](docs/images/p1_shap.png)
 
-**Système fédéré en production** : blocs de la chaîne et vérification on-chain.
+*Rapport d'incident hybride généré par le LLM v2.*
 
-![Blocs de la chaîne](docs/images/p2_blocs.png)
+![Rapport d'incident hybride](docs/images/p1_rapport.png)
+
+### Page deux — Système fédéré
+
+*Système fédéré : pilotage, rounds, sept phases d'un round.*
+
+![Système fédéré](docs/images/p2_federe.png)
+
+*Scores du modèle global, confiance des agents, votes croisés.*
+
+![Scores, confiance et votes](docs/images/p2_confiance.png)
+
+*Réseau SPADE / Redis / Besu et preuve blockchain par round.*
+
+![Réseau et preuve blockchain](docs/images/p2_blockchain.png)
+
+*Tentative de falsification détectée.*
+
+![Falsification détectée](docs/images/p2_falsification.png)
 
 ## Résultats
 
