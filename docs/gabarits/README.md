@@ -1,5 +1,8 @@
 # Détection d'intrusions IoT par apprentissage fédéré, défense byzantine, système multi-agents et blockchain
 
+Projet de fin d'études — Master Big Data, Intelligence Artificielle et Applications Avancées, Université Ibn Tofail
+(Kénitra), soutenu en novembre deux mille vingt-six. Auteur : Yassine EL AKRI. Encadrante : Pr. Najat RAFALIA.
+
 Projet de fin d'études. Des agents IoT entraînent ensemble un modèle de détection d'intrusions sans partager leurs
 données (apprentissage fédéré). Ils se surveillent par un vote croisé avec confiance et exclusion, échangent par un
 système multi-agents SPADE / XMPP et scellent chaque round sur une blockchain privée Hyperledger Besu. Chaque alerte
@@ -25,6 +28,20 @@ est expliquée (SHAP, attention), rattachée à MITRE ATT&CK et décrite dans un
 | Explicabilité et rapport | SHAP et attention temporelle de l'alerte affichée ; table MITRE ATT&CK unique ; rapport hybride : DETECT écrit par le code, ANALYSIS / RESPOND / RECOVER rédigées par TinyLlama-1.1B + LoRA (GGUF, llama.cpp, CPU) | `src_fl/xai.py`, `src_fl/mitre.py`, `src_fl/rapports_v2.py`, `config/mitre_mapping.json`, `config/playbooks.json` |
 
 Trois interfaces Streamlit lisent ces résultats : `demo_lab/` (console SOC en deux pages), `demo_soc/` et `dashboard/`.
+
+## Aperçu
+
+**Centre de détection** : flux de trafic, injection d'attaque et alertes.
+
+![Centre de détection](docs/images/p1_detection.png)
+
+**Explication d'une alerte** : contributions SHAP des variables.
+
+![Explication SHAP d'une alerte](docs/images/p1_shap.png)
+
+**Système fédéré en production** : blocs de la chaîne et vérification on-chain.
+
+![Blocs de la chaîne](docs/images/p2_blocs.png)
 
 ## Résultats
 
@@ -72,7 +89,7 @@ F1-macro fédéré {{fed.f1_arrondi}} (accuracy {{fed.acc_arrondi}}), soit {{fed
 
 ## Technologies
 
-- **Python** : PyTorch, scikit-learn, NumPy, pandas, SHAP, Opacus (confidentialité différentielle, NB06)
+- **Python** : PyTorch, scikit-learn, NumPy, pandas, SHAP
 - **Apprentissage fédéré et multi-agents** : simulation FedAvg / FedProx, SPADE (XMPP, FIPA-ACL), Prosody, Redis,
   safetensors, signatures `eth_account` (EIP-191)
 - **Blockchain** : Hyperledger Besu (QBFT), Solidity, web3.py
@@ -104,7 +121,7 @@ tests/           tests unitaires et d'intégration (unittest)
 Développé et testé sous Windows avec Python `3.11.8`.
 
 ```powershell
-git clone <url-du-depot> C:\PFE_IOT\pfe_iot_v2
+git clone https://github.com/elakriyassine/iot-ids-federated-blockchain.git C:\PFE_IOT\pfe_iot_v2
 py -3.11 -m venv C:\PFE_IOT\env_v2
 C:\PFE_IOT\env_v2\Scripts\python.exe -m pip install -r C:\PFE_IOT\pfe_iot_v2\requirements-v2.txt
 ```
