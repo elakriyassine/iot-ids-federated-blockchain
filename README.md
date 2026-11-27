@@ -1,3 +1,4 @@
+<!-- Document généré par docs/generer_docs.py à partir de docs/gabarits/README.md : chiffres lus dans les fichiers de résultats (docs/chiffres_v2.py). Ne pas modifier à la main : modifier le gabarit puis régénérer. -->
 # Détection d'intrusions IoT par apprentissage fédéré, défense byzantine, système multi-agents et blockchain
 
 Projet de fin d'études. Des agents IoT entraînent ensemble un modèle de détection d'intrusions sans partager leurs
@@ -6,7 +7,7 @@ système multi-agents SPADE / XMPP et scellent chaque round sur une blockchain p
 est expliquée (SHAP, attention), rattachée à MITRE ATT&CK et décrite dans un rapport d'incident hybride
 (code + LLM local).
 
-## Architecture (5 couches)
+## Architecture en cinq couches
 
 ```
  CICIoT2023 ──► 1. Détection ──► 2. Apprentissage fédéré ──► 3. Système multi-agents ──► 4. Blockchain
@@ -18,19 +19,20 @@ est expliquée (SHAP, attention), rattachée à MITRE ATT&CK et décrite dans un
 
 | Couche | Rôle | Code principal |
 |---|---|---|
-| 1. Détection | Fenêtres de 15 flux consécutifs, 39 variables, 34 classes ; modèle MSCNN-BiLSTM-Attention (229 603 paramètres) | `notebooks/00`–`04`, `src_fl/modele.py` |
-| 2. Apprentissage fédéré et défense byzantine | FedAvg+TL sur 5 agents (ESP32, RPi_Zero, RPi_3, Jetson_Nano, Gateway) ; vote croisé, consensus à la majorité relative, confiance et exclusion | `notebooks/05`, `07_byzantine_v2`, `src_fl/simulation.py`, `src_fl/defenses.py`, `src_fl/attaques.py` |
-| 3. Système multi-agents | 5 agents IoT et 1 agrégateur SPADE ; messages FIPA-ACL sur XMPP (TLS vérifié), signés EIP-191 ; poids en safetensors via Redis protégé | `docker/fl_v2/`, `docker/docker-compose-fix3.yml` |
-| 4. Blockchain | Hyperledger Besu, consensus QBFT, 4 validateurs ; le contrat enregistre hash des mises à jour, votes, consensus, confiance, hash du modèle global et racine de Merkle de chaque round | `docker/besu/contracts/FLTrustRegistry.sol`, `docker/besu/` |
-| 5. Explicabilité et rapport | SHAP et attention temporelle de l'alerte affichée ; table MITRE ATT&CK unique ; rapport hybride : DETECT écrit par le code, ANALYSIS / RESPOND / RECOVER rédigées par TinyLlama-1.1B + LoRA (GGUF, llama.cpp, CPU) | `src_fl/xai.py`, `src_fl/mitre.py`, `src_fl/rapports_v2.py`, `config/mitre_mapping.json`, `config/playbooks.json` |
+| Détection | Fenêtres de 15 flux consécutifs, 39 variables, 34 classes ; modèle MSCNN-BiLSTM-Attention (229 603 paramètres) | `notebooks/00`–`04`, `src_fl/modele.py` |
+| Apprentissage fédéré et défense byzantine | FedAvg+TL sur 5 agents (ESP32, RPi_Zero, RPi_3, Jetson_Nano, Gateway) ; vote croisé, consensus à la majorité relative, confiance et exclusion | `notebooks/05`, `07_byzantine_v2`, `src_fl/simulation.py`, `src_fl/defenses.py`, `src_fl/attaques.py` |
+| Système multi-agents | 5 agents IoT et un agrégateur SPADE ; messages FIPA-ACL sur XMPP (TLS vérifié), signés EIP-191 ; poids en safetensors via Redis protégé | `docker/fl_v2/`, `docker/docker-compose-fix3.yml` |
+| Blockchain | Hyperledger Besu, consensus QBFT, 4 validateurs ; le contrat enregistre hash des mises à jour, votes, consensus, confiance, hash du modèle global et racine de Merkle de chaque round | `docker/besu/contracts/FLTrustRegistry.sol`, `docker/besu/` |
+| Explicabilité et rapport | SHAP et attention temporelle de l'alerte affichée ; table MITRE ATT&CK unique ; rapport hybride : DETECT écrit par le code, ANALYSIS / RESPOND / RECOVER rédigées par TinyLlama-1.1B + LoRA (GGUF, llama.cpp, CPU) | `src_fl/xai.py`, `src_fl/mitre.py`, `src_fl/rapports_v2.py`, `config/mitre_mapping.json`, `config/playbooks.json` |
 
-Trois interfaces Streamlit lisent ces résultats : `demo_lab/` (console SOC en 2 pages), `demo_soc/` et `dashboard/`.
+Trois interfaces Streamlit lisent ces résultats : `demo_lab/` (console SOC en deux pages), `demo_soc/` et `dashboard/`.
 
 ## Résultats
 
-Tous les chiffres sont lus dans les fichiers de résultats du dépôt.
+Tous les chiffres sont lus dans les fichiers de résultats du dépôt (`docs/chiffres_v2.py`, vérifiés par
+`docs/verifier_chiffres.py`).
 
-**Détection (modèle centralisé, jeu de test de 23 136 fenêtres)** — `results/metrics/04_main_mscnn_test_metrics.json`
+**Détection (modèle centralisé, jeu de test de 23 136 fenêtres)** — `results/metrics/04_main_mscnn_test_metrics.json`
 
 | Mesure | Valeur |
 |---|---|
@@ -48,15 +50,15 @@ F1-macro fédéré 0,792 (accuracy 94,5 %), soit 96 % du F1-macro centralisé (0
 | Scénario | FedAvg | Vote_Confiance_v2 |
 |---|---|---|
 | sans attaque | 0,7761 | 0,7775 |
-| bruit gaussien (1 attaquant) | 0,1929 | 0,7769 |
-| sign-flip (1 attaquant) | 0,1014 | 0,7491 |
-| collusion (2 attaquants) | 0,0020 | 0,7751 |
+| bruit gaussien (un attaquant) | 0,1929 | 0,7769 |
+| sign-flip (un attaquant) | 0,1014 | 0,7491 |
+| collusion (deux attaquants) | 0,0020 | 0,7751 |
 
 **Runs Docker multi-agents + Besu (3 scénarios, 10 rounds chacun)** — `results/metrics/fix3_resume.json`,
 `results/metrics/09v2_resume.json`
 
 - registres conformes à la chaîne : 3 scénarios sur 3 ; aucun message non signé accepté, aucun agent honnête exclu ;
-- collusion : les deux attaquants sont exclus au round 7 ;
+- collusion : les deux attaquants sont exclus au round R7 ;
 - vérification indépendante (NB09 v2) : 10 rounds conformes sur 10 et 3 falsifications détectées sur 3, pour chaque
   scénario ;
 - limite : dans le run Docker, l'attaquant sign-flip n'est pas détecté (effet de plateforme Windows / Linux,
@@ -71,7 +73,7 @@ F1-macro fédéré 0,792 (accuracy 94,5 %), soit 96 % du F1-macro centralisé (0
 
 ## Technologies
 
-- **Python 3.11** : PyTorch, scikit-learn, NumPy, pandas, SHAP, Opacus (confidentialité différentielle, NB06)
+- **Python** : PyTorch, scikit-learn, NumPy, pandas, SHAP, Opacus (confidentialité différentielle, NB06)
 - **Apprentissage fédéré et multi-agents** : simulation FedAvg / FedProx, SPADE (XMPP, FIPA-ACL), Prosody, Redis,
   safetensors, signatures `eth_account` (EIP-191)
 - **Blockchain** : Hyperledger Besu (QBFT), Solidity, web3.py
@@ -100,7 +102,7 @@ tests/           tests unitaires et d'intégration (unittest)
 
 ## Installation
 
-Développé et testé sous Windows 11 avec Python 3.11.8.
+Développé et testé sous Windows avec Python `3.11.8`.
 
 ```powershell
 git clone <url-du-depot> C:\PFE_IOT\pfe_iot_v2
@@ -143,12 +145,17 @@ son nom et son SHA-256 sont dans `config/llm_v2_provenance.json`. L'adaptateur e
 C:\PFE_IOT\env_v2\Scripts\python.exe -B -m unittest discover -s tests -p "test_*.py"
 C:\PFE_IOT\env_v2\Scripts\python.exe -B -m unittest discover -s demo_lab/tests
 C:\PFE_IOT\env_v2\Scripts\python.exe -B -m unittest discover -s dashboard -p "test_*.py"
+C:\PFE_IOT\env_v2\Scripts\python.exe -B docs\verifier_chiffres.py
 ```
 
 Une partie des tests a besoin des données, des modèles et des fichiers produits localement par les runs Docker
 (`data/`, `models/`, `docker/shared_v2/`, contrats déployés) : sans eux, ces tests échouent ou sont ignorés. Les tests
 d'intégration sont activés par des variables d'environnement (`FIX3_INTEGRATION=1`, `FIX3B_SMA=1`, …), décrites en
 tête de chaque fichier de test.
+
+## Licence
+
+MIT, voir [`LICENSE`](LICENSE).
 
 ## Documents
 

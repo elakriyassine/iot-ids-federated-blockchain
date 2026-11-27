@@ -127,14 +127,43 @@ def registre():
           "models/04_best_main_config.json :: len(validation_f1_macro_by_seed)")
     demo = _json("config/modele_demo.json")
     r.add("mod.sha", demo["sha256"][:16], "config/modele_demo.json :: sha256 (16 premiers caracteres)")
+    r.add("det.acc", f"{nombre(m04['test_metrics']['Accuracy'], 2)} %", f"{M}/04_main_mscnn_test_metrics.json :: test_metrics.Accuracy")
+    r.add("det.f1_pondere", nombre(m04["test_metrics"]["F1_weighted"], 3),
+          f"{M}/04_main_mscnn_test_metrics.json :: test_metrics.F1_weighted")
+    r.add("det.f1_macro", nombre(m04["test_metrics"]["F1_macro"], 4), f"{M}/04_main_mscnn_test_metrics.json :: test_metrics.F1_macro")
     # ----------------------------------------------------------------------------------------- NB05 (FL)
-    fl = _json("models/05_fl_config.json")
-    r.add("fl.rounds", nombre(fl["n_rounds"]), "models/05_fl_config.json :: n_rounds")
-    r.add("fl.config", fl["selected_config"], "models/05_fl_config.json :: selected_config")
-    r.add("fl.scenario", fl["selected_scenario"], "models/05_fl_config.json :: selected_scenario")
-    r.add("fl.f1_test", nombre(fl["federated_test_f1_macro"], 4), "models/05_fl_config.json :: federated_test_f1_macro")
-    r.add("fl.ecart", nombre(fl["gap_centralized_minus_federated_f1_macro"], 4),
-          "models/05_fl_config.json :: gap_centralized_minus_federated_f1_macro")
+    cmp05 = _csv(f"{M}/05_comparison_cent_fed.csv")
+    cent = next(x for x in cmp05 if x["Configuration"].startswith("Centralis"))
+    fed = next(x for x in cmp05 if x["Configuration"].startswith("Fédéré"))
+    if (ROOT / "models/05_fl_config.json").exists():
+        fl = _json("models/05_fl_config.json")
+        r.add("fl.rounds", nombre(fl["n_rounds"]), "models/05_fl_config.json :: n_rounds")
+        r.add("fl.config", fl["selected_config"], "models/05_fl_config.json :: selected_config")
+        r.add("fl.scenario", fl["selected_scenario"], "models/05_fl_config.json :: selected_scenario")
+        r.add("fl.f1_test", nombre(fl["federated_test_f1_macro"], 4), "models/05_fl_config.json :: federated_test_f1_macro")
+        r.add("fl.ecart", nombre(fl["gap_centralized_minus_federated_f1_macro"], 4),
+              "models/05_fl_config.json :: gap_centralized_minus_federated_f1_macro")
+    else:
+        # models/ n'est pas versionne : memes valeurs relues dans les resultats de NB05
+        config, scenario = fed["Configuration"].split(" ", 1)[1].split(" — ")
+        hist = [x for x in _csv(f"{M}/05_all_histories.csv") if x["Scenario"] == scenario and x["Config"] == config]
+        r.add("fl.rounds", nombre(max(int(x["Round"]) for x in hist)), f"{M}/05_all_histories.csv :: max(Round) ({config}, {scenario})")
+        r.add("fl.config", config, f"{M}/05_comparison_cent_fed.csv :: Configuration (ligne fédérée)")
+        r.add("fl.scenario", scenario, f"{M}/05_comparison_cent_fed.csv :: Configuration (ligne fédérée)")
+        r.add("fl.f1_test", nombre(fed["Test_F1_macro"], 4), f"{M}/05_comparison_cent_fed.csv :: Test_F1_macro (ligne fédérée)")
+        r.add("fl.ecart", nombre(fed["Gap_Centralized_Minus_FL_F1_macro"], 4),
+              f"{M}/05_comparison_cent_fed.csv :: Gap_Centralized_Minus_FL_F1_macro (ligne fédérée)")
+    src05 = f"{M}/05_comparison_cent_fed.csv"
+    r.add("fed.f1", nombre(fed["Test_F1_macro"], 4), f"{src05} :: Test_F1_macro (ligne fédérée)")
+    r.add("fed.f1_arrondi", nombre(fed["Test_F1_macro"], 3), f"{src05} :: Test_F1_macro (ligne fédérée, 3 décimales)")
+    r.add("fed.acc", f"{nombre(fed['Test_Accuracy'], 2)} %", f"{src05} :: Test_Accuracy (ligne fédérée)")
+    r.add("fed.acc_arrondi", f"{nombre(fed['Test_Accuracy'], 1)} %", f"{src05} :: Test_Accuracy (ligne fédérée, 1 décimale)")
+    r.add("fed.f1_cent", nombre(cent["Test_F1_macro"], 4), f"{src05} :: Test_F1_macro (ligne centralisée)")
+    ratio = float(fed["Test_F1_macro"]) / float(cent["Test_F1_macro"])
+    r.add("fed.ratio", nombre(ratio, 3), f"{src05} :: Test_F1_macro fédéré / Test_F1_macro centralisé")
+    r.add("fed.ratio_pct", pct(ratio, 0), f"{src05} :: Test_F1_macro fédéré / Test_F1_macro centralisé (en %)")
+    clients = {x["Client"] for x in _csv(f"{M}/05_per_client.csv")}
+    r.add("fed.agents", nombre(len(clients)), f"{M}/05_per_client.csv :: nombre de valeurs distinctes de Client")
     # ------------------------------------------------------------------------------------ NB07 v2 (byzantin)
     crit = _json(f"{M}/07v2_critere_vote_v2.json")
     r.add("b.defense", crit["defense_vote_retenue"], f"{M}/07v2_critere_vote_v2.json :: defense_vote_retenue")
@@ -150,12 +179,25 @@ def registre():
     r.add("b.k_commun", nombre(cb["attaques"]["sign_flip"]["facteur"]),
           "src_fl/config_byzantin.json :: attaques.sign_flip.facteur")
     # le mode presentation n'utilise plus de sign-flip ; la valeur citee par la section generee de l'ERRATA est
-    # relue dans le fichier tel qu'il etait au commit de reference (git show, lecture seule)
-    pres_fix4b = subprocess.run(["git", "show", f"{COMMIT_FIX4B}:demo_lab/views/presentation.py"], cwd=ROOT,
-                                capture_output=True, text=True, encoding="utf-8", check=True).stdout
-    m_k = re.search(r"^FL_K = ([0-9.]+)", pres_fix4b, re.M)
-    r.add("demo.k_presentation", nombre(float(m_k.group(1))),
-          f"demo_lab/views/presentation.py au commit FIX 4b {COMMIT_FIX4B} :: FL_K")
+    # relue dans le fichier tel qu'il etait au commit de reference (git show, lecture seule). Si ce commit est absent
+    # de l'historique : le fichier courant s'il existe, sinon la valeur deja publiee dans la section de l'ERRATA.
+    try:
+        git = subprocess.run(["git", "show", f"{COMMIT_FIX4B}:demo_lab/views/presentation.py"], cwd=ROOT,
+                             capture_output=True, text=True, encoding="utf-8")
+    except OSError:
+        git = None
+    pres = ROOT / "demo_lab/views/presentation.py"
+    if git is not None and git.returncode == 0:
+        m_k = re.search(r"^FL_K = ([0-9.]+)", git.stdout, re.M)
+        src_k = f"demo_lab/views/presentation.py au commit FIX 4b {COMMIT_FIX4B} :: FL_K"
+    elif pres.exists():
+        m_k = re.search(r"^FL_K = ([0-9.]+)", pres.read_text(encoding="utf-8"), re.M)
+        src_k = "demo_lab/views/presentation.py :: FL_K (commit de reference absent)"
+    else:
+        errata = (ROOT / "ERRATA_ET_PRECISIONS.md").read_text(encoding="utf-8")
+        m_k = re.search(r"sign-flip ×([0-9]+)", errata.split(DEBUT, 1)[1].split(FIN, 1)[0])
+        src_k = f"ERRATA_ET_PRECISIONS.md :: section generee (valeur publiee du commit {COMMIT_FIX4B}, absent de l'historique)"
+    r.add("demo.k_presentation", nombre(float(m_k.group(1))), src_k)
     cfg7 = _json(f"{M}/07v2_config.json")
     r.add("b.n_configs", nombre(cfg7["n_configurations"]), f"{M}/07v2_config.json :: n_configurations")
     r.add("b.n_graines", nombre(len(cfg7["graines"])), f"{M}/07v2_config.json :: len(graines)")

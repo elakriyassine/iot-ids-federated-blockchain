@@ -105,13 +105,14 @@ def git_state(status_out: str, ls_lab_out: str, diff_lab_rc: int, diff_others_rc
     """Accepted git states of check 1 (pure function, tested by tests/test_checker.py):
     « avant commit »     : status = ?? PROJECT_DEEP_AUDIT.md + ?? demo_lab/ ;
     « commité, propre »  : status = ?? PROJECT_DEEP_AUDIT.md only, demo_lab tracked, git diff --quiet HEAD -- demo_lab = 0.
+    The line « ?? PROJECT_DEEP_AUDIT.md » is optional: a clone without that local file is accepted the same way.
     In both states dashboard/, demo_soc/, data/… must be identical to HEAD (git diff --quiet HEAD -- … = 0).
     Anything else raises AssertionError with the reason."""
-    lines = sorted(x for x in status_out.splitlines() if x.strip())
+    lines = sorted(x for x in status_out.splitlines() if x.strip() and x != "?? PROJECT_DEEP_AUDIT.md")
     assert diff_others_rc == 0, f"dashboard / demo_soc / data… differ from HEAD (git diff rc={diff_others_rc})"
-    if lines == ["?? PROJECT_DEEP_AUDIT.md", "?? demo_lab/"]:
+    if lines == ["?? demo_lab/"]:
         return "avant commit"
-    assert lines == ["?? PROJECT_DEEP_AUDIT.md"], f"unexpected git status: {lines}"
+    assert lines == [], f"unexpected git status: {lines}"
     assert ls_lab_out.strip(), "demo_lab/ is not tracked by git"
     assert diff_lab_rc == 0, f"demo_lab/ differs from HEAD (git diff rc={diff_lab_rc})"
     return "commité, propre"
@@ -202,9 +203,12 @@ def pyc_state():
     return out
 
 
+PDA = os.path.join(PRJ, "PROJECT_DEEP_AUDIT.md")      # fichier local du poste de developpement, absent d'un clone
+
+
 def state():
     return {"dashboard": tree_sha(os.path.join(PRJ, "dashboard")), "demo_soc": tree_sha(os.path.join(PRJ, "demo_soc")),
-            "demo_lab": tree_sha(LAB), "pda": sha(os.path.join(PRJ, "PROJECT_DEEP_AUDIT.md")),
+            "demo_lab": tree_sha(LAB), "pda": sha(PDA) if os.path.isfile(PDA) else None,    # None : fichier absent
             "data": {r: sha(os.path.join(PRJ, r)) for r in DATA_WATCH}}
 
 
@@ -228,6 +232,8 @@ DATA_WATCH = ["data/processed/X_train.pkl", "data/processed/y_train.pkl", "data/
               "docker/output/run_2att_collusion_r1/verification_onchain.json"] + \
              [f"docker/output/{a}/blockchain_{a}.json" for a in ("esp32", "rpizero", "rpi3", "jetson", "gateway")]
 START, PYC_START = state(), pyc_state()
+if START["pda"] is None:
+    print("[INFO] PROJECT_DEEP_AUDIT.md absent : le contrôle de son empreinte est ignoré.", flush=True)
 
 
 def untouched():
