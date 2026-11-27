@@ -1,0 +1,19 @@
+{
+ "alerte": "B20",
+ "type": "gabarit",
+ "texte": "DETECT\n- Detected class: DOS-HTTP_FLOOD, model confidence 100.0%.\n- Decisive features (SHAP, this window): Tot sum (SHAP +0.1926, value 1.035); ack_count (SHAP +0.1918, value 1.823); rst_flag_number (SHAP +0.1409, value 0.5869); Number (SHAP +0.0796, value 0.2785); Max (SHAP +0.0736, value 1.834).\n- Temporal focus: T2 of 15 (attention).\n- ATT&CK context (not an attribution): T1499.002 - Endpoint Denial of Service: Service Exhaustion Flood (Impact).\n- FIX3 traceability: input model of the FIX3 runs (1att_bruit_gaussien_r1, 2att_collusion_r1, 1att_sign_flip_r1) Round: 1 Global model hash (prefix): 54ef99701dab6534 Ledger block hash (prefix): not available Besu anchoring: not available for this model hash\n\nRESPOND\n- Isolate or rate-limit the source of the flagged traffic and preserve the window for analysis.\n- Confirm the alert with the network team before any blocking rule is made permanent.\n\nRECOVER\n- Restore normal service once the traffic returns to its baseline and monitor for recurrence.\n- Record the alert, the evidence above and the model hash in the incident log.",
+ "controle": {
+  "conforme": true,
+  "conforme_mitre": true,
+  "ids_cites": [
+   "T1499.002"
+  ],
+  "sections": [
+   "DETECT",
+   "RESPOND",
+   "RECOVER"
+  ],
+  "motifs": []
+ },
+ "empreinte_entree": "fc22211cf2195bd66c22ea0ea951828577d321bec18dc020c94646b176c1ea07"
+}

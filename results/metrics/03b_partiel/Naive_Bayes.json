@@ -1,0 +1,50 @@
+{
+  "Modele": "Naive_Bayes",
+  "Type": "ML",
+  "Unite": "fenetre_15x39_aplatie",
+  "N_features": 585,
+  "Ponderation": "sample_weight=poids DL",
+  "Converged": null,
+  "N_iter_max": null,
+  "Fit_Warning_Count": 0,
+  "Fit_Warnings": "",
+  "Val_Accuracy": 0.7977178423236515,
+  "Val_F1_macro": 0.5039866125638421,
+  "Val_F1_weighted": 0.7883953089544359,
+  "Val_Precision_macro": 0.5371325570193592,
+  "Val_Recall_macro": 0.5663887861362427,
+  "Training_Time_s": 0.6747636999934912,
+  "Validation_Inference_Time_s": 2.204622700002801,
+  "N_train": 107956,
+  "N_val": 23136,
+  "Model_path": "models/ml_fenetres/Naive_Bayes.joblib",
+  "Model_sha256": "548ef4d96d84d1516dd6c44dca902c9bf55dfb0609f5503943d593f0cde5c4a4",
+  "Termine_le": "2026-10-24T01:22:29",
+  "signature": {
+    "modele": "Naive_Bayes",
+    "unite": "fenetre_15x39_aplatie",
+    "ponderation": "sample_weight=poids DL",
+    "parametres": {
+      "priors": null,
+      "var_smoothing": 1e-09
+    },
+    "donnees": {
+      "entrees": {
+        "data/processed/X_train.pkl": "ef1438321b7c82ad3aa55aeb160dc331916ae56e131a8e2e027e7da7a8ae1bcc",
+        "data/processed/X_val.pkl": "9fffd449f00e3dd18ec7f08a8990ca224bbad0a002eee5b483ea7072ee4bdad0",
+        "data/processed/X_test.pkl": "57a25d74693903e4abd8fe27dae21cf565dd87bd5b6127cd098cfdb4dd88d98e",
+        "data/processed/y_train.pkl": "0974178e0192678c4b79c2ec71c88644df5289ac8fee5fd42fe5161b184bbd14",
+        "data/processed/y_val.pkl": "7c029c8769194be03a63e5988fd87970c1d5ea9125fe5a5539e109fe89bff65d",
+        "data/processed/y_test.pkl": "3054b5b31f8a4abafc9fc291257a72c9b0bf6b671eda36a05686b51d68dec5af",
+        "models/class_weights_normalized.pkl": "496c4367fe462d84817a77920488dede464cf931581a9c89231eaca777ae85bd",
+        "models/feature_names.pkl": "76cce89972b9ee57cc2a1a61634841e76f0425af1084e5e5b0f7fdf0fd37b94a",
+        "models/label_encoder.pkl": "d8e579adb0703206a45b8a573de16167fc741f34e7bab9c37d5ecedfdd335f2c"
+      },
+      "essai": false,
+      "X_train": "25088e0be95d43ee77a4bbef52b8339bc1651d03b2ff1699c9f34c7047f0610b",
+      "y_train": "1cf1617f9a3f4d195827211331bac0671b1cc61d34b759ffff581e890c74ffc8",
+      "X_val": "724e741b8ee43ee3f28634f605e55a504c954511bbcaba3288221eae4029a72e",
+      "y_val": "b6fac473a6ab5ccf85548723f7c3bd2bce1505da31e0c764f2cedaddb84e6028"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "description": "Composition du flux de la page 1 (FIX 16). La console choisit seulement quelles fenetres reelles du jeu TEST elle envoie ; chaque fenetre est classee en direct par le modele de config/modele_demo.json. Rien de ce fichier n'est affiche a l'ecran.",
+ "jeu": "TEST",
+ "graine": 42,
+ "fond": {
+  "classe": "BENIGN",
+  "part_mal_classees": 0.005,
+  "note": "fenetres BENIGN que le modele classe en attaque (vrais faux positifs) ; les autres sont classees BENIGN"
+ },
+ "injection": {
+  "part_mal_classees": 0.05,
+  "bien_classees_min": 20,
+  "note": "fenetres de la cible que le modele classe dans une autre classe (vrais faux negatifs) ; une cible sans aucune fenetre mal classee n'en montre aucune ; une classe de moins de bien_classees_min fenetres bien classees est retiree du menu"
+ },
+ "cache": "demo_lab/config/fenetres_classees.json"
+}

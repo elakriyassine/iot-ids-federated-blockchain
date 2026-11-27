@@ -1,0 +1,71 @@
+{
+ "alerte": "A26",
+ "type": "llm_v2",
+ "texte": "DETECT\n- Detected class: COMMANDINJECTION, model confidence 34.7%.\n- Decisive features (SHAP, this window): HTTP (SHAP -0.0171, value -0.161); HTTPS (SHAP -0.0168, value 1.75); DNS (SHAP -0.0127, value 2.632); Number (SHAP +0.0086, value -3.605); ack_flag_number (SHAP +0.0079, value 1.605).\n- Temporal focus: T3 of 15 (attention).\n- ATT&CK context (not an attribution): T1190 - Exploit Public-Facing Application (Initial Access).\n- FIX3 traceability: input model of the FIX3 runs (1att_bruit_gaussien_r1, 2att_collusion_r1, 1att_sign_flip_r1) Round: 1 Global model hash (prefix): 54ef99701dab6534 Ledger block hash (prefix): not available Besu anchoring: not available for this model hash\n\nANALYSIS\n- HTTP (share of packets whose application protocol is HTTP): SHAP -0.0171, lowers the model confidence; window value -0.161, below the training mean. The HTTP share is low to identify a low-risk condition.\n- HTTPS (share of packets whose application protocol is HTTPS): SHAP -0.0168, lowers the model confidence; window value 1.75, above the training mean. The HTTPS share is high to identify a high-risk condition.\n- DNS (share of packets whose application protocol is DNS): SHAP -0.0127, lowers the model confidence; window value 2.632, above the training mean. The DNS share is high to identify a high-risk condition.\n- Number (number of packets in the flow): SHAP +0.0086, raises the model confidence; window value -3.605, below the training mean. The number of packets is low to identify a low-risk condition.\n- ack_flag_number (ACK flag value of the packets): SHAP +0.0079, raises the model confidence; window value 1.605, above the training mean. The ACK flag value is high to identify a high-risk condition.\n- The ATT&CK model confidence is\n\nRESPOND\n- Confirm the alert with the network team before any blocking action, because the model confidence is low.\n- Block the requests that carry the malicious input at the web entry point.\n- Review the application and server logs for executed commands or modified data.\n\nRECOVER\n- Fix the vulnerable input handling with parameterized interfaces and allow-list input validation.\n- Restore modified data or files from a known-good backup.\n- Report the incident and its timeline to the stakeholders named in the response plan.\n\nCONFIDENCE LEVEL: low: the alert is to be confirmed before any blocking action.",
+ "sections": {
+  "ANALYSIS": "- HTTP (share of packets whose application protocol is HTTP): SHAP -0.0171, lowers the model confidence; window value -0.161, below the training mean. The HTTP share is low to identify a low-risk condition.\n- HTTPS (share of packets whose application protocol is HTTPS): SHAP -0.0168, lowers the model confidence; window value 1.75, above the training mean. The HTTPS share is high to identify a high-risk condition.\n- DNS (share of packets whose application protocol is DNS): SHAP -0.0127, lowers the model confidence; window value 2.632, above the training mean. The DNS share is high to identify a high-risk condition.\n- Number (number of packets in the flow): SHAP +0.0086, raises the model confidence; window value -3.605, below the training mean. The number of packets is low to identify a low-risk condition.\n- ack_flag_number (ACK flag value of the packets): SHAP +0.0079, raises the model confidence; window value 1.605, above the training mean. The ACK flag value is high to identify a high-risk condition.\n- The ATT&CK model confidence is",
+  "RESPOND": "- Confirm the alert with the network team before any blocking action, because the model confidence is low.\n- Block the requests that carry the malicious input at the web entry point.\n- Review the application and server logs for executed commands or modified data.",
+  "RECOVER": "- Fix the vulnerable input handling with parameterized interfaces and allow-list input validation.\n- Restore modified data or files from a known-good backup.\n- Report the incident and its timeline to the stakeholders named in the response plan.\n\nCONFIDENCE LEVEL: low: the alert is to be confirmed before any blocking action."
+ },
+ "controle": {
+  "conforme": true,
+  "conforme_mitre": true,
+  "ids_cites": [
+   "T1190"
+  ],
+  "sections": [
+   "DETECT",
+   "RESPOND",
+   "RECOVER"
+  ],
+  "motifs": []
+ },
+ "empreinte_entree": "ead9019678ebf7715a923db28545eb765f8cc8ae0f58adf9139e3d1008bda34b",
+ "prompt": "<|system|>\nYou are a SOC analyst specializing in IoT security. The DETECT section of the report is written by the system from verified facts: do not rewrite it. Write only the sections ANALYSIS, RESPOND and RECOVER. Use only the supplied facts, the feature glossary and the playbook actions; copy numbers exactly as supplied; never invent hosts, indicators, tools or metrics. The MITRE ATT&CK technique, if supplied, is context for the analyst, never an attribution.</s>\n<|user|>\nNETWORK INCIDENT REPORT\n========================\nDetected Class: COMMANDINJECTION\nModel Confidence: 34.7%\nDetection Model: FL-IDS-IoT (MSCNN+BiLSTM+Attention)\nModel file SHA-256 (prefix): 2b4e31284edc653a\n\nMITRE ATT&CK Technique (context, not attribution): T1190 - Exploit Public-Facing Application\nMITRE Tactic: Initial Access\nMITRE version: MITRE ATT&CK Enterprise v19.2\n\nTOP 5 DECISIVE FEATURES (SHAP, computed on this window):\n  - HTTP (SHAP -0.0171, value -0.161)\n  - HTTPS (SHAP -0.0168, value 1.75)\n  - DNS (SHAP -0.0127, value 2.632)\n  - Number (SHAP +0.0086, value -3.605)\n  - ack_flag_number (SHAP +0.0079, value 1.605)\n\nTEMPORAL FOCUS: T3 of 15 (attention)\n\nFIX3 traceability: input model of the FIX3 runs (1att_bruit_gaussien_r1, 2att_collusion_r1, 1att_sign_flip_r1)\nRound: 1\nGlobal model hash (prefix): 54ef99701dab6534\nLedger block hash (prefix): not available\nBesu anchoring: not available for this model hash\n\nCONFIDENCE LEVEL: low: the alert is to be confirmed before any blocking action\n\nFEATURE GLOSSARY (CICIoT2023; values are standardized window means, above or below the training mean):\n  - HTTP: share of packets whose application protocol is HTTP\n  - HTTPS: share of packets whose application protocol is HTTPS\n  - DNS: share of packets whose application protocol is DNS\n  - Number: number of packets in the flow\n  - ack_flag_number: ACK flag value of the packets\n\nATTACK FAMILY: Web/injection (malicious input sent to a web application)\n\nPLAYBOOK RESPOND ACTIONS:\n  - Confirm the alert with the network team before any blocking action, because the model confidence is low.\n  - Block the requests that carry the malicious input at the web entry point.\n  - Review the application and server logs for executed commands or modified data.\n\nPLAYBOOK RECOVER ACTIONS:\n  - Fix the vulnerable input handling with parameterized interfaces and allow-list input validation.\n  - Restore modified data or files from a known-good backup.\n  - Report the incident and its timeline to the stakeholders named in the response plan.\n\nThe DETECT section is already written. Write the sections ANALYSIS, RESPOND and RECOVER.</s>\n<|assistant|>\nANALYSIS\n",
+ "params": {
+  "max_tokens": 350,
+  "temperature": 0.0,
+  "top_k": 1,
+  "top_p": 1.0,
+  "min_p": 0.0,
+  "repeat_penalty": 1.15,
+  "seed": 42
+ },
+ "etapes": [
+  {
+   "section": "ANALYSIS",
+   "jetons_prompt": 882,
+   "jetons_generes": 300,
+   "fin": "length",
+   "duree_s": 38.87
+  },
+  {
+   "section": "RESPOND",
+   "jetons_prompt": 1189,
+   "jetons_generes": 58,
+   "fin": "stop",
+   "duree_s": 3.68
+  },
+  {
+   "section": "RECOVER",
+   "jetons_prompt": 1248,
+   "jetons_generes": 78,
+   "fin": "stop",
+   "duree_s": 4.71
+  }
+ ],
+ "jetons_generes": 436,
+ "duree_s": 47.27,
+ "llm": {
+  "gguf": "tinyllama_fix4c_rev3_q8_0.gguf",
+  "gguf_sha256": "a8e29d27b7a2a27b9d00635e2192623ff4cb55d507a09883da09b51ccba5c3c9",
+  "base_model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "base_revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+  "adapter_sha256": "b2f0abbbae91882700e99db54fd6da11748f6a742d7b6b58d6cd86b4299f9391",
+  "chat_format": "zephyr",
+  "base_retenue": "tinyllama",
+  "epoque": 5,
+  "format": "Q8_0",
+  "llama_cpp_commit": "46ca246de9bb1c35269722a6240d37d9dfd79cad"
+ }
+}

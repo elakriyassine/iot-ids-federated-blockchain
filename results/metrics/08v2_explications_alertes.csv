@@ -1,0 +1,31 @@
+Alerte,Indice_TEST,Classe_predite,Classe_reelle,Score,Top5_SHAP,Pas_attention_max,Temps_SHAP_s,Temps_total_s
+A01,23135,XSS,XSS,0.341,HTTPS (+) ; Number (-) ; HTTP (-) ; AVG (+) ; Rate (+),9,9.224,9.234
+A02,16049,DNS_SPOOFING,DNS_SPOOFING,0.9872,Number (+) ; ack_flag_number (+) ; AVG (+) ; Std (+) ; ack_count (+),11,9.111,9.117
+A03,5779,DDOS-PSHACK_FLOOD,DDOS-PSHACK_FLOOD,1.0,psh_flag_number (+) ; ack_count (+) ; ack_flag_number (+) ; Max (+) ; Tot sum (+),6,8.113,8.118
+A04,22743,RECON-OSSCAN,RECON-OSSCAN,0.9979,ack_flag_number (+) ; Time_To_Live (-) ; Number (+) ; ece_flag_number (-) ; HTTPS (-),10,7.965,7.972
+A05,22732,RECON-HOSTDISCOVERY,RECON-HOSTDISCOVERY,1.0,rst_flag_number (+) ; Time_To_Live (+) ; Number (+) ; syn_flag_number (+) ; ARP (+),9,8.715,8.724
+A06,22329,MIRAI-UDPPLAIN,MIRAI-UDPPLAIN,1.0,UDP (+) ; Tot sum (+) ; Number (+) ; AVG (+) ; Tot size (+),7,9.224,9.23
+A07,1751,DDOS-ICMP_FLOOD,DDOS-ICMP_FLOOD,1.0,ICMP (+) ; Tot sum (+) ; syn_flag_number (+) ; TCP (+) ; Header_Length (+),6,8.629,8.635
+A08,21607,MIRAI-GREIP_FLOOD,MIRAI-GREIP_FLOOD,1.0,Protocol Type (+) ; Tot sum (+) ; UDP (+) ; Number (+) ; Rate (+),6,8.893,8.899
+A09,22809,RECON-PINGSWEEP,RECON-PINGSWEEP,0.9269,IPv (+) ; DNS (+) ; LLC (+) ; HTTPS (+) ; SMTP (-),4,8.716,8.721
+A10,8084,DDOS-SYNONYMOUSIP_FLOOD,DDOS-SYNONYMOUSIP_FLOOD,0.945,syn_count (+) ; syn_flag_number (+) ; ack_count (+) ; AVG (+) ; Protocol Type (+),11,8.618,8.624
+A11,18267,DOS-TCP_FLOOD,DOS-TCP_FLOOD,1.0,syn_count (+) ; Tot size (+) ; AVG (+) ; TCP (+) ; ICMP (+),7,8.236,8.244
+A12,19991,DOS-UDP_FLOOD,DOS-UDP_FLOOD,1.0,UDP (+) ; Tot sum (+) ; Number (+) ; syn_flag_number (+) ; ack_flag_number (+),4,7.295,7.3
+A13,7772,DDOS-SLOWLORIS,DDOS-SLOWLORIS,1.0,ack_count (+) ; Max (+) ; Number (+) ; HTTPS (+) ; Tot sum (+),8,6.979,6.983
+A14,3704,DDOS-ICMP_FRAGMENTATION,DDOS-ICMP_FRAGMENTATION,1.0,ICMP (+) ; Tot sum (+) ; Max (+) ; ack_count (+) ; ack_flag_number (+),4,7.249,7.262
+A15,17284,DOS-SYN_FLOOD,DOS-SYN_FLOOD,0.9991,syn_flag_number (+) ; AVG (+) ; Tot size (+) ; Number (+) ; syn_count (+),2,7.075,7.079
+A16,880,DDOS-ACK_FRAGMENTATION,DDOS-ACK_FRAGMENTATION,1.0,Tot sum (+) ; ack_count (+) ; UDP (+) ; ack_flag_number (+) ; ICMP (+),4,6.604,6.609
+A17,22867,BACKDOOR_MALWARE,UPLOADING_ATTACK,0.4425,DNS (+) ; Rate (+) ; Time_To_Live (+) ; TCP (+) ; Tot size (+),6,6.203,6.208
+A18,15977,DICTIONARYBRUTEFORCE,DICTIONARYBRUTEFORCE,1.0,SSH (+) ; rst_flag_number (+) ; rst_count (+) ; Telnet (+) ; UDP (+),6,6.86,6.864
+A19,16134,DOS-HTTP_FLOOD,DOS-HTTP_FLOOD,1.0,Tot sum (+) ; ack_count (+) ; Std (+) ; Max (+) ; rst_flag_number (+),10,7.488,7.492
+A20,22598,MITM-ARPSPOOFING,MITM-ARPSPOOFING,1.0,HTTPS (+) ; AVG (+) ; Tot size (+) ; Number (+) ; HTTP (+),9,7.899,7.908
+A21,12966,DDOS-TCP_FLOOD,DDOS-TCP_FLOOD,0.9999,TCP (+) ; ack_flag_number (+) ; Rate (+) ; Std (+) ; syn_flag_number (+),5,7.689,7.697
+A22,20696,MIRAI-GREETH_FLOOD,MIRAI-GREETH_FLOOD,1.0,Protocol Type (+) ; AVG (+) ; Tot sum (+) ; Tot size (+) ; Time_To_Live (+),8,7.747,7.752
+A23,10137,DDOS-SYN_FLOOD,DDOS-SYN_FLOOD,0.9992,syn_flag_number (+) ; syn_count (+) ; Tot size (-) ; AVG (-) ; Rate (-),2,7.827,7.837
+A24,15862,DDOS-UDP_FRAGMENTATION,DDOS-UDP_FRAGMENTATION,1.0,Tot sum (+) ; AVG (+) ; Std (+) ; ack_flag_number (+) ; UDP (+),6,7.247,7.253
+A25,22998,VULNERABILITYSCAN,VULNERABILITYSCAN,0.9984,DNS (+) ; Number (+) ; Rate (+) ; HTTPS (-) ; psh_flag_number (+),8,7.691,7.696
+A26,505,COMMANDINJECTION,BENIGN,0.3468,HTTP (-) ; HTTPS (-) ; DNS (-) ; Number (+) ; ack_flag_number (+),3,7.23,7.234
+A27,994,DDOS-HTTP_FLOOD,DDOS-HTTP_FLOOD,1.0,ack_count (+) ; HTTP (+) ; Std (+) ; Rate (+) ; ICMP (+),9,8.333,8.347
+A28,22836,RECON-PORTSCAN,RECON-PORTSCAN,0.9991,Number (+) ; syn_flag_number (+) ; DNS (+) ; rst_flag_number (+) ; Time_To_Live (-),9,8.411,8.416
+A29,787,BROWSERHIJACKING,BROWSERHIJACKING,0.7975,Std (-) ; Rate (-) ; HTTPS (+) ; UDP (-) ; DNS (+),3,6.835,6.839
+A30,15155,DDOS-UDP_FLOOD,DDOS-UDP_FLOOD,0.995,UDP (+) ; Tot size (+) ; AVG (+) ; TCP (+) ; Tot sum (+),8,6.622,6.63

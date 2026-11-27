@@ -1,0 +1,258 @@
+# v2 : projet compose distinct de la v1 (noms, images, reseau et ports hote propres a la v2)
+name: pfe-v2
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: v2-redis
+    ports:
+      - "16379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 64M
+    networks:
+      - flchain
+
+  prosody:
+    build: ./prosody
+    image: pfe-v2-prosody:latest
+    container_name: v2-xmpp
+    hostname: prosody
+    env_file: .env          # XMPP_PASSWORD (enregistrement des agents)
+    ports:
+      - "15222:5222"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+    networks:
+      - flchain
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 5222 || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+      start_period: 20s
+
+  agent-esp32:
+    build: ./agent
+    image: pfe-v2-agent-esp32:latest
+    container_name: v2-agent-esp32
+    env_file: .env
+    environment:
+      AGENT_ID: esp32
+      DEVICE_TYPE: ESP32
+      LOCAL_EPOCHS: "1"
+      BATCH_SIZE: "16"
+      DATA_PARTITION: "0"
+      IS_BYZANTINE: "false"
+      BYZANTINE_TYPE: none
+      NETWORK_DELAY_MS: "200"
+    volumes:
+      - ./shared:/shared:ro
+      - ./output/esp32:/output
+    depends_on:
+      redis:
+        condition: service_healthy
+      prosody:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 256M
+    networks:
+      - flchain
+
+  agent-rpizero:
+    build: ./agent
+    image: pfe-v2-agent-rpizero:latest
+    container_name: v2-agent-rpizero
+    env_file: .env
+    environment:
+      AGENT_ID: rpizero
+      DEVICE_TYPE: RPi-Zero
+      LOCAL_EPOCHS: "2"
+      BATCH_SIZE: "32"
+      DATA_PARTITION: "1"
+      IS_BYZANTINE: "false"
+      BYZANTINE_TYPE: none
+      NETWORK_DELAY_MS: "150"
+    volumes:
+      - ./shared:/shared:ro
+      - ./output/rpizero:/output
+    depends_on:
+      redis:
+        condition: service_healthy
+      prosody:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 512M
+    networks:
+      - flchain
+
+  agent-rpi3:
+    build: ./agent
+    image: pfe-v2-agent-rpi3:latest
+    container_name: v2-agent-rpi3
+    env_file: .env
+    environment:
+      AGENT_ID: rpi3
+      DEVICE_TYPE: RPi-3
+      LOCAL_EPOCHS: "3"
+      BATCH_SIZE: "32"
+      DATA_PARTITION: "2"
+      IS_BYZANTINE: "false"
+      BYZANTINE_TYPE: none
+      NETWORK_DELAY_MS: "100"
+    volumes:
+      - ./shared:/shared:ro
+      - ./output/rpi3:/output
+    depends_on:
+      redis:
+        condition: service_healthy
+      prosody:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 1024M
+    networks:
+      - flchain
+
+  agent-jetson:
+    build: ./agent
+    image: pfe-v2-agent-jetson:latest
+    container_name: v2-agent-jetson
+    env_file: .env
+    environment:
+      AGENT_ID: jetson
+      DEVICE_TYPE: Jetson-Nano
+      LOCAL_EPOCHS: "5"
+      BATCH_SIZE: "64"
+      DATA_PARTITION: "3"
+      IS_BYZANTINE: "true"
+      BYZANTINE_TYPE: signflip
+      NETWORK_DELAY_MS: "50"
+    volumes:
+      - ./shared:/shared:ro
+      - ./output/jetson:/output
+    depends_on:
+      redis:
+        condition: service_healthy
+      prosody:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 2048M
+    networks:
+      - flchain
+
+  agent-gateway:
+    build: ./agent
+    image: pfe-v2-agent-gateway:latest
+    container_name: v2-agent-gateway
+    env_file: .env
+    environment:
+      AGENT_ID: gateway
+      DEVICE_TYPE: Gateway
+      LOCAL_EPOCHS: "5"
+      BATCH_SIZE: "64"
+      DATA_PARTITION: "4"
+      IS_BYZANTINE: "false"
+      BYZANTINE_TYPE: none
+      NETWORK_DELAY_MS: "0"
+    volumes:
+      - ./shared:/shared:ro
+      - ./output/gateway:/output
+    depends_on:
+      redis:
+        condition: service_healthy
+      prosody:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 2048M
+    networks:
+      - flchain
+
+  aggregator:
+    build: ./aggregator
+    image: pfe-v2-aggregator:latest
+    container_name: v2-aggregator
+    env_file: .env
+    volumes:
+      - ./shared:/shared:ro
+      - ./output/aggregator:/output
+    depends_on:
+      redis:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 512M
+    networks:
+      - flchain
+
+  llm-reporter:
+    build: ./llm-reporter
+    image: pfe-v2-llm-reporter:latest
+    container_name: v2-llm-reporter
+    env_file: .env
+    volumes:
+      - ./shared:/shared:ro
+      # table MITRE unique de la v2 (lue par prompts.py, lecture seule)
+      - ../config/mitre_mapping.json:/config/mitre_mapping.json:ro
+      - ./output/llm-reporter:/output
+    depends_on:
+      redis:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "1.50"
+          memory: 4096M
+    networks:
+      - flchain
+
+  dashboard:
+    build: ./dashboard
+    image: pfe-v2-dashboard:latest
+    container_name: v2-dashboard
+    env_file: .env
+    ports:
+      - "18501:8501"
+    volumes:
+      - ./output/dashboard:/output
+    depends_on:
+      redis:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 1024M
+    networks:
+      - flchain
+
+networks:
+  flchain:
+    name: pfe-v2-net
+    driver: bridge

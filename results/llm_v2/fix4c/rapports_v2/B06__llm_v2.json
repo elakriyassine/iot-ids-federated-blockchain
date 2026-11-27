@@ -1,0 +1,69 @@
+{
+ "alerte": "B06",
+ "type": "llm_v2",
+ "texte": "DETECT\n- Detected class: BROWSERHIJACKING, model confidence 93.1%.\n- Decisive features (SHAP, this window): LLC (SHAP -0.0115, value -1.007); Std (SHAP -0.0088, value 1.469); psh_flag_number (SHAP +0.0087, value 0.356); Max (SHAP +0.0085, value 1.22); DNS (SHAP +0.0082, value 2.128).\n- Temporal focus: T7 of 15 (attention).\n- ATT&CK context: not associated (no reliable mapping in the project table).\n- FIX3 traceability: input model of the FIX3 runs (1att_bruit_gaussien_r1, 2att_collusion_r1, 1att_sign_flip_r1) Round: 1 Global model hash (prefix): 54ef99701dab6534 Ledger block hash (prefix): not available Besu anchoring: not available for this model hash\n\nANALYSIS\n- LLC (share of packets whose link protocol is LLC): SHAP -0.0115, lowers the model confidence; window value -1.007, above the training mean; attribution LLC.\n- Std (standard deviation of the packet length in the flow): SHAP -0.0088, lowers the model confidence; window value 1.469, above the training mean; attribution standard deviation of the packets.\n- psh_flag_number (PSH flag value of the packets): SHAP +0.0087, raises the model confidence; window value 0.356, above the training mean; attribution PSH flag value of the packets.\n- Max (maximum packet length in the flow): SHAP +0.0085, raises the model confidence; window value 1.22, above the training mean; attribution maximum packet length in the flow.\n- DNS (share of packets whose application protocol is DNS): SHAP +0.0082, raises the model confidence; window value 2.128, above the training mean; attribution share of packets whose application protocol is DNS.\n- The model confidence is high. Attention: T7 of 15.\n\nRESPOND\n- Block the requests that carry the malicious input at the web entry point.\n  - Allow only allowed protocols and data types at the web entry point.\n  - Review the application and server logs for executed commands or modified data.\n- Review the application and server logs for executed commands or modified data.\n- Restore modified data or files from a known-good backup.\n- Report the incident and its timeline to the stakeholders named in the response plan.\n\nRECOVER\n- Fix the vulnerable input handling with parameterized interfaces and allow-list input validation.\n  - Allow only allowed protocols and data types at the web entry point.\n  - Restore modified data or files from a known-good backup.\n  - Report the incident and its timeline to the stakeholders named in the response plan.",
+ "sections": {
+  "ANALYSIS": "- LLC (share of packets whose link protocol is LLC): SHAP -0.0115, lowers the model confidence; window value -1.007, above the training mean; attribution LLC.\n- Std (standard deviation of the packet length in the flow): SHAP -0.0088, lowers the model confidence; window value 1.469, above the training mean; attribution standard deviation of the packets.\n- psh_flag_number (PSH flag value of the packets): SHAP +0.0087, raises the model confidence; window value 0.356, above the training mean; attribution PSH flag value of the packets.\n- Max (maximum packet length in the flow): SHAP +0.0085, raises the model confidence; window value 1.22, above the training mean; attribution maximum packet length in the flow.\n- DNS (share of packets whose application protocol is DNS): SHAP +0.0082, raises the model confidence; window value 2.128, above the training mean; attribution share of packets whose application protocol is DNS.\n- The model confidence is high. Attention: T7 of 15.",
+  "RESPOND": "- Block the requests that carry the malicious input at the web entry point.\n  - Allow only allowed protocols and data types at the web entry point.\n  - Review the application and server logs for executed commands or modified data.\n- Review the application and server logs for executed commands or modified data.\n- Restore modified data or files from a known-good backup.\n- Report the incident and its timeline to the stakeholders named in the response plan.",
+  "RECOVER": "- Fix the vulnerable input handling with parameterized interfaces and allow-list input validation.\n  - Allow only allowed protocols and data types at the web entry point.\n  - Restore modified data or files from a known-good backup.\n  - Report the incident and its timeline to the stakeholders named in the response plan."
+ },
+ "controle": {
+  "conforme": true,
+  "conforme_mitre": true,
+  "ids_cites": [],
+  "sections": [
+   "DETECT",
+   "RESPOND",
+   "RECOVER"
+  ],
+  "motifs": []
+ },
+ "empreinte_entree": "7d43454fcb701a9ef50d15da3fd6d8de4816ab7c8b50279a16a8202aa9561502",
+ "prompt": "<|system|>\nYou are a SOC analyst specializing in IoT security. The DETECT section of the report is written by the system from verified facts: do not rewrite it. Write only the sections ANALYSIS, RESPOND and RECOVER. Use only the supplied facts, the feature glossary and the playbook actions; copy numbers exactly as supplied; never invent hosts, indicators, tools or metrics. The MITRE ATT&CK technique, if supplied, is context for the analyst, never an attribution.</s>\n<|user|>\nNETWORK INCIDENT REPORT\n========================\nDetected Class: BROWSERHIJACKING\nModel Confidence: 93.1%\nDetection Model: FL-IDS-IoT (MSCNN+BiLSTM+Attention)\nModel file SHA-256 (prefix): 2b4e31284edc653a\n\nMITRE ATT&CK Technique: not associated (no reliable mapping in the project table)\n\nTOP 5 DECISIVE FEATURES (SHAP, computed on this window):\n  - LLC (SHAP -0.0115, value -1.007)\n  - Std (SHAP -0.0088, value 1.469)\n  - psh_flag_number (SHAP +0.0087, value 0.356)\n  - Max (SHAP +0.0085, value 1.22)\n  - DNS (SHAP +0.0082, value 2.128)\n\nTEMPORAL FOCUS: T7 of 15 (attention)\n\nFIX3 traceability: input model of the FIX3 runs (1att_bruit_gaussien_r1, 2att_collusion_r1, 1att_sign_flip_r1)\nRound: 1\nGlobal model hash (prefix): 54ef99701dab6534\nLedger block hash (prefix): not available\nBesu anchoring: not available for this model hash\n\nCONFIDENCE LEVEL: high\n\nFEATURE GLOSSARY (CICIoT2023; values are standardized window means, above or below the training mean):\n  - LLC: share of packets whose link protocol is LLC\n  - Std: standard deviation of the packet length in the flow\n  - psh_flag_number: PSH flag value of the packets\n  - Max: maximum packet length in the flow\n  - DNS: share of packets whose application protocol is DNS\n\nATTACK FAMILY: Web/injection (malicious input sent to a web application)\n\nPLAYBOOK RESPOND ACTIONS:\n  - Block the requests that carry the malicious input at the web entry point.\n  - Review the application and server logs for executed commands or modified data.\n\nPLAYBOOK RECOVER ACTIONS:\n  - Fix the vulnerable input handling with parameterized interfaces and allow-list input validation.\n  - Restore modified data or files from a known-good backup.\n  - Report the incident and its timeline to the stakeholders named in the response plan.\n\nThe DETECT section is already written. Write the sections ANALYSIS, RESPOND and RECOVER.</s>\n<|assistant|>\nANALYSIS\n",
+ "params": {
+  "max_tokens": 350,
+  "temperature": 0.0,
+  "top_k": 1,
+  "top_p": 1.0,
+  "min_p": 0.0,
+  "repeat_penalty": 1.15,
+  "seed": 42
+ },
+ "etapes": [
+  {
+   "section": "ANALYSIS",
+   "jetons_prompt": 815,
+   "jetons_generes": 286,
+   "fin": "stop",
+   "duree_s": 39.1
+  },
+  {
+   "section": "RESPOND",
+   "jetons_prompt": 1103,
+   "jetons_generes": 105,
+   "fin": "stop",
+   "duree_s": 6.22
+  },
+  {
+   "section": "RECOVER",
+   "jetons_prompt": 1209,
+   "jetons_generes": 73,
+   "fin": "stop",
+   "duree_s": 4.41
+  }
+ ],
+ "jetons_generes": 464,
+ "duree_s": 49.74,
+ "llm": {
+  "gguf": "tinyllama_fix4c_rev3_q8_0.gguf",
+  "gguf_sha256": "a8e29d27b7a2a27b9d00635e2192623ff4cb55d507a09883da09b51ccba5c3c9",
+  "base_model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "base_revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+  "adapter_sha256": "b2f0abbbae91882700e99db54fd6da11748f6a742d7b6b58d6cd86b4299f9391",
+  "chat_format": "zephyr",
+  "base_retenue": "tinyllama",
+  "epoque": 5,
+  "format": "Q8_0",
+  "llama_cpp_commit": "46ca246de9bb1c35269722a6240d37d9dfd79cad"
+ }
+}

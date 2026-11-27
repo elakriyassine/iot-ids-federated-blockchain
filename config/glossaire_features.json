@@ -1,0 +1,163 @@
+{
+ "source": "Neto et al., CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT Environment, Sensors 23(13):5941, 2023, Table 4 « Features extracted from the network traffic » (copie consultée : PMC10346235, le 10/10/2026)",
+ "valeurs": "Les valeurs des rapports sont des moyennes sur la fenêtre de 15 flux de valeurs standardisées (StandardScaler, NB02) : une valeur positive est au-dessus de la moyenne d'entraînement, une valeur négative au-dessous ; ce ne sont pas des unités physiques.",
+ "features": {
+  "Header_Length": {
+   "definition_neto2023": "Header Length",
+   "sens": "length of the packet headers"
+  },
+  "Protocol Type": {
+   "definition_neto2023": "IP, UDP, TCP, IGMP, ICMP, Unknown (Integers)",
+   "sens": "protocol number of the packets"
+  },
+  "Time_To_Live": {
+   "definition_neto2023": "Time-to-Live (ttl)",
+   "sens": "time-to-live of the packets"
+  },
+  "Rate": {
+   "definition_neto2023": "Rate of packet transmission in a flow",
+   "sens": "packet transmission rate in the flow"
+  },
+  "fin_flag_number": {
+   "definition_neto2023": "Fin flag value",
+   "sens": "FIN flag value of the packets"
+  },
+  "syn_flag_number": {
+   "definition_neto2023": "Syn flag value",
+   "sens": "SYN flag value of the packets"
+  },
+  "rst_flag_number": {
+   "definition_neto2023": "Rst flag value",
+   "sens": "RST flag value of the packets"
+  },
+  "psh_flag_number": {
+   "definition_neto2023": "Psh flag value",
+   "sens": "PSH flag value of the packets"
+  },
+  "ack_flag_number": {
+   "definition_neto2023": "Ack flag value",
+   "sens": "ACK flag value of the packets"
+  },
+  "ece_flag_number": {
+   "definition_neto2023": "Ece flag value",
+   "sens": "ECE flag value of the packets"
+  },
+  "cwr_flag_number": {
+   "definition_neto2023": "Cwr flag value",
+   "sens": "CWR flag value of the packets"
+  },
+  "ack_count": {
+   "definition_neto2023": "Number of packets with ack flag set in the same flow",
+   "sens": "number of packets with the ACK flag set in the same flow"
+  },
+  "syn_count": {
+   "definition_neto2023": "Number of packets with syn flag set in the same flow",
+   "sens": "number of packets with the SYN flag set in the same flow"
+  },
+  "fin_count": {
+   "definition_neto2023": "Number of packets with fin flag set in the same flow",
+   "sens": "number of packets with the FIN flag set in the same flow"
+  },
+  "rst_count": {
+   "definition_neto2023": "Number of packets with rst flag set in the same flow",
+   "sens": "number of packets with the RST flag set in the same flow"
+  },
+  "HTTP": {
+   "definition_neto2023": "Indicates if the application layer protocol is HTTP",
+   "sens": "share of packets whose application protocol is HTTP"
+  },
+  "HTTPS": {
+   "definition_neto2023": "Indicates if the application layer protocol is HTTPS",
+   "sens": "share of packets whose application protocol is HTTPS"
+  },
+  "DNS": {
+   "definition_neto2023": "Indicates if the application layer protocol is DNS",
+   "sens": "share of packets whose application protocol is DNS"
+  },
+  "Telnet": {
+   "definition_neto2023": "Indicates if the application layer protocol is Telnet",
+   "sens": "share of packets whose application protocol is Telnet"
+  },
+  "SMTP": {
+   "definition_neto2023": "Indicates if the application layer protocol is SMTP",
+   "sens": "share of packets whose application protocol is SMTP"
+  },
+  "SSH": {
+   "definition_neto2023": "Indicates if the application layer protocol is SSH",
+   "sens": "share of packets whose application protocol is SSH"
+  },
+  "IRC": {
+   "definition_neto2023": "Indicates if the application layer protocol is IRC",
+   "sens": "share of packets whose application protocol is IRC"
+  },
+  "TCP": {
+   "definition_neto2023": "Indicates if the transport layer protocol is TCP",
+   "sens": "share of packets whose transport protocol is TCP"
+  },
+  "UDP": {
+   "definition_neto2023": "Indicates if the transport layer protocol is UDP",
+   "sens": "share of packets whose transport protocol is UDP"
+  },
+  "DHCP": {
+   "definition_neto2023": "Indicates if the application layer protocol is DHCP",
+   "sens": "share of packets whose application protocol is DHCP"
+  },
+  "ARP": {
+   "definition_neto2023": "Indicates if the link layer protocol is ARP",
+   "sens": "share of packets whose link protocol is ARP"
+  },
+  "ICMP": {
+   "definition_neto2023": "Indicates if the network layer protocol is ICMP",
+   "sens": "share of packets whose network protocol is ICMP"
+  },
+  "IGMP": {
+   "definition_neto2023": null,
+   "sens": "share of packets whose network protocol is IGMP",
+   "note": "Pas de ligne propre dans la Table 4 : IGMP figure dans la définition de Protocol Type ; sens donné par analogie avec ICMP."
+  },
+  "IPv": {
+   "definition_neto2023": "Indicates if the network layer protocol is IP",
+   "sens": "share of packets whose network protocol is IP"
+  },
+  "LLC": {
+   "definition_neto2023": "Indicates if the link layer protocol is LLC",
+   "sens": "share of packets whose link protocol is LLC"
+  },
+  "Tot sum": {
+   "definition_neto2023": "Summation of packets lengths in flow",
+   "sens": "sum of the packet lengths in the flow"
+  },
+  "Min": {
+   "definition_neto2023": "Minimum packet length in the flow",
+   "sens": "minimum packet length in the flow"
+  },
+  "Max": {
+   "definition_neto2023": "Maximumpacket length in the flow",
+   "sens": "maximum packet length in the flow"
+  },
+  "AVG": {
+   "definition_neto2023": "Average packet length in the flow",
+   "sens": "average packet length in the flow"
+  },
+  "Std": {
+   "definition_neto2023": "Standard deviation of packet length in the flow",
+   "sens": "standard deviation of the packet length in the flow"
+  },
+  "Tot size": {
+   "definition_neto2023": "Packet's length",
+   "sens": "length of the packets"
+  },
+  "IAT": {
+   "definition_neto2023": "The time difference with the previous packet",
+   "sens": "time gap with the previous packet"
+  },
+  "Number": {
+   "definition_neto2023": "The number of packets in the flow",
+   "sens": "number of packets in the flow"
+  },
+  "Variance": {
+   "definition_neto2023": "Variance of the lengths of incoming packets in the flow/ variance of the lengths of outgoing packets in the flow",
+   "sens": "ratio of the length variances of incoming and outgoing packets in the flow"
+  }
+ }
+}

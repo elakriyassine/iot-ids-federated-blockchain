@@ -1,0 +1,71 @@
+{
+ "alerte": "B10",
+ "type": "llm_v2",
+ "texte": "DETECT\n- Detected class: DNS_SPOOFING, model confidence 99.9%.\n- Decisive features (SHAP, this window): Number (SHAP +0.3193, value -3.605); ack_flag_number (SHAP +0.1123, value 1.32); syn_flag_number (SHAP +0.0583, value -0.4738); SSH (SHAP +0.0503, value -0.03339); AVG (SHAP +0.0417, value 0.9777).\n- Temporal focus: T10 of 15 (attention).\n- ATT&CK context (not an attribution): T1557 - Adversary-in-the-Middle (Credential Access, Collection).\n- FIX3 traceability: input model of the FIX3 runs (1att_bruit_gaussien_r1, 2att_collusion_r1, 1att_sign_flip_r1) Round: 1 Global model hash (prefix): 54ef99701dab6534 Ledger block hash (prefix): not available Besu anchoring: not available for this model hash\n\nANALYSIS\n- Number (number of packets in the flow): SHAP +0.3193, raises the score of DNS_SPOOFING; window value -3.605, below the training mean.\n- ack_flag_number (ACK flag value of the packets): SHAP +0.1123, raises the score of MITM; window value 1.32, above the training mean.\n- syn_flag_number (SYN flag value of the packets): SHAP +0.0583, raises the score of MITM; window value -0.4738, below the training mean.\n- SSH (share of packets whose application protocol is SSH): SHAP +0.0503, raises the score of MITM; window value -0.03339, below the training mean.\n- AVG (average packet length in the flow): SHAP +0.0417, raises the score of MITM; window value 0.9777, above the training mean.\n- The attention of the model peaks at T10 of 15.\n- Model confidence 99.9%: the evidence above supports the DNS_SPOOFING classification.\n- ATT&CK context (not an attribution): T1557 -\n\nRESPOND\n- Isolate the host that sends the spoofed responses.\n- Check the address resolution and name resolution data of the affected hosts.\n\nRECOVER\n- Deploy DNS response validation on the resolvers.\n- Segment the network and limit unnecessary lateral communications.\n- Report the incident and its timeline to the stakeholders named in the response plan.",
+ "sections": {
+  "ANALYSIS": "- Number (number of packets in the flow): SHAP +0.3193, raises the score of DNS_SPOOFING; window value -3.605, below the training mean.\n- ack_flag_number (ACK flag value of the packets): SHAP +0.1123, raises the score of MITM; window value 1.32, above the training mean.\n- syn_flag_number (SYN flag value of the packets): SHAP +0.0583, raises the score of MITM; window value -0.4738, below the training mean.\n- SSH (share of packets whose application protocol is SSH): SHAP +0.0503, raises the score of MITM; window value -0.03339, below the training mean.\n- AVG (average packet length in the flow): SHAP +0.0417, raises the score of MITM; window value 0.9777, above the training mean.\n- The attention of the model peaks at T10 of 15.\n- Model confidence 99.9%: the evidence above supports the DNS_SPOOFING classification.\n- ATT&CK context (not an attribution): T1557 -",
+  "RESPOND": "- Isolate the host that sends the spoofed responses.\n- Check the address resolution and name resolution data of the affected hosts.",
+  "RECOVER": "- Deploy DNS response validation on the resolvers.\n- Segment the network and limit unnecessary lateral communications.\n- Report the incident and its timeline to the stakeholders named in the response plan."
+ },
+ "controle": {
+  "conforme": true,
+  "conforme_mitre": true,
+  "ids_cites": [
+   "T1557"
+  ],
+  "sections": [
+   "DETECT",
+   "RESPOND",
+   "RECOVER"
+  ],
+  "motifs": []
+ },
+ "empreinte_entree": "313e549a4faa80f78506b483c20c235f1d74f8cdbef8591a285d33727182c307",
+ "prompt": "<|system|>\nYou are a SOC analyst specializing in IoT security. The DETECT section of the report is written by the system from verified facts: do not rewrite it. Write only the sections ANALYSIS, RESPOND and RECOVER. Use only the supplied facts, the feature glossary and the playbook actions; copy numbers exactly as supplied; never invent hosts, indicators, tools or metrics. The MITRE ATT&CK technique, if supplied, is context for the analyst, never an attribution.</s>\n<|user|>\nNETWORK INCIDENT REPORT\n========================\nDetected Class: DNS_SPOOFING\nModel Confidence: 99.9%\nDetection Model: FL-IDS-IoT (MSCNN+BiLSTM+Attention)\nModel file SHA-256 (prefix): 2b4e31284edc653a\n\nMITRE ATT&CK Technique (context, not attribution): T1557 - Adversary-in-the-Middle\nMITRE Tactic: Credential Access, Collection\nMITRE version: MITRE ATT&CK Enterprise v19.2\n\nTOP 5 DECISIVE FEATURES (SHAP, computed on this window):\n  - Number (SHAP +0.3193, value -3.605)\n  - ack_flag_number (SHAP +0.1123, value 1.32)\n  - syn_flag_number (SHAP +0.0583, value -0.4738)\n  - SSH (SHAP +0.0503, value -0.03339)\n  - AVG (SHAP +0.0417, value 0.9777)\n\nTEMPORAL FOCUS: T10 of 15 (attention)\n\nFIX3 traceability: input model of the FIX3 runs (1att_bruit_gaussien_r1, 2att_collusion_r1, 1att_sign_flip_r1)\nRound: 1\nGlobal model hash (prefix): 54ef99701dab6534\nLedger block hash (prefix): not available\nBesu anchoring: not available for this model hash\n\nCONFIDENCE LEVEL: high\n\nFEATURE GLOSSARY (CICIoT2023; values are standardized window means, above or below the training mean):\n  - Number: number of packets in the flow\n  - ack_flag_number: ACK flag value of the packets\n  - syn_flag_number: SYN flag value of the packets\n  - SSH: share of packets whose application protocol is SSH\n  - AVG: average packet length in the flow\n\nATTACK FAMILY: Spoofing/MITM (spoofed ARP or DNS responses that redirect or intercept traffic)\n\nPLAYBOOK RESPOND ACTIONS:\n  - Isolate the host that sends the spoofed responses.\n  - Check the address resolution and name resolution data of the affected hosts.\n\nPLAYBOOK RECOVER ACTIONS:\n  - Deploy DNS response validation on the resolvers.\n  - Segment the network and limit unnecessary lateral communications.\n  - Report the incident and its timeline to the stakeholders named in the response plan.\n\nThe DETECT section is already written. Write the sections ANALYSIS, RESPOND and RECOVER.</s>\n<|assistant|>\nANALYSIS\n",
+ "params": {
+  "max_tokens": 350,
+  "temperature": 0.0,
+  "top_k": 1,
+  "top_p": 1.0,
+  "min_p": 0.0,
+  "repeat_penalty": 1.15,
+  "seed": 42
+ },
+ "etapes": [
+  {
+   "section": "ANALYSIS",
+   "jetons_prompt": 856,
+   "jetons_generes": 300,
+   "fin": "length",
+   "duree_s": 34.34
+  },
+  {
+   "section": "RESPOND",
+   "jetons_prompt": 1163,
+   "jetons_generes": 33,
+   "fin": "stop",
+   "duree_s": 2.34
+  },
+  {
+   "section": "RECOVER",
+   "jetons_prompt": 1197,
+   "jetons_generes": 46,
+   "fin": "stop",
+   "duree_s": 3.39
+  }
+ ],
+ "jetons_generes": 379,
+ "duree_s": 40.08,
+ "llm": {
+  "gguf": "tinyllama_fix4c_rev3_q8_0.gguf",
+  "gguf_sha256": "a8e29d27b7a2a27b9d00635e2192623ff4cb55d507a09883da09b51ccba5c3c9",
+  "base_model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "base_revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+  "adapter_sha256": "b2f0abbbae91882700e99db54fd6da11748f6a742d7b6b58d6cd86b4299f9391",
+  "chat_format": "zephyr",
+  "base_retenue": "tinyllama",
+  "epoque": 5,
+  "format": "Q8_0",
+  "llama_cpp_commit": "46ca246de9bb1c35269722a6240d37d9dfd79cad"
+ }
+}

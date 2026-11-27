@@ -1,0 +1,141 @@
+{
+ "protocole": "docs/PROTOCOLE_FIX4C.md",
+ "alertes": {
+  "A": "graine 42 (FIX 4a)",
+  "B": "graine 43"
+ },
+ "resume": {
+  "gabarit": {
+   "60_alertes": {
+    "n": 60,
+    "conformite": 1.0,
+    "mitre_conforme": 1.0,
+    "taux_non_verifiables_moyen": 0.0,
+    "part_sans_fait_non_verifiable": 1.0,
+    "sections_nist_moyennes": 3.0,
+    "detect_contradictions": 0,
+    "detect_trouve": 1.0,
+    "part_actions_playbook_moyenne": 0.0,
+    "part_contenu_llm_ok": null,
+    "duree_moyenne_s": null
+   },
+   "jeu_A": {
+    "n": 30,
+    "conformite": 1.0,
+    "mitre_conforme": 1.0,
+    "taux_non_verifiables_moyen": 0.0,
+    "part_sans_fait_non_verifiable": 1.0,
+    "sections_nist_moyennes": 3.0,
+    "detect_contradictions": 0,
+    "detect_trouve": 1.0,
+    "part_actions_playbook_moyenne": 0.0,
+    "part_contenu_llm_ok": null,
+    "duree_moyenne_s": null
+   },
+   "jeu_B": {
+    "n": 30,
+    "conformite": 1.0,
+    "mitre_conforme": 1.0,
+    "taux_non_verifiables_moyen": 0.0,
+    "part_sans_fait_non_verifiable": 1.0,
+    "sections_nist_moyennes": 3.0,
+    "detect_contradictions": 0,
+    "detect_trouve": 1.0,
+    "part_actions_playbook_moyenne": 0.0,
+    "part_contenu_llm_ok": null,
+    "duree_moyenne_s": null
+   }
+  },
+  "llm": {
+   "60_alertes": {
+    "n": 60,
+    "conformite": 0.5,
+    "mitre_conforme": 0.9333333333333333,
+    "taux_non_verifiables_moyen": 0.06092592592592593,
+    "part_sans_fait_non_verifiable": 0.8333333333333334,
+    "sections_nist_moyennes": 1.9,
+    "detect_contradictions": null,
+    "detect_trouve": 0.0,
+    "part_actions_playbook_moyenne": null,
+    "part_contenu_llm_ok": null,
+    "duree_moyenne_s": 33.94583333333333
+   },
+   "jeu_A": {
+    "n": 30,
+    "conformite": 0.43333333333333335,
+    "mitre_conforme": 0.9333333333333333,
+    "taux_non_verifiables_moyen": 0.09962962962962961,
+    "part_sans_fait_non_verifiable": 0.7333333333333333,
+    "sections_nist_moyennes": 1.8333333333333333,
+    "detect_contradictions": null,
+    "detect_trouve": 0.0,
+    "part_actions_playbook_moyenne": null,
+    "part_contenu_llm_ok": null,
+    "duree_moyenne_s": 37.44233333333333
+   },
+   "jeu_B": {
+    "n": 30,
+    "conformite": 0.5666666666666667,
+    "mitre_conforme": 0.9333333333333333,
+    "taux_non_verifiables_moyen": 0.02222222222222222,
+    "part_sans_fait_non_verifiable": 0.9333333333333333,
+    "sections_nist_moyennes": 1.9666666666666666,
+    "detect_contradictions": null,
+    "detect_trouve": 0.0,
+    "part_actions_playbook_moyenne": null,
+    "part_contenu_llm_ok": null,
+    "duree_moyenne_s": 30.449333333333332
+   }
+  },
+  "llm_v2": {
+   "60_alertes": {
+    "n": 60,
+    "conformite": 0.9666666666666667,
+    "mitre_conforme": 0.9666666666666667,
+    "taux_non_verifiables_moyen": 0.003632086999022483,
+    "part_sans_fait_non_verifiable": 0.9166666666666666,
+    "sections_nist_moyennes": 3.0,
+    "detect_contradictions": 0,
+    "detect_trouve": 1.0,
+    "part_actions_playbook_moyenne": 0.9891269841269842,
+    "part_contenu_llm_ok": 1.0,
+    "duree_moyenne_s": 44.146166666666666
+   },
+   "jeu_A": {
+    "n": 30,
+    "conformite": 0.9666666666666667,
+    "mitre_conforme": 0.9666666666666667,
+    "taux_non_verifiables_moyen": 0.0021169354838709675,
+    "part_sans_fait_non_verifiable": 0.9333333333333333,
+    "sections_nist_moyennes": 3.0,
+    "detect_contradictions": 0,
+    "detect_trouve": 1.0,
+    "part_actions_playbook_moyenne": 0.9904761904761905,
+    "part_contenu_llm_ok": 1.0,
+    "duree_moyenne_s": 45.042
+   },
+   "jeu_B": {
+    "n": 30,
+    "conformite": 0.9666666666666667,
+    "mitre_conforme": 0.9666666666666667,
+    "taux_non_verifiables_moyen": 0.005147238514173998,
+    "part_sans_fait_non_verifiable": 0.9,
+    "sections_nist_moyennes": 3.0,
+    "detect_contradictions": 0,
+    "detect_trouve": 1.0,
+    "part_actions_playbook_moyenne": 0.9877777777777778,
+    "part_contenu_llm_ok": 1.0,
+    "duree_moyenne_s": 43.25033333333333
+   }
+  }
+ },
+ "criteres_llm_v2": {
+  "conformite_complete_90": true,
+  "mitre_conforme_95": true,
+  "non_verifiables_inferieur_llm_actuel": true,
+  "aucune_contradiction_detect": true,
+  "contenu_llm_90": true
+ },
+ "rapport_demo": "llm_v2",
+ "llm_actuel_experimental": false
+}

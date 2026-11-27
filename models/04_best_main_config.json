@@ -1,0 +1,43 @@
+{
+  "main_model": "MSCNN_BiLSTM_Attention",
+  "architecture": "MSCNN_BiLSTM_Attention",
+  "architecture_source": "MSCNN_BiLSTM_Attention",
+  "best_multiseed_architecture_overall": "MSCNN_BiLSTM_Attention",
+  "checkpoint_source": "C:\\PFE_IOT\\pfe_iot_v2\\models\\mscnn_bilstm_attention_seed42.pth",
+  "checkpoint_main": "C:\\PFE_IOT\\pfe_iot_v2\\models\\main_model.pth",
+  "checkpoint_sha256": "2b4e31284edc653af718428856c0a043b68c9677a34f403140f8abe32eba231d",
+  "parameters": 229603,
+  "best_seed": 42,
+  "reference_seed": 42,
+  "selection_criterion": "Val_F1_macro_mean (3 seeds), Validation uniquement",
+  "validation_f1_macro": 0.8563776432910131,
+  "validation_f1_macro_by_seed": {
+    "42": 0.8563776432910131,
+    "123": 0.8424101811385426,
+    "2026": 0.867001030010991
+  },
+  "multiseed_f1_mean": 0.8552629514801823,
+  "multiseed_f1_std": 0.01233326256275077,
+  "test_f1_macro": 0.8244989115231034,
+  "test_accuracy": 95.44432918395574,
+  "test_metrics_file": "results/metrics/04_main_mscnn_test_metrics.json",
+  "test_used_for_selection": false,
+  "provenance_selection": {
+    "regle_origine": "Candidat preregistre CNN_BiLSTM_Attention retenu si rang DL Validation seed42 <= 5 et ecart de F1 macro Validation moyen au meilleur finaliste < 0.03.",
+    "resultat_regle_origine": {
+      "designe": "CNN_BiLSTM_Attention",
+      "rang_dl_validation_seed42": 2,
+      "ecart_multiseed": 0.028587880567362056,
+      "multiseed_f1_mean": 0.8266750709128202,
+      "multiseed_f1_std": 0.004902618570974686,
+      "test_f1_macro_seed42": 0.8327389251690478,
+      "checkpoint": "cnn_bilstm_attention_seed42.pth"
+    },
+    "critere_final": "Meilleur F1 macro moyen Validation sur 3 seeds (42, 123, 2026) ; seed de reference 42.",
+    "ecart_au_protocole": true,
+    "raison": "Choix de la meilleure performance Validation multi-seed plutot que du candidat fixe a l avance ; seed 42 = seed de reference du projet, point de depart de NB05, NB06 et NB07. La seed 2026 a le meilleur Validation (0.8670).",
+    "date_choix_manuel": "2026-08-16",
+    "date_declaration": "2026-10-05",
+    "sauvegarde_config_origine": "04_best_main_config_BACKUP.json"
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "fichier": "models/main_model.pth",
+ "sha256": "2b4e31284edc653af718428856c0a043b68c9677a34f403140f8abe32eba231d",
+ "hash_modele": "54ef99701dab6534feb44c8d81b8247fbbffa6f742c6fb0560ebcdd4987ae5b6",
+ "provenance": "modele centralise de reference (NB04)",
+ "f1_macro_val": 0.8563776432910131,
+ "f1_macro_test": 0.8244989115231034,
+ "date": "2026-10-09",
+ "regle": "plus haut F1 macro VAL commune (34 classes) ; egalite : premier candidat dans l'ordre declare ; TEST jamais utilise",
+ "protocole": "docs/PROTOCOLE_FIX4.md",
+ "candidats": "results/metrics/fix4_choix_modele.csv",
+ "trace_fix3": {
+  "type": "modele d'entree des runs FIX3",
+  "scenario": "1att_bruit_gaussien_r1|2att_collusion_r1|1att_sign_flip_r1",
+  "round": 1,
+  "global_hash": "54ef99701dab6534feb44c8d81b8247fbbffa6f742c6fb0560ebcdd4987ae5b6",
+  "hash_bloc": null,
+  "racine_merkle": null,
+  "besu_tx_register": null,
+  "besu_bloc_register": null,
+  "ancre_besu": false
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "alerte": "A18",
+ "type": "gabarit",
+ "texte": "DETECT\n- Detected class: DICTIONARYBRUTEFORCE, model confidence 100.0%.\n- Decisive features (SHAP, this window): SSH (SHAP +0.9633, value 23.87); rst_flag_number (SHAP +0.0087, value -0.3191); rst_count (SHAP +0.0052, value -0.3146); Telnet (SHAP +0.0027, value -0.01699); UDP (SHAP +0.0026, value -0.1577).\n- Temporal focus: T6 of 15 (attention).\n- ATT&CK context (not an attribution): T1110.001 - Brute Force: Password Guessing (Credential Access).\n- FIX3 traceability: input model of the FIX3 runs (1att_bruit_gaussien_r1, 2att_collusion_r1, 1att_sign_flip_r1) Round: 1 Global model hash (prefix): 54ef99701dab6534 Ledger block hash (prefix): not available Besu anchoring: not available for this model hash\n\nRESPOND\n- Isolate or rate-limit the source of the flagged traffic and preserve the window for analysis.\n- Confirm the alert with the network team before any blocking rule is made permanent.\n\nRECOVER\n- Restore normal service once the traffic returns to its baseline and monitor for recurrence.\n- Record the alert, the evidence above and the model hash in the incident log.",
+ "controle": {
+  "conforme": true,
+  "conforme_mitre": true,
+  "ids_cites": [
+   "T1110.001"
+  ],
+  "sections": [
+   "DETECT",
+   "RESPOND",
+   "RECOVER"
+  ],
+  "motifs": []
+ },
+ "empreinte_entree": "7219fdfa5fd0223e89c097232b4492a8cc2ae5c243cdb151a613275b09a286c1"
+}

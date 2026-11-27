@@ -1,0 +1,19 @@
+{
+ "alerte": "A22",
+ "type": "gabarit",
+ "texte": "DETECT\n- Detected class: MIRAI-GREETH_FLOOD, model confidence 100.0%.\n- Decisive features (SHAP, this window): Protocol Type (SHAP +0.1588, value 3.611); AVG (SHAP +0.1535, value 1.509); Tot sum (SHAP +0.1484, value 2.204); Tot size (SHAP +0.1158, value 1.509); Time_To_Live (SHAP +0.0690, value 0.138).\n- Temporal focus: T8 of 15 (attention).\n- ATT&CK context (not an attribution): T1498.001 - Network Denial of Service: Direct Network Flood (Impact).\n- FIX3 traceability: input model of the FIX3 runs (1att_bruit_gaussien_r1, 2att_collusion_r1, 1att_sign_flip_r1) Round: 1 Global model hash (prefix): 54ef99701dab6534 Ledger block hash (prefix): not available Besu anchoring: not available for this model hash\n\nRESPOND\n- Isolate or rate-limit the source of the flagged traffic and preserve the window for analysis.\n- Confirm the alert with the network team before any blocking rule is made permanent.\n\nRECOVER\n- Restore normal service once the traffic returns to its baseline and monitor for recurrence.\n- Record the alert, the evidence above and the model hash in the incident log.",
+ "controle": {
+  "conforme": true,
+  "conforme_mitre": true,
+  "ids_cites": [
+   "T1498.001"
+  ],
+  "sections": [
+   "DETECT",
+   "RESPOND",
+   "RECOVER"
+  ],
+  "motifs": []
+ },
+ "empreinte_entree": "df0e61220fe285c2abac100c7a8993b5efc046760a643858f419e3002af74779"
+}

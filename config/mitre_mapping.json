@@ -1,0 +1,416 @@
+{
+ "version_attack": "MITRE ATT&CK Enterprise v19.2 (publiée le 28/04/2026)",
+ "consulte_le": "2026-10-09",
+ "source_classes": "Neto et al., CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT Environment, Sensors 23(13):5941, 2023",
+ "libelle_non_associe": "non associé",
+ "usage": "Contexte pour l'analyste : technique ATT&CK compatible avec le comportement réseau de la classe détectée. Jamais une attribution (acteur, intention, outil).",
+ "niveaux": {
+  "explicite": "la page ATT&CK nomme ce comportement",
+  "generale": "la description de la technique couvre ce comportement sans le nommer",
+  "parent": "technique parente : aucune sous-technique ne correspond"
+ },
+ "classes": {
+  "BACKDOOR_MALWARE": {
+   "technique_id": null,
+   "technique_nom": null,
+   "tactiques": [],
+   "url": null,
+   "niveau": null,
+   "justification": "Aucune technique unique ne décrit le trafic d'une porte dérobée (commande et contrôle, transfert, persistance possibles) : non associé.",
+   "citation_attack": null,
+   "description_ciciot2023": "trafic d'un logiciel malveillant de type porte dérobée"
+  },
+  "BENIGN": {
+   "technique_id": null,
+   "technique_nom": null,
+   "tactiques": [],
+   "url": null,
+   "niveau": null,
+   "justification": "Trafic bénin : aucune technique.",
+   "citation_attack": null,
+   "description_ciciot2023": "trafic normal des appareils IoT"
+  },
+  "BROWSERHIJACKING": {
+   "technique_id": null,
+   "technique_nom": null,
+   "tactiques": [],
+   "url": null,
+   "niveau": null,
+   "justification": "T1185 (Browser Session Hijacking) étudié : la page couvre l'héritage de session (cookies, session HTTP), pas la modification des réglages du navigateur décrite par CICIoT2023 : non associé.",
+   "citation_attack": null,
+   "description_ciciot2023": "modification des réglages du navigateur (page d'accueil, moteur de recherche) pour rediriger l'utilisateur"
+  },
+  "COMMANDINJECTION": {
+   "technique_id": "T1190",
+   "technique_nom": "Exploit Public-Facing Application",
+   "tactiques": [
+    "Initial Access"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1190/",
+   "niveau": "explicite",
+   "justification": "Exploitation d'une application web exposée ; la page cite l'injection de commande.",
+   "citation_attack": "« ...to enable authentication bypass and command injection. » (T1190, exemple Cutting Edge)",
+   "description_ciciot2023": "injection de commandes système par une application web vulnérable"
+  },
+  "DDOS-ACK_FRAGMENTATION": {
+   "technique_id": "T1498.001",
+   "technique_nom": "Network Denial of Service: Direct Network Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "niveau": "generale",
+   "justification": "Inondation réseau volumétrique. Le protocole n'est pas nommé par la page, qui couvre presque tout protocole.",
+   "citation_attack": "« Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well. » (T1498.001)",
+   "description_ciciot2023": "inondation de paquets ACK fragmentés"
+  },
+  "DDOS-HTTP_FLOOD": {
+   "technique_id": "T1499.002",
+   "technique_nom": "Endpoint Denial of Service: Service Exhaustion Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1499/002/",
+   "niveau": "explicite",
+   "justification": "Inondation HTTP d'un service web.",
+   "citation_attack": "« known as a simple HTTP flood » (T1499.002)",
+   "description_ciciot2023": "inondation de requêtes HTTP"
+  },
+  "DDOS-ICMP_FLOOD": {
+   "technique_id": "T1498.001",
+   "technique_nom": "Network Denial of Service: Direct Network Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "niveau": "explicite",
+   "justification": "Inondation réseau volumétrique.",
+   "citation_attack": "« Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well. » (T1498.001)",
+   "description_ciciot2023": "inondation ICMP"
+  },
+  "DDOS-ICMP_FRAGMENTATION": {
+   "technique_id": "T1498.001",
+   "technique_nom": "Network Denial of Service: Direct Network Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "niveau": "generale",
+   "justification": "Inondation réseau volumétrique. Le protocole n'est pas nommé par la page, qui couvre presque tout protocole.",
+   "citation_attack": "« Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well. » (T1498.001)",
+   "description_ciciot2023": "inondation de paquets ICMP fragmentés"
+  },
+  "DDOS-PSHACK_FLOOD": {
+   "technique_id": "T1498.001",
+   "technique_nom": "Network Denial of Service: Direct Network Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "niveau": "generale",
+   "justification": "Inondation réseau volumétrique. Le protocole n'est pas nommé par la page, qui couvre presque tout protocole.",
+   "citation_attack": "« Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well. » (T1498.001)",
+   "description_ciciot2023": "inondation de paquets TCP PSH-ACK"
+  },
+  "DDOS-RSTFINFLOOD": {
+   "technique_id": "T1498.001",
+   "technique_nom": "Network Denial of Service: Direct Network Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "niveau": "generale",
+   "justification": "Inondation réseau volumétrique. Le protocole n'est pas nommé par la page, qui couvre presque tout protocole.",
+   "citation_attack": "« Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well. » (T1498.001)",
+   "description_ciciot2023": "inondation de paquets TCP RST-FIN"
+  },
+  "DDOS-SLOWLORIS": {
+   "technique_id": "T1499",
+   "technique_nom": "Endpoint Denial of Service",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1499/",
+   "niveau": "parent",
+   "justification": "Déni de service applicatif contre un serveur web ; aucune sous-technique ne nomme les attaques lentes (Slowloris).",
+   "citation_attack": "Endpoint Denial of Service (T1499)",
+   "description_ciciot2023": "requêtes HTTP partielles maintenant les connexions ouvertes"
+  },
+  "DDOS-SYNONYMOUSIP_FLOOD": {
+   "technique_id": "T1499.001",
+   "technique_nom": "Endpoint Denial of Service: OS Exhaustion Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1499/001/",
+   "niveau": "explicite",
+   "justification": "Épuisement de l'état TCP par paquets SYN.",
+   "citation_attack": "« TCP state-exhaustion attacks such as SYN floods and ACK floods » (T1499.001)",
+   "description_ciciot2023": "inondation de paquets TCP SYN (adresses source et destination identiques)"
+  },
+  "DDOS-SYN_FLOOD": {
+   "technique_id": "T1499.001",
+   "technique_nom": "Endpoint Denial of Service: OS Exhaustion Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1499/001/",
+   "niveau": "explicite",
+   "justification": "Épuisement de l'état TCP par paquets SYN.",
+   "citation_attack": "« TCP state-exhaustion attacks such as SYN floods and ACK floods » (T1499.001)",
+   "description_ciciot2023": "inondation de paquets TCP SYN"
+  },
+  "DDOS-TCP_FLOOD": {
+   "technique_id": "T1498.001",
+   "technique_nom": "Network Denial of Service: Direct Network Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "niveau": "explicite",
+   "justification": "Inondation réseau volumétrique.",
+   "citation_attack": "« Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well. » (T1498.001)",
+   "description_ciciot2023": "inondation TCP"
+  },
+  "DDOS-UDP_FLOOD": {
+   "technique_id": "T1498.001",
+   "technique_nom": "Network Denial of Service: Direct Network Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "niveau": "explicite",
+   "justification": "Inondation réseau volumétrique.",
+   "citation_attack": "« Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well. » (T1498.001)",
+   "description_ciciot2023": "inondation UDP"
+  },
+  "DDOS-UDP_FRAGMENTATION": {
+   "technique_id": "T1498.001",
+   "technique_nom": "Network Denial of Service: Direct Network Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "niveau": "generale",
+   "justification": "Inondation réseau volumétrique. Le protocole n'est pas nommé par la page, qui couvre presque tout protocole.",
+   "citation_attack": "« Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well. » (T1498.001)",
+   "description_ciciot2023": "inondation de paquets UDP fragmentés"
+  },
+  "DICTIONARYBRUTEFORCE": {
+   "technique_id": "T1110.001",
+   "technique_nom": "Brute Force: Password Guessing",
+   "tactiques": [
+    "Credential Access"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1110/001/",
+   "niveau": "explicite",
+   "justification": "Essai de mots de passe tirés d'une liste.",
+   "citation_attack": "« a list of common passwords » (T1110.001)",
+   "description_ciciot2023": "attaque par dictionnaire sur les identifiants"
+  },
+  "DNS_SPOOFING": {
+   "technique_id": "T1557",
+   "technique_nom": "Adversary-in-the-Middle",
+   "tactiques": [
+    "Credential Access",
+    "Collection"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1557/",
+   "niveau": "parent",
+   "justification": "Technique parente : aucune sous-technique ne couvre l'usurpation DNS (T1557.001 : résolution de noms et relais SMB, T1557.004 : Evil Twin).",
+   "citation_attack": "« route injection, DNS spoofing, SSL downgrade » (T1557, analytique AN0826)",
+   "description_ciciot2023": "altération des entrées DNS pour rediriger le trafic"
+  },
+  "DOS-HTTP_FLOOD": {
+   "technique_id": "T1499.002",
+   "technique_nom": "Endpoint Denial of Service: Service Exhaustion Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1499/002/",
+   "niveau": "explicite",
+   "justification": "Inondation HTTP d'un service web.",
+   "citation_attack": "« known as a simple HTTP flood » (T1499.002)",
+   "description_ciciot2023": "inondation de requêtes HTTP"
+  },
+  "DOS-SYN_FLOOD": {
+   "technique_id": "T1499.001",
+   "technique_nom": "Endpoint Denial of Service: OS Exhaustion Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1499/001/",
+   "niveau": "explicite",
+   "justification": "Épuisement de l'état TCP par paquets SYN.",
+   "citation_attack": "« TCP state-exhaustion attacks such as SYN floods and ACK floods » (T1499.001)",
+   "description_ciciot2023": "inondation de paquets TCP SYN"
+  },
+  "DOS-TCP_FLOOD": {
+   "technique_id": "T1498.001",
+   "technique_nom": "Network Denial of Service: Direct Network Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "niveau": "explicite",
+   "justification": "Inondation réseau volumétrique.",
+   "citation_attack": "« Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well. » (T1498.001)",
+   "description_ciciot2023": "inondation TCP"
+  },
+  "DOS-UDP_FLOOD": {
+   "technique_id": "T1498.001",
+   "technique_nom": "Network Denial of Service: Direct Network Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "niveau": "explicite",
+   "justification": "Inondation réseau volumétrique.",
+   "citation_attack": "« Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well. » (T1498.001)",
+   "description_ciciot2023": "inondation UDP"
+  },
+  "MIRAI-GREETH_FLOOD": {
+   "technique_id": "T1498.001",
+   "technique_nom": "Network Denial of Service: Direct Network Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "niveau": "generale",
+   "justification": "Inondation réseau volumétrique. Le protocole n'est pas nommé par la page, qui couvre presque tout protocole.",
+   "citation_attack": "« Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well. » (T1498.001)",
+   "description_ciciot2023": "inondation GRE Ethernet lancée par des objets infectés par Mirai"
+  },
+  "MIRAI-GREIP_FLOOD": {
+   "technique_id": "T1498.001",
+   "technique_nom": "Network Denial of Service: Direct Network Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "niveau": "generale",
+   "justification": "Inondation réseau volumétrique. Le protocole n'est pas nommé par la page, qui couvre presque tout protocole.",
+   "citation_attack": "« Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well. » (T1498.001)",
+   "description_ciciot2023": "inondation GRE IP lancée par des objets infectés par Mirai"
+  },
+  "MIRAI-UDPPLAIN": {
+   "technique_id": "T1498.001",
+   "technique_nom": "Network Denial of Service: Direct Network Flood",
+   "tactiques": [
+    "Impact"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "niveau": "explicite",
+   "justification": "Inondation réseau volumétrique.",
+   "citation_attack": "« Almost any network protocol may be used for flooding. Stateless protocols such as UDP or ICMP are commonly used but stateful protocols such as TCP can be used as well. » (T1498.001)",
+   "description_ciciot2023": "inondation UDP lancée par des objets infectés par Mirai"
+  },
+  "MITM-ARPSPOOFING": {
+   "technique_id": "T1557.002",
+   "technique_nom": "Adversary-in-the-Middle: ARP Cache Poisoning",
+   "tactiques": [
+    "Credential Access",
+    "Collection"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1557/002/",
+   "niveau": "explicite",
+   "justification": "Empoisonnement du cache ARP.",
+   "citation_attack": "ARP Cache Poisoning (T1557.002)",
+   "description_ciciot2023": "usurpation ARP pour s'interposer entre deux hôtes"
+  },
+  "RECON-HOSTDISCOVERY": {
+   "technique_id": "T1018",
+   "technique_nom": "Remote System Discovery",
+   "tactiques": [
+    "Discovery"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1018/",
+   "niveau": "explicite",
+   "justification": "Inventaire des hôtes actifs du réseau.",
+   "citation_attack": "« Ping can be used to identify remote systems within a network. » (T1018)",
+   "description_ciciot2023": "découverte des hôtes actifs d'un réseau"
+  },
+  "RECON-OSSCAN": {
+   "technique_id": "T1046",
+   "technique_nom": "Network Service Discovery",
+   "tactiques": [
+    "Discovery"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1046/",
+   "niveau": "parent",
+   "justification": "Aucune technique dédiée à l'identification du système d'exploitation ; un exemple de procédure de T1046 la cite.",
+   "citation_attack": "« network scanning ... to search for open ports, services, OS finger-printing » (T1046, APT32)",
+   "description_ciciot2023": "identification du type et de la version du système d'exploitation d'un hôte"
+  },
+  "RECON-PINGSWEEP": {
+   "technique_id": "T1018",
+   "technique_nom": "Remote System Discovery",
+   "tactiques": [
+    "Discovery"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1018/",
+   "niveau": "explicite",
+   "justification": "Balayage ICMP depuis l'intérieur du réseau IoT (découverte), cohérent avec RECON-HOSTDISCOVERY ; T1595.001 (reconnaissance externe) reste une alternative.",
+   "citation_attack": "« Ping can be used to identify remote systems within a network. » (T1018)",
+   "description_ciciot2023": "requêtes ICMP Echo vers une plage d'adresses"
+  },
+  "RECON-PORTSCAN": {
+   "technique_id": "T1046",
+   "technique_nom": "Network Service Discovery",
+   "tactiques": [
+    "Discovery"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1046/",
+   "niveau": "explicite",
+   "justification": "Recherche des services ouverts sur les hôtes.",
+   "citation_attack": "« may attempt to get a listing of services running on remote hosts » (T1046)",
+   "description_ciciot2023": "balayage des ports d'un hôte"
+  },
+  "SQLINJECTION": {
+   "technique_id": "T1190",
+   "technique_nom": "Exploit Public-Facing Application",
+   "tactiques": [
+    "Initial Access"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1190/",
+   "niveau": "explicite",
+   "justification": "Exploitation d'une application web exposée par injection SQL.",
+   "citation_attack": "« APT39 has used SQL injection for initial compromise. » (T1190)",
+   "description_ciciot2023": "injection SQL contre une application web"
+  },
+  "UPLOADING_ATTACK": {
+   "technique_id": null,
+   "technique_nom": null,
+   "tactiques": [],
+   "url": null,
+   "niveau": null,
+   "justification": "T1190 et T1105 envisagés : la description de la classe ne permet pas de choisir entre exploitation d'une application web et transfert d'outil : non associé.",
+   "citation_attack": null,
+   "description_ciciot2023": "envoi d'un fichier malveillant par la fonction de téléversement d'une application web"
+  },
+  "VULNERABILITYSCAN": {
+   "technique_id": "T1595.002",
+   "technique_nom": "Active Scanning: Vulnerability Scanning",
+   "tactiques": [
+    "Reconnaissance"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1595/002/",
+   "niveau": "explicite",
+   "justification": "Recherche de vulnérabilités par sondage actif.",
+   "citation_attack": "Active Scanning: Vulnerability Scanning (T1595.002)",
+   "description_ciciot2023": "balayage de vulnérabilités"
+  },
+  "XSS": {
+   "technique_id": "T1189",
+   "technique_nom": "Drive-by Compromise",
+   "tactiques": [
+    "Initial Access"
+   ],
+   "url": "https://attack.mitre.org/techniques/T1189/",
+   "niveau": "explicite",
+   "justification": "La page T1189 nomme le cross-site scripting.",
+   "citation_attack": "« insertion of malicious scripts or iFrames (e.g., cross-site scripting) » (T1189)",
+   "description_ciciot2023": "script malveillant injecté dans une page web et exécuté par le navigateur des utilisateurs"
+  }
+ }
+}

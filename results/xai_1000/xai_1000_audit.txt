@@ -1,0 +1,45 @@
+PASS — formes : 15 pas, 39 features, 34 classes (15 x 39, 34 classes)
+PASS — modele de demonstration : F1 VAL et TEST egaux a config/modele_demo.json (models/main_model.pth, SHA-256 2b4e31284edc653a)
+PASS — echantillon : 1000 indices uniques
+PASS — echantillon : forme (n, 15, 39) ((1000, 15, 39))
+PASS — echantillon : aucun NaN ni inf
+PASS — echantillon = echantillon PFI de NB08a v2 (graine 44)
+PASS — groupes : 34 classes, chacune dans exactement un groupe, aucune oubliee
+PASS — fenetres SHAP de NB08a v2 = stratified_sample(graine 42, 300)
+PASS — memes indices : PFI
+PASS — PFI : 39 moyennes et ecarts-types egaux a 08v2_pfi_results.csv (ecart max 0.0e+00, tolerance 1e-06)
+PASS — PFI : F1 de reference egal a NB08a v2 (0.8259)
+PASS — fond SHAP : ctx.fond_seq = 100 fenetres VAL (graine 43) (100 fenetres)
+PASS — fidelite globale (classement SHAP de NB08a v2, graine 142) egale a 08v2_fidelity_check.csv (ecart max 0.0e+00)
+PASS — ECS de NB08a v2 recalculee a partir de 08v2_artefacts.npz (0.8941)
+PASS — determinisme SHAP : 3 fenetres expliquees deux fois (graine 42), valeurs identiques ((34, 3, 39), 33 s)
+PASS — memes indices : SHAP
+PASS — SHAP : forme (34, n, 39), sans trou ni doublon ((34, 1000, 39))
+PASS — SHAP : aucun NaN ni inf
+PASS — SHAP : 3 premieres fenetres du lot 0 = controle de determinisme
+PASS — classements : 39 features chacun, sans doublon
+PASS — memes indices : bootstrap
+PASS — F1 pondere = f1_score de scikit-learn sur l echantillon d origine (196 vecteurs) (ecart max 0.0e+00)
+PASS — F1 pondere = f1_score recalcule sur 5 replications tirees (196 vecteurs chacune) (ecart max 2.2e-16)
+PASS — Spearman vectorise = scipy.stats.spearmanr
+PASS — statistique sur l echantillon d origine = ECS_same_1000 (0.8974)
+PASS — bootstrap : B replications, 1 + 7 ECS chacune ((2000, 8))
+PASS — groupe BENIGN : definition de NB08a v2 reproduite (ECS 300 recalculee = 08v2)
+PASS — groupe DDoS : definition de NB08a v2 reproduite (ECS 300 recalculee = 08v2)
+PASS — groupe DoS : definition de NB08a v2 reproduite (ECS 300 recalculee = 08v2)
+PASS — groupe Mirai : definition de NB08a v2 reproduite (ECS 300 recalculee = 08v2)
+PASS — groupe Recon : definition de NB08a v2 reproduite (ECS 300 recalculee = 08v2)
+PASS — groupe Injection : definition de NB08a v2 reproduite (ECS 300 recalculee = 08v2)
+PASS — groupe Other : definition de NB08a v2 reproduite (ECS 300 recalculee = 08v2)
+PASS — memes indices : attention
+PASS — attention : somme des 15 poids = 1 pour chaque fenetre (ecart max 3.0e-07)
+PASS — attention : ordre des classes identique (noms, valeurs, barres)
+PASS — memes indices : fidelite globale
+PASS — fidelite globale : tirages aleatoires identiques entre (i) et (ii) (meme graine)
+PASS — memes indices : fidelite locale
+PASS — memes indices : GradientExplainer
+PASS — GradientExplainer : modele inchange (empreinte des poids, mode eval)
+PASS — empreintes 08v2_* inchangees avant / apres (14 fichiers)
+PASS — modele inchange (empreinte des poids)
+PASS — presence de toutes les sorties (23 fichiers)
+PASS — document genere et verifie (chaque chiffre lu dans un fichier) (docs\RESULTATS_XAI1000.md, 965 nombres, 131 cles)

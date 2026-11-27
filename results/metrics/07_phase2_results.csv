@@ -1,0 +1,10 @@
+Phase,Attack,N_Attackers,Defense,Defense_Type,Val_F1_final,Val_Acc_final,Temps_s
+2,gaussian_noise,2,TrimmedMean,SERVER,0.8111,95.74,792.3
+2,gaussian_noise,2,FedAvg,BASELINE,0.0133,6.97,793.1
+2,gaussian_noise,2,FedProx,CLIENT,0.0052,2.83,929.1
+2,sign_flip_amp,2,TrimmedMean,SERVER,0.781,95.58,1302.2
+2,sign_flip_amp,2,FedAvg,BASELINE,0.0,0.01,1314.9
+2,sign_flip_amp,2,FedProx,CLIENT,0.0,0.01,1433.2
+2,label_flip,2,TrimmedMean,SERVER,0.8115,94.52,1323.5
+2,label_flip,2,FedAvg,BASELINE,0.6294,85.33,1307.2
+2,label_flip,2,FedProx,CLIENT,0.5319,71.61,1483.3

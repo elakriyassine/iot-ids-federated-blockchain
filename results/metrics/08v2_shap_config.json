@@ -1,0 +1,231 @@
+{
+ "modele": {
+  "fichier": "models/main_model.pth",
+  "sha256": "2b4e31284edc653af718428856c0a043b68c9677a34f403140f8abe32eba231d",
+  "hash_modele": "54ef99701dab6534feb44c8d81b8247fbbffa6f742c6fb0560ebcdd4987ae5b6",
+  "f1_macro_val": 0.8563776432910131,
+  "f1_macro_test": 0.8244989115231034
+ },
+ "shap": {
+  "methode": "KernelExplainer",
+  "wrapper": "moyenne temporelle (15, 39) -> (39,)",
+  "fond": 100,
+  "expliquees": 300,
+  "nsamples": 500,
+  "duree_s": 2584.7,
+  "top_10": [
+   "Number",
+   "Tot sum",
+   "ack_flag_number",
+   "UDP",
+   "AVG",
+   "syn_flag_number",
+   "ack_count",
+   "ICMP",
+   "Tot size",
+   "HTTPS"
+  ]
+ },
+ "pfi": {
+  "fenetres": 1000,
+  "repetitions": 5,
+  "f1_reference": 0.8259,
+  "top_10": [
+   "Number",
+   "Tot sum",
+   "AVG",
+   "HTTPS",
+   "ack_count",
+   "ack_flag_number",
+   "ICMP",
+   "UDP",
+   "syn_flag_number",
+   "Protocol Type"
+  ]
+ },
+ "attention": {
+  "fenetres": 500,
+  "pas_max": 7,
+  "entropie_moyenne": 3.6389
+ },
+ "spearman_shap_pfi": {
+  "global": 0.8941,
+  "p": 1.7830535227046093e-14,
+  "par_groupe": {
+   "BENIGN": 0.7352,
+   "DDoS": 0.763,
+   "DoS": 0.7156,
+   "Mirai": 0.7731,
+   "Recon": 0.6063,
+   "Injection": 0.6397,
+   "Other": 0.7662
+  }
+ },
+ "communes_top20": 17,
+ "fidelite_globale": [
+  {
+   "K": 5,
+   "F1_no_mask": 0.8259,
+   "F1_SHAP_mask": 0.3858,
+   "F1_random_mask": 0.6029,
+   "F1_random_std": 0.0705,
+   "SHAP_drop": 0.4401,
+   "Random_drop": 0.223
+  },
+  {
+   "K": 10,
+   "F1_no_mask": 0.8259,
+   "F1_SHAP_mask": 0.1635,
+   "F1_random_mask": 0.4353,
+   "F1_random_std": 0.0813,
+   "SHAP_drop": 0.6624,
+   "Random_drop": 0.3906
+  },
+  {
+   "K": 15,
+   "F1_no_mask": 0.8259,
+   "F1_SHAP_mask": 0.1475,
+   "F1_random_mask": 0.3207,
+   "F1_random_std": 0.063,
+   "SHAP_drop": 0.6785,
+   "Random_drop": 0.5052
+  },
+  {
+   "K": 20,
+   "F1_no_mask": 0.8259,
+   "F1_SHAP_mask": 0.0878,
+   "F1_random_mask": 0.2351,
+   "F1_random_std": 0.0507,
+   "SHAP_drop": 0.7381,
+   "Random_drop": 0.5908
+  }
+ ],
+ "alertes": {
+  "n": 30,
+  "graine": 42,
+  "k": [
+   1,
+   3,
+   5,
+   10
+  ],
+  "tirages_aleatoires": 5,
+  "fidelite": [
+   {
+    "k": 1,
+    "baisse_topk_moyenne": 0.5116960292671107,
+    "baisse_aleatoire_moyenne": 0.08018272121747334,
+    "part_topk_superieure": 0.8333333333333334,
+    "n_alertes": 30
+   },
+   {
+    "k": 3,
+    "baisse_topk_moyenne": 0.8446280111386607,
+    "baisse_aleatoire_moyenne": 0.13453392386436464,
+    "part_topk_superieure": 0.9666666666666667,
+    "n_alertes": 30
+   },
+   {
+    "k": 5,
+    "baisse_topk_moyenne": 0.8820438761201856,
+    "baisse_aleatoire_moyenne": 0.22291426143298546,
+    "part_topk_superieure": 0.9666666666666667,
+    "n_alertes": 30
+   },
+   {
+    "k": 10,
+    "baisse_topk_moyenne": 0.9104089112582162,
+    "baisse_aleatoire_moyenne": 0.46672849460931803,
+    "part_topk_superieure": 0.9333333333333333,
+    "n_alertes": 30
+   }
+  ]
+ },
+ "groupes_top_features": {
+  "BENIGN": [
+   "Number",
+   "ack_flag_number",
+   "HTTPS",
+   "Max",
+   "psh_flag_number",
+   "syn_flag_number",
+   "Tot sum",
+   "Std",
+   "rst_flag_number",
+   "Variance"
+  ],
+  "DDoS": [
+   "ICMP",
+   "Tot sum",
+   "ack_count",
+   "syn_flag_number",
+   "AVG",
+   "Tot size",
+   "ack_flag_number",
+   "UDP",
+   "psh_flag_number",
+   "Protocol Type"
+  ],
+  "DoS": [
+   "syn_count",
+   "UDP",
+   "syn_flag_number",
+   "Tot sum",
+   "AVG",
+   "ICMP",
+   "ack_count",
+   "Tot size",
+   "ack_flag_number",
+   "rst_flag_number"
+  ],
+  "Mirai": [
+   "UDP",
+   "Protocol Type",
+   "Tot sum",
+   "AVG",
+   "Tot size",
+   "ack_flag_number",
+   "Number",
+   "Std",
+   "syn_flag_number",
+   "Max"
+  ],
+  "Recon": [
+   "Number",
+   "ack_flag_number",
+   "rst_flag_number",
+   "Time_To_Live",
+   "syn_flag_number",
+   "syn_count",
+   "psh_flag_number",
+   "HTTPS",
+   "TCP",
+   "Rate"
+  ],
+  "Injection": [
+   "Time_To_Live",
+   "ack_flag_number",
+   "Tot sum",
+   "Std",
+   "psh_flag_number",
+   "Number",
+   "ICMP",
+   "HTTPS",
+   "TCP",
+   "HTTP"
+  ],
+  "Other": [
+   "Number",
+   "HTTPS",
+   "ack_count",
+   "ack_flag_number",
+   "AVG",
+   "SSH",
+   "Max",
+   "Tot size",
+   "HTTP",
+   "psh_flag_number"
+  ]
+ },
+ "graine": 42
+}

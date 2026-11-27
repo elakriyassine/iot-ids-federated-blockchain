@@ -1,0 +1,89 @@
+[13:18:43] aggregateur | agent SPADE aggregator@prosody connecte (TLS verifie), FSM OUVERTURE_ROUND -> COLLECTE -> CONSENSUS -> AGREGATION -> PUBLICATION_GLOBAL -> BLOCKCHAIN
+[13:18:43] aggregateur | torch 2.11.0+cpu | threads 4 (interop 1) | MKL True | oneDNN True | linux
+[13:18:43] aggregateur | R01 etat OUVERTURE_ROUND
+[13:18:43] aggregateur | presence XMPP : esp32@prosody indisponible (unavailable)
+[13:18:43] aggregateur | presence XMPP : rpizero@prosody indisponible (unavailable)
+[13:18:43] aggregateur | presence XMPP : rpi3@prosody indisponible (unavailable)
+[13:18:43] aggregateur | presence XMPP : jetson@prosody indisponible (unavailable)
+[13:18:43] aggregateur | presence XMPP : gateway@prosody indisponible (unavailable)
+[13:18:43] aggregateur | presence XMPP : rpi3@prosody disponible (chat)
+[13:18:43] aggregateur | presence XMPP : gateway@prosody disponible (chat)
+[13:18:43] aggregateur | presence XMPP : jetson@prosody disponible (chat)
+[13:18:57] aggregateur | presence XMPP : esp32@prosody disponible (available)
+[13:18:57] aggregateur | presence XMPP : rpizero@prosody disponible (available)
+[13:19:00] aggregateur | R01 etat COLLECTE
+[13:22:36] aggregateur | R01 etat CONSENSUS
+[13:22:45] aggregateur | R01 etat AGREGATION
+[13:23:07] aggregateur | R01 etat PUBLICATION_GLOBAL
+[13:23:08] aggregateur | R01 etat BLOCKCHAIN
+[13:23:24] aggregateur | R01 | Val F1=0.8001 | consensus={'ESP32': 'ACCEPTED', 'RPi_Zero': 'ACCEPTED', 'RPi_3': 'ACCEPTED', 'Jetson_Nano': 'ACCEPTED', 'Gateway': 'REJECTED'} | exclus=[] | blocs divergents=[] | onchain={'verifie': True, 'ecarts': []} | 280s
+[13:23:24] aggregateur | R02 etat OUVERTURE_ROUND
+[13:23:32] aggregateur | R02 etat COLLECTE
+[13:25:56] aggregateur | R02 etat CONSENSUS
+[13:26:05] aggregateur | R02 etat AGREGATION
+[13:26:23] aggregateur | R02 etat PUBLICATION_GLOBAL
+[13:26:24] aggregateur | R02 etat BLOCKCHAIN
+[13:26:36] aggregateur | R02 | Val F1=0.8115 | consensus={'ESP32': 'ACCEPTED', 'RPi_Zero': 'ACCEPTED', 'RPi_3': 'ACCEPTED', 'Jetson_Nano': 'ACCEPTED', 'Gateway': 'REJECTED'} | exclus=[] | blocs divergents=[] | onchain={'verifie': True, 'ecarts': []} | 192s
+[13:26:36] aggregateur | R03 etat OUVERTURE_ROUND
+[13:26:45] aggregateur | R03 etat COLLECTE
+[13:30:24] aggregateur | R03 etat CONSENSUS
+[13:30:32] aggregateur | R03 etat AGREGATION
+[13:30:47] aggregateur | R03 etat PUBLICATION_GLOBAL
+[13:30:47] aggregateur | R03 etat BLOCKCHAIN
+[13:30:56] aggregateur | R03 | Val F1=0.7829 | consensus={'ESP32': 'ACCEPTED', 'RPi_Zero': 'ACCEPTED', 'RPi_3': 'ACCEPTED', 'Jetson_Nano': 'ACCEPTED', 'Gateway': 'REJECTED'} | exclus=[] | blocs divergents=[] | onchain={'verifie': True, 'ecarts': []} | 260s
+[13:30:56] aggregateur | R04 etat OUVERTURE_ROUND
+[13:31:04] aggregateur | R04 etat COLLECTE
+[13:33:28] aggregateur | R04 etat CONSENSUS
+[13:33:36] aggregateur | R04 etat AGREGATION
+[13:33:50] aggregateur | R04 etat PUBLICATION_GLOBAL
+[13:33:50] aggregateur | R04 etat BLOCKCHAIN
+[13:34:00] aggregateur | R04 | Val F1=0.8311 | consensus={'ESP32': 'ACCEPTED', 'RPi_Zero': 'ACCEPTED', 'RPi_3': 'ACCEPTED', 'Jetson_Nano': 'ACCEPTED', 'Gateway': 'REJECTED'} | exclus=[] | blocs divergents=[] | onchain={'verifie': True, 'ecarts': []} | 184s
+[13:34:00] aggregateur | R05 etat OUVERTURE_ROUND
+[13:34:08] aggregateur | R05 etat COLLECTE
+[13:36:40] aggregateur | R05 etat CONSENSUS
+[13:36:48] aggregateur | R05 etat AGREGATION
+[13:37:03] aggregateur | R05 etat PUBLICATION_GLOBAL
+[13:37:03] aggregateur | R05 etat BLOCKCHAIN
+[13:37:12] aggregateur | R05 | Val F1=0.8250 | consensus={'ESP32': 'ACCEPTED', 'RPi_Zero': 'ACCEPTED', 'RPi_3': 'ACCEPTED', 'Jetson_Nano': 'ACCEPTED', 'Gateway': 'REJECTED'} | exclus=[] | blocs divergents=[] | onchain={'verifie': True, 'ecarts': []} | 192s
+[13:37:12] aggregateur | R06 etat OUVERTURE_ROUND
+[13:37:20] aggregateur | R06 etat COLLECTE
+[13:39:52] aggregateur | R06 etat CONSENSUS
+[13:40:00] aggregateur | R06 etat AGREGATION
+[13:40:14] aggregateur | R06 etat PUBLICATION_GLOBAL
+[13:40:15] aggregateur | R06 etat BLOCKCHAIN
+[13:40:24] aggregateur | R06 | Val F1=0.8127 | consensus={'ESP32': 'ACCEPTED', 'RPi_Zero': 'ACCEPTED', 'RPi_3': 'ACCEPTED', 'Jetson_Nano': 'ACCEPTED', 'Gateway': 'REJECTED'} | exclus=['Gateway'] | blocs divergents=[] | onchain={'verifie': True, 'ecarts': []} | 192s
+[13:40:24] aggregateur | R07 etat OUVERTURE_ROUND
+[13:40:32] aggregateur | R07 etat COLLECTE
+[13:42:56] aggregateur | R07 etat CONSENSUS
+[13:43:04] aggregateur | R07 etat AGREGATION
+[13:43:19] aggregateur | R07 etat PUBLICATION_GLOBAL
+[13:43:19] aggregateur | R07 etat BLOCKCHAIN
+[13:43:28] aggregateur | R07 | Val F1=0.8286 | consensus={'ESP32': 'ACCEPTED', 'RPi_Zero': 'ACCEPTED', 'RPi_3': 'ACCEPTED', 'Jetson_Nano': 'ACCEPTED'} | exclus=['Gateway'] | blocs divergents=[] | onchain={'verifie': True, 'ecarts': []} | 184s
+[13:43:28] aggregateur | R08 etat OUVERTURE_ROUND
+[13:43:36] aggregateur | R08 etat COLLECTE
+[13:46:00] aggregateur | R08 etat CONSENSUS
+[13:46:08] aggregateur | R08 etat AGREGATION
+[13:46:23] aggregateur | R08 etat PUBLICATION_GLOBAL
+[13:46:23] aggregateur | R08 etat BLOCKCHAIN
+[13:46:32] aggregateur | R08 | Val F1=0.8125 | consensus={'ESP32': 'ACCEPTED', 'RPi_Zero': 'ACCEPTED', 'RPi_3': 'ACCEPTED', 'Jetson_Nano': 'ACCEPTED'} | exclus=['Gateway'] | blocs divergents=[] | onchain={'verifie': True, 'ecarts': []} | 184s
+[13:46:32] aggregateur | R09 etat OUVERTURE_ROUND
+[13:46:40] aggregateur | R09 etat COLLECTE
+[13:48:58] aggregateur | R09 etat CONSENSUS
+[13:49:06] aggregateur | R09 etat AGREGATION
+[13:49:20] aggregateur | R09 etat PUBLICATION_GLOBAL
+[13:49:21] aggregateur | R09 etat BLOCKCHAIN
+[13:49:30] aggregateur | R09 | Val F1=0.8124 | consensus={'ESP32': 'ACCEPTED', 'RPi_Zero': 'ACCEPTED', 'RPi_3': 'ACCEPTED', 'Jetson_Nano': 'ACCEPTED'} | exclus=['Gateway'] | blocs divergents=[] | onchain={'verifie': True, 'ecarts': []} | 178s
+[13:49:30] aggregateur | R10 etat OUVERTURE_ROUND
+[13:49:38] aggregateur | R10 etat COLLECTE
+[13:51:55] aggregateur | R10 etat CONSENSUS
+[13:52:03] aggregateur | R10 etat AGREGATION
+[13:52:17] aggregateur | R10 etat PUBLICATION_GLOBAL
+[13:52:17] aggregateur | presence XMPP : gateway@prosody indisponible (unavailable)
+[13:52:17] aggregateur | presence XMPP : jetson@prosody indisponible (unavailable)
+[13:52:17] aggregateur | presence XMPP : rpi3@prosody indisponible (unavailable)
+[13:52:17] aggregateur | presence XMPP : esp32@prosody indisponible (unavailable)
+[13:52:17] aggregateur | presence XMPP : rpizero@prosody indisponible (unavailable)
+[13:52:18] aggregateur | R10 etat BLOCKCHAIN
+[13:52:27] aggregateur | R10 | Val F1=0.7823 | consensus={'ESP32': 'ACCEPTED', 'RPi_Zero': 'ACCEPTED', 'RPi_3': 'ACCEPTED', 'Jetson_Nano': 'ACCEPTED'} | exclus=['Gateway'] | blocs divergents=[] | onchain={'verifie': True, 'ecarts': []} | 177s
+[13:52:42] aggregateur | termine | TEST F1=0.7759
+[13:52:42] aggregateur | termine (FSM)

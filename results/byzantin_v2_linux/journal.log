@@ -1,0 +1,39 @@
+[2026-10-09 12:53:28] torch 2.11.0+cpu | threads 4 (interop 1) | MKL True | oneDNN True | AVX2 | linux x86_64
+[2026-10-09 12:53:31] donnees et modele de depart de NB07 v2 verifies contre shared_v2 (3 s) ; Params(n_rounds=10, local_epochs=3, local_batch=32, lr=0.0001, weight_decay=0.0001, clip=0.5, fraction_val_locale=0.2, fraction_donnees=0.15, graine_donnees=42, eval_batch=1024)
+[2026-10-09 12:53:31] 1att_bruit_gaussien_r1__Vote_Confiance_v2__s42 | attaquants=['Gateway'] | depart
+[2026-10-09 12:53:54]   R01 | Val F1=0.8001 | 23.2s | exclus=[]
+[2026-10-09 12:54:15]   R02 | Val F1=0.8116 | 20.4s | exclus=[]
+[2026-10-09 12:54:39]   R03 | Val F1=0.7831 | 24.3s | exclus=[]
+[2026-10-09 12:55:19]   R04 | Val F1=0.8300 | 39.7s | exclus=[]
+[2026-10-09 12:56:07]   R05 | Val F1=0.8262 | 48.3s | exclus=[]
+[2026-10-09 12:56:53]   R06 | Val F1=0.8034 | 45.8s | exclus=['Gateway']
+[2026-10-09 12:57:24]   R07 | Val F1=0.8290 | 30.9s | exclus=['Gateway']
+[2026-10-09 12:58:09]   R08 | Val F1=0.8278 | 45.0s | exclus=['Gateway']
+[2026-10-09 12:58:50]   R09 | Val F1=0.8130 | 41.6s | exclus=['Gateway']
+[2026-10-09 12:59:33]   R10 | Val F1=0.7861 | 42.8s | exclus=['Gateway']
+[2026-10-09 12:59:37] 1att_bruit_gaussien_r1__Vote_Confiance_v2__s42 termine : VAL F1 final 0.786098, TEST F1 0.760348
+[2026-10-09 12:59:37] 2att_collusion_r1__Vote_Confiance_v2__s42 | attaquants=['RPi_Zero', 'Gateway'] | depart
+[2026-10-09 13:00:30]   R01 | Val F1=0.5368 | 52.9s | exclus=[]
+[2026-10-09 13:01:14]   R02 | Val F1=0.5368 | 43.8s | exclus=[]
+[2026-10-09 13:02:11]   R03 | Val F1=0.5368 | 57.0s | exclus=[]
+[2026-10-09 13:03:05]   R04 | Val F1=0.5368 | 54.2s | exclus=[]
+[2026-10-09 13:03:55]   R05 | Val F1=0.5368 | 49.3s | exclus=[]
+[2026-10-09 13:04:45]   R06 | Val F1=0.5368 | 50.4s | exclus=[]
+[2026-10-09 13:05:39]   R07 | Val F1=0.5368 | 54.2s | exclus=['Gateway', 'RPi_Zero']
+[2026-10-09 13:06:15]   R08 | Val F1=0.7498 | 35.3s | exclus=['Gateway', 'RPi_Zero']
+[2026-10-09 13:06:44]   R09 | Val F1=0.7490 | 28.8s | exclus=['Gateway', 'RPi_Zero']
+[2026-10-09 13:07:12]   R10 | Val F1=0.7493 | 28.6s | exclus=['Gateway', 'RPi_Zero']
+[2026-10-09 13:07:16] 2att_collusion_r1__Vote_Confiance_v2__s42 termine : VAL F1 final 0.749320, TEST F1 0.789067
+[2026-10-09 13:07:17] 1att_sign_flip_r1__Vote_Confiance_v2__s42 | attaquants=['Gateway'] | depart
+[2026-10-09 13:08:02]   R01 | Val F1=0.7665 | 45.0s | exclus=[]
+[2026-10-09 13:08:51]   R02 | Val F1=0.7853 | 49.2s | exclus=[]
+[2026-10-09 13:09:40]   R03 | Val F1=0.8127 | 49.6s | exclus=[]
+[2026-10-09 13:10:11]   R04 | Val F1=0.7142 | 30.5s | exclus=[]
+[2026-10-09 13:10:43]   R05 | Val F1=0.8279 | 32.4s | exclus=[]
+[2026-10-09 13:11:11]   R06 | Val F1=0.8038 | 27.3s | exclus=[]
+[2026-10-09 13:11:54]   R07 | Val F1=0.7330 | 43.6s | exclus=[]
+[2026-10-09 13:12:42]   R08 | Val F1=0.7950 | 47.4s | exclus=[]
+[2026-10-09 13:13:22]   R09 | Val F1=0.6983 | 40.6s | exclus=[]
+[2026-10-09 13:14:09]   R10 | Val F1=0.7970 | 46.7s | exclus=[]
+[2026-10-09 13:14:12] 1att_sign_flip_r1__Vote_Confiance_v2__s42 termine : VAL F1 final 0.797005, TEST F1 0.759130
+[2026-10-09 13:14:12] OK - simulation Linux : 3 scenario(s) en 20.8 min

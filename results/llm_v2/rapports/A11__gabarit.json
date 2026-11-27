@@ -1,0 +1,19 @@
+{
+ "alerte": "A11",
+ "type": "gabarit",
+ "texte": "DETECT\n- Detected class: DOS-TCP_FLOOD, model confidence 100.0%.\n- Decisive features (SHAP, this window): syn_count (SHAP +0.0966, value -0.5142); Tot size (SHAP +0.0910, value -0.3833); AVG (SHAP +0.0875, value -0.3833); TCP (SHAP +0.0634, value 0.8828); ICMP (SHAP +0.0625, value -0.3913).\n- Temporal focus: T7 of 15 (attention).\n- ATT&CK context (not an attribution): T1498.001 - Network Denial of Service: Direct Network Flood (Impact).\n- FIX3 traceability: input model of the FIX3 runs (1att_bruit_gaussien_r1, 2att_collusion_r1, 1att_sign_flip_r1) Round: 1 Global model hash (prefix): 54ef99701dab6534 Ledger block hash (prefix): not available Besu anchoring: not available for this model hash\n\nRESPOND\n- Isolate or rate-limit the source of the flagged traffic and preserve the window for analysis.\n- Confirm the alert with the network team before any blocking rule is made permanent.\n\nRECOVER\n- Restore normal service once the traffic returns to its baseline and monitor for recurrence.\n- Record the alert, the evidence above and the model hash in the incident log.",
+ "controle": {
+  "conforme": true,
+  "conforme_mitre": true,
+  "ids_cites": [
+   "T1498.001"
+  ],
+  "sections": [
+   "DETECT",
+   "RESPOND",
+   "RECOVER"
+  ],
+  "motifs": []
+ },
+ "empreinte_entree": "50278c6239ec30535cc2bdfe2873d64976bbe76202ebd6ff6c36ef378297b278"
+}

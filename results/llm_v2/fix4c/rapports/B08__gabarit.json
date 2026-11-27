@@ -1,0 +1,19 @@
+{
+ "alerte": "B08",
+ "type": "gabarit",
+ "texte": "DETECT\n- Detected class: DDOS-ICMP_FRAGMENTATION, model confidence 100.0%.\n- Decisive features (SHAP, this window): ICMP (SHAP +0.4578, value 2.432); Tot sum (SHAP +0.2174, value 3.768); Max (SHAP +0.0592, value 1.764); ack_flag_number (SHAP +0.0304, value -0.3854); Time_To_Live (SHAP -0.0304, value -0.1677).\n- Temporal focus: T5 of 15 (attention).\n- ATT&CK context (not an attribution): T1498.001 - Network Denial of Service: Direct Network Flood (Impact).\n- FIX3 traceability: input model of the FIX3 runs (1att_bruit_gaussien_r1, 2att_collusion_r1, 1att_sign_flip_r1) Round: 1 Global model hash (prefix): 54ef99701dab6534 Ledger block hash (prefix): not available Besu anchoring: not available for this model hash\n\nRESPOND\n- Isolate or rate-limit the source of the flagged traffic and preserve the window for analysis.\n- Confirm the alert with the network team before any blocking rule is made permanent.\n\nRECOVER\n- Restore normal service once the traffic returns to its baseline and monitor for recurrence.\n- Record the alert, the evidence above and the model hash in the incident log.",
+ "controle": {
+  "conforme": true,
+  "conforme_mitre": true,
+  "ids_cites": [
+   "T1498.001"
+  ],
+  "sections": [
+   "DETECT",
+   "RESPOND",
+   "RECOVER"
+  ],
+  "motifs": []
+ },
+ "empreinte_entree": "db8086431dbe5c5cbc2b1d2bb1208ce3a98bcb3da40449c765f215f3298e97a1"
+}

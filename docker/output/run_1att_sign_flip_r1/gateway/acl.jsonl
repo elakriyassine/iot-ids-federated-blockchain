@@ -1,0 +1,350 @@
+{"sens": "recu", "performative": "request", "protocol": "fl-round", "thread": "1", "expediteur": "aggregator@prosody", "t": 1791559011.0932534}
+{"sens": "accepte", "type": "ouverture", "performative": "request", "protocol": "fl-round", "thread": 1, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791559011.116988}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "1", "expediteur": "jetson@prosody", "t": 1791559035.0700693}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": 1, "expediteur": "gateway@prosody", "t": 1791559035.14963}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 1, "destinataire": "ESP32", "type": "update", "t": 1791559035.1522608}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 1, "destinataire": "RPi_Zero", "type": "update", "t": 1791559035.1549425}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 1, "destinataire": "RPi_3", "type": "update", "t": 1791559035.1572578}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 1, "destinataire": "Jetson_Nano", "type": "update", "t": 1791559035.1591475}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 1, "destinataire": "aggregateur", "type": "update", "t": 1791559035.1609724}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 1, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791559035.180004}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 1, "emetteur": "Gateway", "statut": "signature valide", "t": 1791559035.1981592}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "1", "expediteur": "rpi3@prosody", "t": 1791559051.057575}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 1, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791559051.145812}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "1", "expediteur": "rpizero@prosody", "t": 1791559107.079321}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 1, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791559107.1031854}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "1", "expediteur": "esp32@prosody", "t": 1791559115.119213}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 1, "emetteur": "ESP32", "statut": "signature valide", "t": 1791559115.1462524}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": 1, "expediteur": "gateway@prosody", "t": 1791559155.2471209}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 1, "destinataire": "ESP32", "type": "vote", "t": 1791559155.2499259}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 1, "destinataire": "RPi_Zero", "type": "vote", "t": 1791559155.2528932}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 1, "destinataire": "RPi_3", "type": "vote", "t": 1791559155.2560935}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "1", "expediteur": "rpizero@prosody", "t": 1791559155.259119}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 1, "destinataire": "Jetson_Nano", "type": "vote", "t": 1791559155.2592144}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 1, "destinataire": "aggregateur", "type": "vote", "t": 1791559155.2623193}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 1, "emetteur": "Gateway", "statut": "signature valide", "t": 1791559155.2845325}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "1", "expediteur": "jetson@prosody", "t": 1791559155.2846596}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "1", "expediteur": "esp32@prosody", "t": 1791559155.2871716}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 1, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791559155.2950084}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "1", "expediteur": "rpi3@prosody", "t": 1791559155.2959795}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 1, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791559155.4042413}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 1, "emetteur": "ESP32", "statut": "signature valide", "t": 1791559155.4132314}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 1, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791559155.4225001}
+{"sens": "recu", "performative": "inform", "protocol": "fl-global", "thread": "1", "expediteur": "aggregator@prosody", "t": 1791559182.122908}
+{"sens": "accepte", "type": "global", "performative": "inform", "protocol": "fl-global", "thread": 1, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791559182.2262347}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-block", "thread": 1, "destinataire": "aggregateur", "type": "bloc", "t": 1791559182.2582119}
+{"sens": "recu", "performative": "request", "protocol": "fl-round", "thread": "2", "expediteur": "aggregator@prosody", "t": 1791559203.1275177}
+{"sens": "accepte", "type": "ouverture", "performative": "request", "protocol": "fl-round", "thread": 2, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791559203.1471665}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "2", "expediteur": "jetson@prosody", "t": 1791559219.0779438}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": 2, "expediteur": "gateway@prosody", "t": 1791559227.1455026}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 2, "destinataire": "ESP32", "type": "update", "t": 1791559227.14865}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 2, "destinataire": "RPi_Zero", "type": "update", "t": 1791559227.1522799}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 2, "destinataire": "RPi_3", "type": "update", "t": 1791559227.160362}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 2, "destinataire": "Jetson_Nano", "type": "update", "t": 1791559227.1631262}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 2, "destinataire": "aggregateur", "type": "update", "t": 1791559227.1651828}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 2, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791559227.1830683}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 2, "emetteur": "Gateway", "statut": "signature valide", "t": 1791559227.2003121}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "2", "expediteur": "rpi3@prosody", "t": 1791559243.0741737}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 2, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791559243.156999}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "2", "expediteur": "rpizero@prosody", "t": 1791559291.0512128}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 2, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791559291.1163127}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "2", "expediteur": "esp32@prosody", "t": 1791559299.107951}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 2, "emetteur": "ESP32", "statut": "signature valide", "t": 1791559299.1652076}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": 2, "expediteur": "gateway@prosody", "t": 1791559339.3454342}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "2", "expediteur": "esp32@prosody", "t": 1791559339.3462572}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 2, "destinataire": "ESP32", "type": "vote", "t": 1791559339.348472}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "2", "expediteur": "jetson@prosody", "t": 1791559339.348811}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 2, "destinataire": "RPi_Zero", "type": "vote", "t": 1791559339.3513246}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "2", "expediteur": "rpi3@prosody", "t": 1791559339.3516695}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 2, "destinataire": "RPi_3", "type": "vote", "t": 1791559339.353765}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "2", "expediteur": "rpizero@prosody", "t": 1791559339.3578556}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 2, "destinataire": "Jetson_Nano", "type": "vote", "t": 1791559339.3579445}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 2, "destinataire": "aggregateur", "type": "vote", "t": 1791559339.361505}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 2, "emetteur": "Gateway", "statut": "signature valide", "t": 1791559339.3787134}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 2, "emetteur": "ESP32", "statut": "signature valide", "t": 1791559339.3917947}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 2, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791559339.4031181}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 2, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791559339.420556}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 2, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791559339.4321244}
+{"sens": "recu", "performative": "inform", "protocol": "fl-global", "thread": "2", "expediteur": "aggregator@prosody", "t": 1791559366.9248633}
+{"sens": "accepte", "type": "global", "performative": "inform", "protocol": "fl-global", "thread": 2, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791559367.031504}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-block", "thread": 2, "destinataire": "aggregateur", "type": "bloc", "t": 1791559367.0531373}
+{"sens": "recu", "performative": "request", "protocol": "fl-round", "thread": "3", "expediteur": "aggregator@prosody", "t": 1791559387.2355814}
+{"sens": "accepte", "type": "ouverture", "performative": "request", "protocol": "fl-round", "thread": 3, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791559387.318203}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": 3, "expediteur": "gateway@prosody", "t": 1791559411.161154}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "3", "expediteur": "jetson@prosody", "t": 1791559411.161309}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 3, "destinataire": "ESP32", "type": "update", "t": 1791559411.164293}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 3, "destinataire": "RPi_Zero", "type": "update", "t": 1791559411.1681485}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 3, "destinataire": "RPi_3", "type": "update", "t": 1791559411.1720898}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 3, "destinataire": "Jetson_Nano", "type": "update", "t": 1791559411.1750524}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 3, "destinataire": "aggregateur", "type": "update", "t": 1791559411.1777015}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 3, "emetteur": "Gateway", "statut": "signature valide", "t": 1791559411.202064}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 3, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791559411.2200205}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "3", "expediteur": "rpi3@prosody", "t": 1791559427.116477}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 3, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791559427.1803334}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "3", "expediteur": "rpizero@prosody", "t": 1791559475.055467}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 3, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791559475.1140203}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "3", "expediteur": "esp32@prosody", "t": 1791559483.083165}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 3, "emetteur": "ESP32", "statut": "signature valide", "t": 1791559483.1623352}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": 3, "expediteur": "gateway@prosody", "t": 1791559523.4324188}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 3, "destinataire": "ESP32", "type": "vote", "t": 1791559523.4352057}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "3", "expediteur": "rpizero@prosody", "t": 1791559523.4377313}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 3, "destinataire": "RPi_Zero", "type": "vote", "t": 1791559523.439056}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "3", "expediteur": "jetson@prosody", "t": 1791559523.442426}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 3, "destinataire": "RPi_3", "type": "vote", "t": 1791559523.442548}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 3, "destinataire": "Jetson_Nano", "type": "vote", "t": 1791559523.447263}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "3", "expediteur": "rpi3@prosody", "t": 1791559523.4547977}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 3, "destinataire": "aggregateur", "type": "vote", "t": 1791559523.455262}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "3", "expediteur": "esp32@prosody", "t": 1791559523.4597096}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 3, "emetteur": "Gateway", "statut": "signature valide", "t": 1791559523.483563}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 3, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791559523.495038}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 3, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791559523.5065968}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 3, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791559523.525284}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 3, "emetteur": "ESP32", "statut": "signature valide", "t": 1791559523.5375903}
+{"sens": "recu", "performative": "inform", "protocol": "fl-global", "thread": "3", "expediteur": "aggregator@prosody", "t": 1791559551.2164521}
+{"sens": "accepte", "type": "global", "performative": "inform", "protocol": "fl-global", "thread": 3, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791559551.3272395}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-block", "thread": 3, "destinataire": "aggregateur", "type": "bloc", "t": 1791559551.3512082}
+{"sens": "recu", "performative": "request", "protocol": "fl-round", "thread": "4", "expediteur": "aggregator@prosody", "t": 1791559571.175292}
+{"sens": "accepte", "type": "ouverture", "performative": "request", "protocol": "fl-round", "thread": 4, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791559571.2092762}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "4", "expediteur": "jetson@prosody", "t": 1791559595.1140847}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": 4, "expediteur": "gateway@prosody", "t": 1791559595.1453831}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 4, "destinataire": "ESP32", "type": "update", "t": 1791559595.1478727}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 4, "destinataire": "RPi_Zero", "type": "update", "t": 1791559595.151271}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 4, "destinataire": "RPi_3", "type": "update", "t": 1791559595.1543143}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 4, "destinataire": "Jetson_Nano", "type": "update", "t": 1791559595.1568456}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 4, "destinataire": "aggregateur", "type": "update", "t": 1791559595.158973}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 4, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791559595.1779733}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 4, "emetteur": "Gateway", "statut": "signature valide", "t": 1791559595.1907876}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "4", "expediteur": "rpi3@prosody", "t": 1791559611.0907543}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 4, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791559611.154311}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "4", "expediteur": "rpizero@prosody", "t": 1791559659.1304004}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 4, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791559659.214916}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "4", "expediteur": "esp32@prosody", "t": 1791559675.0750997}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 4, "emetteur": "ESP32", "statut": "signature valide", "t": 1791559675.1690798}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": 4, "expediteur": "gateway@prosody", "t": 1791559715.287603}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 4, "destinataire": "ESP32", "type": "vote", "t": 1791559715.2920282}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "4", "expediteur": "rpi3@prosody", "t": 1791559715.2922084}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 4, "destinataire": "RPi_Zero", "type": "vote", "t": 1791559715.2961738}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 4, "destinataire": "RPi_3", "type": "vote", "t": 1791559715.2992659}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 4, "destinataire": "Jetson_Nano", "type": "vote", "t": 1791559715.3021848}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 4, "destinataire": "aggregateur", "type": "vote", "t": 1791559715.3060212}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "4", "expediteur": "rpizero@prosody", "t": 1791559715.3096733}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "4", "expediteur": "jetson@prosody", "t": 1791559715.3154962}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 4, "emetteur": "Gateway", "statut": "signature valide", "t": 1791559715.3247907}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "4", "expediteur": "esp32@prosody", "t": 1791559715.3257763}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 4, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791559715.3354785}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 4, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791559715.346803}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 4, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791559715.3560882}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 4, "emetteur": "ESP32", "statut": "signature valide", "t": 1791559715.4653742}
+{"sens": "recu", "performative": "inform", "protocol": "fl-global", "thread": "4", "expediteur": "aggregator@prosody", "t": 1791559742.0802588}
+{"sens": "accepte", "type": "global", "performative": "inform", "protocol": "fl-global", "thread": 4, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791559742.171478}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-block", "thread": 4, "destinataire": "aggregateur", "type": "bloc", "t": 1791559742.1941504}
+{"sens": "recu", "performative": "request", "protocol": "fl-round", "thread": "5", "expediteur": "aggregator@prosody", "t": 1791559763.1834466}
+{"sens": "accepte", "type": "ouverture", "performative": "request", "protocol": "fl-round", "thread": 5, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791559763.2809887}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "5", "expediteur": "jetson@prosody", "t": 1791559779.177765}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": 5, "expediteur": "gateway@prosody", "t": 1791559787.0892425}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 5, "destinataire": "ESP32", "type": "update", "t": 1791559787.0920188}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 5, "destinataire": "RPi_Zero", "type": "update", "t": 1791559787.0968285}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 5, "destinataire": "RPi_3", "type": "update", "t": 1791559787.0990057}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 5, "destinataire": "Jetson_Nano", "type": "update", "t": 1791559787.1009953}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 5, "destinataire": "aggregateur", "type": "update", "t": 1791559787.1030707}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 5, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791559787.1194594}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 5, "emetteur": "Gateway", "statut": "signature valide", "t": 1791559787.1365042}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "5", "expediteur": "rpi3@prosody", "t": 1791559803.084385}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 5, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791559803.1872315}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "5", "expediteur": "rpizero@prosody", "t": 1791559851.0633938}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 5, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791559851.1521456}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "5", "expediteur": "esp32@prosody", "t": 1791559859.0548646}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 5, "emetteur": "ESP32", "statut": "signature valide", "t": 1791559859.0848806}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": 5, "expediteur": "gateway@prosody", "t": 1791559899.187144}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 5, "destinataire": "ESP32", "type": "vote", "t": 1791559899.1898386}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 5, "destinataire": "RPi_Zero", "type": "vote", "t": 1791559899.1922655}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 5, "destinataire": "RPi_3", "type": "vote", "t": 1791559899.1949673}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "5", "expediteur": "esp32@prosody", "t": 1791559899.1958785}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 5, "destinataire": "Jetson_Nano", "type": "vote", "t": 1791559899.1985006}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "5", "expediteur": "rpi3@prosody", "t": 1791559899.1993778}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 5, "destinataire": "aggregateur", "type": "vote", "t": 1791559899.20152}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "5", "expediteur": "jetson@prosody", "t": 1791559899.2199757}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 5, "emetteur": "Gateway", "statut": "signature valide", "t": 1791559899.2215385}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 5, "emetteur": "ESP32", "statut": "signature valide", "t": 1791559899.2328622}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "5", "expediteur": "rpizero@prosody", "t": 1791559899.2336898}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 5, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791559899.2442672}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 5, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791559899.3611467}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 5, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791559899.3713887}
+{"sens": "recu", "performative": "inform", "protocol": "fl-global", "thread": "5", "expediteur": "aggregator@prosody", "t": 1791559927.167004}
+{"sens": "accepte", "type": "global", "performative": "inform", "protocol": "fl-global", "thread": 5, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791559927.2716691}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-block", "thread": 5, "destinataire": "aggregateur", "type": "bloc", "t": 1791559927.301295}
+{"sens": "recu", "performative": "request", "protocol": "fl-round", "thread": "6", "expediteur": "aggregator@prosody", "t": 1791559947.1067703}
+{"sens": "accepte", "type": "ouverture", "performative": "request", "protocol": "fl-round", "thread": 6, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791559947.1932528}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "6", "expediteur": "jetson@prosody", "t": 1791559963.1139681}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": 6, "expediteur": "gateway@prosody", "t": 1791559971.063366}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 6, "destinataire": "ESP32", "type": "update", "t": 1791559971.0664356}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 6, "destinataire": "RPi_Zero", "type": "update", "t": 1791559971.0691695}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 6, "destinataire": "RPi_3", "type": "update", "t": 1791559971.071743}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 6, "destinataire": "Jetson_Nano", "type": "update", "t": 1791559971.076482}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 6, "destinataire": "aggregateur", "type": "update", "t": 1791559971.0788503}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 6, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791559971.0952392}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 6, "emetteur": "Gateway", "statut": "signature valide", "t": 1791559971.118675}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "6", "expediteur": "rpi3@prosody", "t": 1791559987.0654833}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 6, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791559987.0849144}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "6", "expediteur": "rpizero@prosody", "t": 1791560035.0744503}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 6, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791560035.1367173}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "6", "expediteur": "esp32@prosody", "t": 1791560043.120008}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 6, "emetteur": "ESP32", "statut": "signature valide", "t": 1791560043.1802783}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": 6, "expediteur": "gateway@prosody", "t": 1791560083.248487}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "6", "expediteur": "rpi3@prosody", "t": 1791560083.2507856}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 6, "destinataire": "ESP32", "type": "vote", "t": 1791560083.251325}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 6, "destinataire": "RPi_Zero", "type": "vote", "t": 1791560083.2541366}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 6, "destinataire": "RPi_3", "type": "vote", "t": 1791560083.2583435}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "6", "expediteur": "jetson@prosody", "t": 1791560083.264828}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 6, "destinataire": "Jetson_Nano", "type": "vote", "t": 1791560083.263212}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "6", "expediteur": "rpizero@prosody", "t": 1791560083.2694554}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 6, "destinataire": "aggregateur", "type": "vote", "t": 1791560083.269651}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "6", "expediteur": "esp32@prosody", "t": 1791560083.2733176}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 6, "emetteur": "Gateway", "statut": "signature valide", "t": 1791560083.2929533}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 6, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791560083.3062358}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 6, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791560083.3337054}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 6, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791560083.352312}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 6, "emetteur": "ESP32", "statut": "signature valide", "t": 1791560083.366788}
+{"sens": "recu", "performative": "inform", "protocol": "fl-global", "thread": "6", "expediteur": "aggregator@prosody", "t": 1791560110.550183}
+{"sens": "accepte", "type": "global", "performative": "inform", "protocol": "fl-global", "thread": 6, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791560110.569741}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-block", "thread": 6, "destinataire": "aggregateur", "type": "bloc", "t": 1791560110.5882287}
+{"sens": "recu", "performative": "request", "protocol": "fl-round", "thread": "7", "expediteur": "aggregator@prosody", "t": 1791560131.1492767}
+{"sens": "accepte", "type": "ouverture", "performative": "request", "protocol": "fl-round", "thread": 7, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791560131.1684508}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "7", "expediteur": "jetson@prosody", "t": 1791560147.1401868}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": 7, "expediteur": "gateway@prosody", "t": 1791560155.0515583}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 7, "destinataire": "ESP32", "type": "update", "t": 1791560155.0557675}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 7, "destinataire": "RPi_Zero", "type": "update", "t": 1791560155.0583038}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 7, "destinataire": "RPi_3", "type": "update", "t": 1791560155.0605366}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 7, "destinataire": "Jetson_Nano", "type": "update", "t": 1791560155.0624952}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 7, "destinataire": "aggregateur", "type": "update", "t": 1791560155.0645583}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 7, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791560155.090574}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 7, "emetteur": "Gateway", "statut": "signature valide", "t": 1791560155.1104372}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "7", "expediteur": "rpi3@prosody", "t": 1791560171.090622}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 7, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791560171.1672564}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "7", "expediteur": "esp32@prosody", "t": 1791560227.1251352}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "7", "expediteur": "rpizero@prosody", "t": 1791560227.1305878}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 7, "emetteur": "ESP32", "statut": "signature valide", "t": 1791560227.2330863}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 7, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791560227.253299}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "7", "expediteur": "rpi3@prosody", "t": 1791560267.1547847}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": 7, "expediteur": "gateway@prosody", "t": 1791560267.154007}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 7, "destinataire": "ESP32", "type": "vote", "t": 1791560267.158114}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 7, "destinataire": "RPi_Zero", "type": "vote", "t": 1791560267.1611176}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 7, "destinataire": "RPi_3", "type": "vote", "t": 1791560267.1633482}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 7, "destinataire": "Jetson_Nano", "type": "vote", "t": 1791560267.1658723}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "7", "expediteur": "esp32@prosody", "t": 1791560267.1667488}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 7, "destinataire": "aggregateur", "type": "vote", "t": 1791560267.169721}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 7, "emetteur": "Gateway", "statut": "signature valide", "t": 1791560267.1844718}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 7, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791560267.197102}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "7", "expediteur": "jetson@prosody", "t": 1791560267.208147}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 7, "emetteur": "ESP32", "statut": "signature valide", "t": 1791560267.207505}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "7", "expediteur": "rpizero@prosody", "t": 1791560267.2252564}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 7, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791560267.3181515}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 7, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791560267.3302684}
+{"sens": "recu", "performative": "inform", "protocol": "fl-global", "thread": "7", "expediteur": "aggregator@prosody", "t": 1791560295.2280416}
+{"sens": "accepte", "type": "global", "performative": "inform", "protocol": "fl-global", "thread": 7, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791560295.3271346}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-block", "thread": 7, "destinataire": "aggregateur", "type": "bloc", "t": 1791560295.3523774}
+{"sens": "recu", "performative": "request", "protocol": "fl-round", "thread": "8", "expediteur": "aggregator@prosody", "t": 1791560315.229414}
+{"sens": "accepte", "type": "ouverture", "performative": "request", "protocol": "fl-round", "thread": 8, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791560315.3166256}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "8", "expediteur": "jetson@prosody", "t": 1791560339.0632918}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": 8, "expediteur": "gateway@prosody", "t": 1791560339.1002269}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 8, "destinataire": "ESP32", "type": "update", "t": 1791560339.103321}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 8, "destinataire": "RPi_Zero", "type": "update", "t": 1791560339.1051443}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 8, "destinataire": "RPi_3", "type": "update", "t": 1791560339.1071815}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 8, "destinataire": "Jetson_Nano", "type": "update", "t": 1791560339.109401}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 8, "destinataire": "aggregateur", "type": "update", "t": 1791560339.111228}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 8, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791560339.12624}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 8, "emetteur": "Gateway", "statut": "signature valide", "t": 1791560339.1393855}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "8", "expediteur": "rpi3@prosody", "t": 1791560355.0924816}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 8, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791560355.2028296}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "8", "expediteur": "rpizero@prosody", "t": 1791560403.087312}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 8, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791560403.152858}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "8", "expediteur": "esp32@prosody", "t": 1791560411.1290808}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 8, "emetteur": "ESP32", "statut": "signature valide", "t": 1791560411.1950257}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "8", "expediteur": "rpizero@prosody", "t": 1791560451.2575016}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": 8, "expediteur": "gateway@prosody", "t": 1791560451.3128579}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 8, "destinataire": "ESP32", "type": "vote", "t": 1791560451.3190331}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 8, "destinataire": "RPi_Zero", "type": "vote", "t": 1791560451.321481}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 8, "destinataire": "RPi_3", "type": "vote", "t": 1791560451.324508}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 8, "destinataire": "Jetson_Nano", "type": "vote", "t": 1791560451.3279085}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "8", "expediteur": "esp32@prosody", "t": 1791560451.3297446}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 8, "destinataire": "aggregateur", "type": "vote", "t": 1791560451.3309982}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "8", "expediteur": "rpi3@prosody", "t": 1791560451.3338428}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "8", "expediteur": "jetson@prosody", "t": 1791560451.3429525}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 8, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791560451.3550766}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 8, "emetteur": "Gateway", "statut": "signature valide", "t": 1791560451.3712761}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 8, "emetteur": "ESP32", "statut": "signature valide", "t": 1791560451.3806767}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 8, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791560451.3898785}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 8, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791560451.3994167}
+{"sens": "recu", "performative": "inform", "protocol": "fl-global", "thread": "8", "expediteur": "aggregator@prosody", "t": 1791560478.6019459}
+{"sens": "accepte", "type": "global", "performative": "inform", "protocol": "fl-global", "thread": 8, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791560478.7105653}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-block", "thread": 8, "destinataire": "aggregateur", "type": "bloc", "t": 1791560478.734674}
+{"sens": "recu", "performative": "request", "protocol": "fl-round", "thread": "9", "expediteur": "aggregator@prosody", "t": 1791560499.2136056}
+{"sens": "accepte", "type": "ouverture", "performative": "request", "protocol": "fl-round", "thread": 9, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791560499.3230166}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": 9, "expediteur": "gateway@prosody", "t": 1791560523.102267}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 9, "destinataire": "ESP32", "type": "update", "t": 1791560523.1050587}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 9, "destinataire": "RPi_Zero", "type": "update", "t": 1791560523.1076221}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 9, "destinataire": "RPi_3", "type": "update", "t": 1791560523.1099858}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 9, "destinataire": "Jetson_Nano", "type": "update", "t": 1791560523.112323}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 9, "destinataire": "aggregateur", "type": "update", "t": 1791560523.1147733}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 9, "emetteur": "Gateway", "statut": "signature valide", "t": 1791560523.1335871}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "9", "expediteur": "jetson@prosody", "t": 1791560523.1445112}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 9, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791560523.2543216}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "9", "expediteur": "rpi3@prosody", "t": 1791560539.0875113}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 9, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791560539.1067193}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "9", "expediteur": "rpizero@prosody", "t": 1791560587.066497}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 9, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791560587.1472347}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "9", "expediteur": "esp32@prosody", "t": 1791560603.1152306}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 9, "emetteur": "ESP32", "statut": "signature valide", "t": 1791560603.2205257}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "9", "expediteur": "rpizero@prosody", "t": 1791560643.300967}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": 9, "expediteur": "gateway@prosody", "t": 1791560643.3010542}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 9, "destinataire": "ESP32", "type": "vote", "t": 1791560643.306224}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 9, "destinataire": "RPi_Zero", "type": "vote", "t": 1791560643.3119862}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 9, "destinataire": "RPi_3", "type": "vote", "t": 1791560643.3188221}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 9, "destinataire": "Jetson_Nano", "type": "vote", "t": 1791560643.3221674}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 9, "destinataire": "aggregateur", "type": "vote", "t": 1791560643.325318}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 9, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791560643.3392944}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 9, "emetteur": "Gateway", "statut": "signature valide", "t": 1791560643.3561273}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "9", "expediteur": "rpi3@prosody", "t": 1791560643.3907766}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "9", "expediteur": "jetson@prosody", "t": 1791560643.3950434}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "9", "expediteur": "esp32@prosody", "t": 1791560643.397602}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 9, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791560643.4689262}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 9, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791560643.4826152}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 9, "emetteur": "ESP32", "statut": "signature valide", "t": 1791560643.4967735}
+{"sens": "recu", "performative": "inform", "protocol": "fl-global", "thread": "9", "expediteur": "aggregator@prosody", "t": 1791560670.3798463}
+{"sens": "accepte", "type": "global", "performative": "inform", "protocol": "fl-global", "thread": 9, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791560670.3996418}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-block", "thread": 9, "destinataire": "aggregateur", "type": "bloc", "t": 1791560670.4209514}
+{"sens": "recu", "performative": "request", "protocol": "fl-round", "thread": "10", "expediteur": "aggregator@prosody", "t": 1791560691.1928005}
+{"sens": "accepte", "type": "ouverture", "performative": "request", "protocol": "fl-round", "thread": 10, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791560691.2773662}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "10", "expediteur": "jetson@prosody", "t": 1791560715.1164176}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": 10, "expediteur": "gateway@prosody", "t": 1791560715.1955314}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 10, "destinataire": "ESP32", "type": "update", "t": 1791560715.1977363}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 10, "destinataire": "RPi_Zero", "type": "update", "t": 1791560715.1998749}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 10, "destinataire": "RPi_3", "type": "update", "t": 1791560715.201646}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 10, "destinataire": "Jetson_Nano", "type": "update", "t": 1791560715.2032728}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-update", "thread": 10, "destinataire": "aggregateur", "type": "update", "t": 1791560715.2052798}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 10, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791560715.2289128}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 10, "emetteur": "Gateway", "statut": "signature valide", "t": 1791560715.24516}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "10", "expediteur": "rpi3@prosody", "t": 1791560731.1380482}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 10, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791560731.205377}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "10", "expediteur": "rpizero@prosody", "t": 1791560787.1146233}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 10, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791560787.178486}
+{"sens": "recu", "performative": "inform", "protocol": "fl-update", "thread": "10", "expediteur": "esp32@prosody", "t": 1791560795.0728958}
+{"sens": "accepte", "type": "update", "performative": "inform", "protocol": "fl-update", "thread": 10, "emetteur": "ESP32", "statut": "signature valide", "t": 1791560795.117639}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": 10, "expediteur": "gateway@prosody", "t": 1791560835.215698}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 10, "destinataire": "ESP32", "type": "vote", "t": 1791560835.2181714}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "10", "expediteur": "rpizero@prosody", "t": 1791560835.2218654}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 10, "destinataire": "RPi_Zero", "type": "vote", "t": 1791560835.2212107}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 10, "destinataire": "RPi_3", "type": "vote", "t": 1791560835.224947}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 10, "destinataire": "Jetson_Nano", "type": "vote", "t": 1791560835.2278147}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-vote", "thread": 10, "destinataire": "aggregateur", "type": "vote", "t": 1791560835.2297382}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 10, "emetteur": "Gateway", "statut": "signature valide", "t": 1791560835.2411864}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 10, "emetteur": "RPi_Zero", "statut": "signature valide", "t": 1791560835.2522666}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "10", "expediteur": "jetson@prosody", "t": 1791560835.2890303}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "10", "expediteur": "rpi3@prosody", "t": 1791560835.2992034}
+{"sens": "recu", "performative": "inform", "protocol": "fl-vote", "thread": "10", "expediteur": "esp32@prosody", "t": 1791560835.3023736}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 10, "emetteur": "Jetson_Nano", "statut": "signature valide", "t": 1791560835.3644302}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 10, "emetteur": "RPi_3", "statut": "signature valide", "t": 1791560835.3742867}
+{"sens": "accepte", "type": "vote", "performative": "inform", "protocol": "fl-vote", "thread": 10, "emetteur": "ESP32", "statut": "signature valide", "t": 1791560835.3837023}
+{"sens": "recu", "performative": "inform", "protocol": "fl-global", "thread": "10", "expediteur": "aggregator@prosody", "t": 1791560862.8819985}
+{"sens": "accepte", "type": "global", "performative": "inform", "protocol": "fl-global", "thread": 10, "emetteur": "aggregateur", "statut": "signature valide", "t": 1791560862.9774442}
+{"sens": "envoye", "performative": "inform", "protocol": "fl-block", "thread": 10, "destinataire": "aggregateur", "type": "bloc", "t": 1791560862.9985418}

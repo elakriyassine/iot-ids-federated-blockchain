@@ -1,0 +1,72 @@
+{
+ "scenarios": {
+  "1att_bruit_gaussien_r1": {
+   "run_id": "1att_bruit_gaussien_r1-20261009131821",
+   "contrat": "0x144B90Df5Fa4561fd8439677D50404fDb5e6fa75",
+   "n_rounds": 10,
+   "hors_ligne_ok": true,
+   "rounds_conformes_hors_ligne": 10,
+   "registres_identiques": true,
+   "hash_modele_final": "a2f8e277fa77ed58843475d20d4fc615fdd8e12f92c4d70a0a46db0e11636790",
+   "en_ligne_ok": null,
+   "falsifications_detectees": 3,
+   "falsifications": 3,
+   "messages_acl": {
+    "n_envoyes": 615,
+    "n_recus": 707,
+    "n_acceptes": 707,
+    "n_refuses": 0
+   },
+   "exclusions": {
+    "6": [
+     "Gateway"
+    ]
+   }
+  },
+  "2att_collusion_r1": {
+   "run_id": "2att_collusion_r1-20261009142140",
+   "contrat": "0x2a4b35B84049A520b107eC142D77e2a26A3301CB",
+   "n_rounds": 10,
+   "hors_ligne_ok": true,
+   "rounds_conformes_hors_ligne": 10,
+   "registres_identiques": true,
+   "hash_modele_final": "0f160d22f14806bc7d36a956cadb85090295581539cfa1549aab0b7454ca1866",
+   "en_ligne_ok": null,
+   "falsifications_detectees": 3,
+   "falsifications": 3,
+   "messages_acl": {
+    "n_envoyes": 595,
+    "n_recus": 683,
+    "n_acceptes": 683,
+    "n_refuses": 0
+   },
+   "exclusions": {
+    "7": [
+     "RPi_Zero",
+     "Gateway"
+    ]
+   }
+  },
+  "1att_sign_flip_r1": {
+   "run_id": "1att_sign_flip_r1-20261009151612",
+   "contrat": "0x78a8DfC4E1B333d9De0aaCb0C721090573EEbedf",
+   "n_rounds": 10,
+   "hors_ligne_ok": true,
+   "rounds_conformes_hors_ligne": 10,
+   "registres_identiques": true,
+   "hash_modele_final": "ed7afca372d932baf7dabd7da456acb5f6202a24e6574e3f108ed0d0b8263708",
+   "en_ligne_ok": null,
+   "falsifications_detectees": 3,
+   "falsifications": 3,
+   "messages_acl": {
+    "n_envoyes": 650,
+    "n_recus": 750,
+    "n_acceptes": 750,
+    "n_refuses": 0
+   },
+   "exclusions": {}
+  }
+ },
+ "chaine_v2_en_ligne": false,
+ "sources": "docker/output/run_<scenario>/ (lecture seule) ; results/byzantin_v2/runs (scenarios)"
+}

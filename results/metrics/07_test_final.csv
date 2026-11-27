@@ -1,0 +1,11 @@
+Attack,Defense,Defense_Type,N_Attackers,Test_F1_macro,Test_Accuracy
+NoAttack,FedAvg,BASELINE,0,0.8391,95.71
+gaussian_noise,FedAvg,BASELINE,1,0.0588,22.13
+gaussian_noise,FedProx,CLIENT,1,0.053,22.02
+gaussian_noise,TrimmedMean,SERVER,1,0.8214,95.76
+sign_flip_amp,FedAvg,BASELINE,1,0.5189,78.19
+sign_flip_amp,FedProx,CLIENT,1,0.4658,70.62
+sign_flip_amp,TrimmedMean,SERVER,1,0.8042,95.59
+label_flip,FedAvg,BASELINE,1,0.8176,94.04
+label_flip,FedProx,CLIENT,1,0.8009,94.22
+label_flip,TrimmedMean,SERVER,1,0.8216,95.2

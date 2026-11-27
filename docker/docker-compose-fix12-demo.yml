@@ -1,0 +1,72 @@
+# Mode de demonstration accelere (demo\lancer_systeme_reel.ps1 -Demo), ajoute a docker-compose-fix3.yml.
+# Sans -Demo, ce fichier n'est pas utilise et le run est le run Docker v2 standard. Ni TORCH_THREADS (4), ni la memoire, ni
+# l'agregateur, ni les validateurs ne changent ici ; le lanceur refuse ce fichier s'il les touche.
+#
+# 5 agents :
+#   - cpus : limites de CPU des objets IoT non simulees. Repartition selon les CPU-secondes du run normal du 31/10/2026
+#     (limite x duree de l'etat ENTRAINEMENT) pour que les 5 finissent ensemble. Somme 6,50 = 8 CPU de la VM - 1,5 de marge
+#     pour Besu, la console et l'agregateur. Le lanceur verifie cette somme avec le nombre de CPU lu dans docker info ;
+#   - OMP_WAIT_POLICY, GOMP_SPINCOUNT (libgomp, chargee dans l'image) et KMP_BLOCKTIME (equivalent d'Intel OpenMP) : un
+#     thread inactif s'endort au lieu de boucler. Sans ce reglage : 424 s d'entrainement, 5 x 4 threads en attente active ;
+#   - VOTES_GROUPES : submitVote envoyes sans attendre chaque recu (fl_v2/chaine.py) ;
+#   - JOURNAL_PARALLELE : une ligne de journal sur la bibliotheque OpenMP chargee (preuve).
+services:
+  agent-esp32:
+    environment:
+      VOTES_GROUPES: "1"
+      OMP_WAIT_POLICY: PASSIVE
+      GOMP_SPINCOUNT: "0"
+      KMP_BLOCKTIME: "0"
+      JOURNAL_PARALLELE: "1"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.75"                # 26,3 CPU-secondes
+
+  agent-rpizero:
+    environment:
+      VOTES_GROUPES: "1"
+      OMP_WAIT_POLICY: PASSIVE
+      GOMP_SPINCOUNT: "0"
+      KMP_BLOCKTIME: "0"
+      JOURNAL_PARALLELE: "1"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.17"                # 17,6 CPU-secondes
+
+  agent-rpi3:
+    environment:
+      VOTES_GROUPES: "1"
+      OMP_WAIT_POLICY: PASSIVE
+      GOMP_SPINCOUNT: "0"
+      KMP_BLOCKTIME: "0"
+      JOURNAL_PARALLELE: "1"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.53"                # 23,0 CPU-secondes
+
+  agent-jetson:
+    environment:
+      VOTES_GROUPES: "1"
+      OMP_WAIT_POLICY: PASSIVE
+      GOMP_SPINCOUNT: "0"
+      KMP_BLOCKTIME: "0"
+      JOURNAL_PARALLELE: "1"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.13"                # 16,9 CPU-secondes
+
+  agent-gateway:
+    environment:
+      VOTES_GROUPES: "1"
+      OMP_WAIT_POLICY: PASSIVE
+      GOMP_SPINCOUNT: "0"
+      KMP_BLOCKTIME: "0"
+      JOURNAL_PARALLELE: "1"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.92"                # 13,8 CPU-secondes

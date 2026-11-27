@@ -1,0 +1,39 @@
+# =============================================================================
+# FL-Chain-MAS + Besu Shadow Mode Smoke Test Override (1 Round Only)
+#
+# PURPOSE:
+# Overrides N_ROUNDS=1 for the aggregator and 5 FL agents to execute a single
+# controlled round during the first on-chain Shadow integration smoke test.
+#
+# USAGE EXAMPLE:
+#   docker compose -f docker-compose.yml -f docker-compose-besu-shadow.override.yml -f docker-compose-besu-shadow-smoke.override.yml up -d
+#
+# NOTE:
+# This file does NOT enable Shadow Mode by itself (BLOCKCHAIN_SHADOW_ENABLED remains
+# configured in .env or the main shadow override).
+# =============================================================================
+
+services:
+  aggregator:
+    environment:
+      N_ROUNDS: "1"
+
+  agent-esp32:
+    environment:
+      N_ROUNDS: "1"
+
+  agent-rpizero:
+    environment:
+      N_ROUNDS: "1"
+
+  agent-rpi3:
+    environment:
+      N_ROUNDS: "1"
+
+  agent-jetson:
+    environment:
+      N_ROUNDS: "1"
+
+  agent-gateway:
+    environment:
+      N_ROUNDS: "1"

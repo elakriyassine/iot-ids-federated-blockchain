@@ -1,0 +1,48 @@
+{
+ "description": "TinyLlama/TinyLlama-1.1B-Chat-v1.0 + adaptateur LoRA FIX 4c (format v2, Rev. 3), fusionné, quantifié GGUF Q8_0 avec llama.cpp",
+ "base_retenue": "tinyllama",
+ "base_model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+ "base_revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+ "licence": "apache-2.0",
+ "chat_format": "zephyr",
+ "adapter_sha256": "b2f0abbbae91882700e99db54fd6da11748f6a742d7b6b58d6cd86b4299f9391",
+ "epoque_retenue": 5,
+ "selection_val": {
+  "tinyllama": {
+   "n": 150,
+   "conformite": 0.9933333333333333,
+   "mitre_conforme": 0.9933333333333333,
+   "taux_non_verifiables_moyen": 0.0019039230061526076,
+   "part_critere5": 0.9666666666666667,
+   "duree_min": 10.3,
+   "perte_val": 0.06545070558786392,
+   "epoque": 5,
+   "n_parametres": 1100048384
+  },
+  "qwen2.5": {
+   "n": 150,
+   "conformite": 0.9933333333333333,
+   "mitre_conforme": 0.9933333333333333,
+   "taux_non_verifiables_moyen": 0.006439679630621659,
+   "part_critere5": 0.76,
+   "duree_min": 10.6,
+   "perte_val": 0.08410371094942093,
+   "epoque": 4,
+   "n_parametres": 1543714304
+  }
+ },
+ "regle": "critere 5 (VAL), puis faits non verifiables, puis plus petit modele",
+ "merge": "peft merge_and_unload, bfloat16",
+ "llama_cpp_commit": "46ca246de9bb1c35269722a6240d37d9dfd79cad",
+ "converter": "llama.cpp convert_hf_to_gguf.py --outtype q8_0",
+ "gguf": "tinyllama_fix4c_rev3_q8_0.gguf",
+ "gguf_format": "Q8_0",
+ "gguf_bytes": 1169808896,
+ "gguf_sha256": "a8e29d27b7a2a27b9d00635e2192623ff4cb55d507a09883da09b51ccba5c3c9",
+ "donnees_sha256": {
+  "train.jsonl": "508260be51d3e1de9bb02950692975583f01af90c136d732e3cd703ab9b0293b",
+  "val.jsonl": "351d24dae29b52ce3e9599700260e884b6dec54739f8886cef5586abc0149398"
+ },
+ "protocole": "docs/PROTOCOLE_FIX4C.md",
+ "date": "2026-10-11"
+}

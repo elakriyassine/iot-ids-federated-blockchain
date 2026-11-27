@@ -1,0 +1,22 @@
+# demo_lab — used when Streamlit is launched with demo_lab\ as the working directory.
+[theme]
+base = "dark"
+primaryColor = "#00d4ff"
+backgroundColor = "#070b14"
+secondaryBackgroundColor = "#0d1424"
+textColor = "#e2e8f0"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+port = 18503          # v2 : ports hote decales (v1 = 8503)
+headless = true
+runOnSave = false
+enableStaticServing = true   # demo_lab/static: IBM Plex fonts, no external resource
+
+[runner]
+magicEnabled = false   # a bare expression is never written to the page

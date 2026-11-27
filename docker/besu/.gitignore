@@ -1,0 +1,24 @@
+# Validator private keys (TEST ONLY)
+validator*/key
+validator*/data/
+
+# Secrets directory
+secrets/*
+!secrets/README.md
+
+# Runtime keys
+runtime_keys/*
+!runtime_keys/README.md
+
+# Generated environment & deploy artifacts
+contract_deployed.json
+toEncode.json
+.env
+.env.besu
+
+# Python
+__pycache__/
+*.pyc
+
+# Besu data
+*/database/

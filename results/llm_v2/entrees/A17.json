@@ -1,0 +1,66 @@
+{
+ "alerte": "A17",
+ "classe_predite": "BACKDOOR_MALWARE",
+ "score": 0.4424670934677124,
+ "top_features": [
+  {
+   "rang": 1,
+   "feature": "DNS",
+   "shap": 0.06407821451547155,
+   "signe": "+",
+   "valeur": 2.8848581314086914
+  },
+  {
+   "rang": 2,
+   "feature": "Rate",
+   "shap": 0.06406777096149595,
+   "signe": "+",
+   "valeur": -0.7064909338951111
+  },
+  {
+   "rang": 3,
+   "feature": "Time_To_Live",
+   "shap": 0.05460193441572514,
+   "signe": "+",
+   "valeur": 1.9388206005096436
+  },
+  {
+   "rang": 4,
+   "feature": "TCP",
+   "shap": 0.0459138238340326,
+   "signe": "+",
+   "valeur": -0.07180209457874298
+  },
+  {
+   "rang": 5,
+   "feature": "Tot size",
+   "shap": 0.03990647771502531,
+   "signe": "+",
+   "valeur": -0.2053489089012146
+  }
+ ],
+ "pas_attention_max": 6,
+ "mitre": {
+  "technique_id": null,
+  "technique_nom": null,
+  "tactiques": [],
+  "url": null,
+  "niveau": null,
+  "version_attack": "MITRE ATT&CK Enterprise v19.2 (publiée le 28/04/2026)"
+ },
+ "tracabilite": {
+  "modele_fichier": "models/main_model.pth",
+  "modele_sha256": "2b4e31284edc653af718428856c0a043b68c9677a34f403140f8abe32eba231d",
+  "type": "modele d'entree des runs FIX3",
+  "scenario": "1att_bruit_gaussien_r1|2att_collusion_r1|1att_sign_flip_r1",
+  "round": 1,
+  "global_hash": "54ef99701dab6534feb44c8d81b8247fbbffa6f742c6fb0560ebcdd4987ae5b6",
+  "hash_bloc": null,
+  "besu_tx_register": null,
+  "besu_bloc_register": null,
+  "ancre_besu": false
+ },
+ "evaluation_seulement": {
+  "classe_reelle": "UPLOADING_ATTACK"
+ }
+}

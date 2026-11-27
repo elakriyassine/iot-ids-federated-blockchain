@@ -1,0 +1,194 @@
+# =============================================================================
+# FL-Chain-MAS + Besu Shadow Mode Docker Compose Override (Phase 2.5 Hardened)
+#
+# PURPOSE:
+# Connects FL/MAS services to the external Hyperledger Besu QBFT network (pfe-v2-besu-net)
+# with strict credential and filesystem isolation and distinct Shadow image tags.
+#
+# SECURITY & ISOLATION RULES:
+# - Distinct image tags: Shadow images never overwrite normal Shadow-OFF images.
+# - ZERO WHOLE-DIRECTORY MOUNTS: ./besu is NEVER mounted wholesale.
+#   secrets/test_accounts.json, validator keys, genesis.json, and .env are EXCLUDED.
+# - Explicit file-by-file mounts for public runtime code/metadata only:
+#     * __init__.py
+#     * blockchain_bridge.py
+#     * fl_shadow_adapter.py
+#     * contract_deployed.json
+#     * network_config.json
+# - Dedicated per-service individual runtime key mount at /run/secrets/besu_key:ro.
+# - Deployer key is NEVER mounted into any FL container.
+# - Zero private keys in this YAML file.
+# - INACTIVE by default (BLOCKCHAIN_SHADOW_ENABLED=false).
+# - Only services requiring blockchain access join pfe-v2-besu-net.
+# - v2: BESU_EXPECTED_CONTRACT_ADDRESS has NO default (v1 address removed): required, set in .env.
+#
+# USAGE IN PHASE 3 (WHEN INSTRUCTED):
+#   docker compose -f docker-compose.yml -f docker-compose-besu-shadow.override.yml up -d
+# =============================================================================
+
+networks:
+  # Reference the existing external Besu QBFT Docker bridge network
+  pfe-v2-besu-net:
+    external: true
+    name: pfe-v2-besu-net
+
+services:
+  aggregator:
+    image: pfe-v2-shadow-aggregator:latest
+    container_name: v2-aggregator
+    build:
+      context: ./aggregator
+      dockerfile: Dockerfile.shadow
+    networks:
+      - flchain
+      - pfe-v2-besu-net
+    environment:
+      - BESU_RPC_URL=http://10.78.0.11:8545
+      - BLOCKCHAIN_SHADOW_ENABLED=${BLOCKCHAIN_SHADOW_ENABLED:-false}
+      - BESU_MODEL_HASH_TIMEOUT_S=${BESU_MODEL_HASH_TIMEOUT_S:-180}
+      - BESU_VOTING_PHASE_TIMEOUT_S=${BESU_VOTING_PHASE_TIMEOUT_S:-180}
+      - BESU_VOTE_FINALIZE_TIMEOUT_S=${BESU_VOTE_FINALIZE_TIMEOUT_S:-240}
+      - BESU_SHADOW_STRICT_RUN=${BESU_SHADOW_STRICT_RUN:-false}
+      - BESU_ROUND_OPEN_TIMEOUT_S=${BESU_ROUND_OPEN_TIMEOUT_S:-120}
+      - BESU_PREVIOUS_ROUND_FINALIZED_TIMEOUT_S=${BESU_PREVIOUS_ROUND_FINALIZED_TIMEOUT_S:-120}
+      - BESU_REQUIRE_PRISTINE_START=${BESU_REQUIRE_PRISTINE_START:-true}
+      - BESU_EXPECTED_CONTRACT_ADDRESS=${BESU_EXPECTED_CONTRACT_ADDRESS:?BESU_EXPECTED_CONTRACT_ADDRESS manquant (adresse du contrat v2, voir .env.example)}
+      - PYTHONPATH=/shared:/shared/blockchain
+      - BESU_PRIVATE_KEY_FILE=/run/secrets/besu_key
+    volumes:
+      - ./besu/__init__.py:/shared/blockchain/__init__.py:ro
+      - ./besu/blockchain_bridge.py:/shared/blockchain/blockchain_bridge.py:ro
+      - ./besu/fl_shadow_adapter.py:/shared/blockchain/fl_shadow_adapter.py:ro
+      - ./besu/contract_deployed.json:/shared/blockchain/contract_deployed.json:ro
+      - ./besu/network_config.json:/shared/blockchain/network_config.json:ro
+      - ./besu/runtime_keys/aggregator.key:/run/secrets/besu_key:ro
+
+  agent-esp32:
+    image: pfe-v2-shadow-agent-esp32:latest
+    container_name: v2-agent-esp32
+    build:
+      context: ./agent
+      dockerfile: Dockerfile.shadow
+    networks:
+      - flchain
+      - pfe-v2-besu-net
+    environment:
+      - BESU_RPC_URL=http://10.78.0.11:8545
+      - BLOCKCHAIN_SHADOW_ENABLED=${BLOCKCHAIN_SHADOW_ENABLED:-false}
+      - BESU_VOTING_PHASE_TIMEOUT_S=${BESU_VOTING_PHASE_TIMEOUT_S:-180}
+      - BESU_ROUND_OPEN_TIMEOUT_S=${BESU_ROUND_OPEN_TIMEOUT_S:-120}
+      - BESU_SHADOW_STRICT_RUN=${BESU_SHADOW_STRICT_RUN:-false}
+      - BESU_EXPECTED_CONTRACT_ADDRESS=${BESU_EXPECTED_CONTRACT_ADDRESS:?BESU_EXPECTED_CONTRACT_ADDRESS manquant (adresse du contrat v2, voir .env.example)}
+      - PYTHONPATH=/shared:/shared/blockchain
+      - BESU_PRIVATE_KEY_FILE=/run/secrets/besu_key
+    volumes:
+      - ./besu/__init__.py:/shared/blockchain/__init__.py:ro
+      - ./besu/blockchain_bridge.py:/shared/blockchain/blockchain_bridge.py:ro
+      - ./besu/fl_shadow_adapter.py:/shared/blockchain/fl_shadow_adapter.py:ro
+      - ./besu/contract_deployed.json:/shared/blockchain/contract_deployed.json:ro
+      - ./besu/network_config.json:/shared/blockchain/network_config.json:ro
+      - ./besu/runtime_keys/esp32.key:/run/secrets/besu_key:ro
+
+  agent-rpizero:
+    image: pfe-v2-shadow-agent-rpizero:latest
+    container_name: v2-agent-rpizero
+    build:
+      context: ./agent
+      dockerfile: Dockerfile.shadow
+    networks:
+      - flchain
+      - pfe-v2-besu-net
+    environment:
+      - BESU_RPC_URL=http://10.78.0.11:8545
+      - BLOCKCHAIN_SHADOW_ENABLED=${BLOCKCHAIN_SHADOW_ENABLED:-false}
+      - BESU_VOTING_PHASE_TIMEOUT_S=${BESU_VOTING_PHASE_TIMEOUT_S:-180}
+      - BESU_ROUND_OPEN_TIMEOUT_S=${BESU_ROUND_OPEN_TIMEOUT_S:-120}
+      - BESU_SHADOW_STRICT_RUN=${BESU_SHADOW_STRICT_RUN:-false}
+      - BESU_EXPECTED_CONTRACT_ADDRESS=${BESU_EXPECTED_CONTRACT_ADDRESS:?BESU_EXPECTED_CONTRACT_ADDRESS manquant (adresse du contrat v2, voir .env.example)}
+      - PYTHONPATH=/shared:/shared/blockchain
+      - BESU_PRIVATE_KEY_FILE=/run/secrets/besu_key
+    volumes:
+      - ./besu/__init__.py:/shared/blockchain/__init__.py:ro
+      - ./besu/blockchain_bridge.py:/shared/blockchain/blockchain_bridge.py:ro
+      - ./besu/fl_shadow_adapter.py:/shared/blockchain/fl_shadow_adapter.py:ro
+      - ./besu/contract_deployed.json:/shared/blockchain/contract_deployed.json:ro
+      - ./besu/network_config.json:/shared/blockchain/network_config.json:ro
+      - ./besu/runtime_keys/rpizero.key:/run/secrets/besu_key:ro
+
+  agent-rpi3:
+    image: pfe-v2-shadow-agent-rpi3:latest
+    container_name: v2-agent-rpi3
+    build:
+      context: ./agent
+      dockerfile: Dockerfile.shadow
+    networks:
+      - flchain
+      - pfe-v2-besu-net
+    environment:
+      - BESU_RPC_URL=http://10.78.0.11:8545
+      - BLOCKCHAIN_SHADOW_ENABLED=${BLOCKCHAIN_SHADOW_ENABLED:-false}
+      - BESU_VOTING_PHASE_TIMEOUT_S=${BESU_VOTING_PHASE_TIMEOUT_S:-180}
+      - BESU_ROUND_OPEN_TIMEOUT_S=${BESU_ROUND_OPEN_TIMEOUT_S:-120}
+      - BESU_SHADOW_STRICT_RUN=${BESU_SHADOW_STRICT_RUN:-false}
+      - BESU_EXPECTED_CONTRACT_ADDRESS=${BESU_EXPECTED_CONTRACT_ADDRESS:?BESU_EXPECTED_CONTRACT_ADDRESS manquant (adresse du contrat v2, voir .env.example)}
+      - PYTHONPATH=/shared:/shared/blockchain
+      - BESU_PRIVATE_KEY_FILE=/run/secrets/besu_key
+    volumes:
+      - ./besu/__init__.py:/shared/blockchain/__init__.py:ro
+      - ./besu/blockchain_bridge.py:/shared/blockchain/blockchain_bridge.py:ro
+      - ./besu/fl_shadow_adapter.py:/shared/blockchain/fl_shadow_adapter.py:ro
+      - ./besu/contract_deployed.json:/shared/blockchain/contract_deployed.json:ro
+      - ./besu/network_config.json:/shared/blockchain/network_config.json:ro
+      - ./besu/runtime_keys/rpi3.key:/run/secrets/besu_key:ro
+
+  agent-jetson:
+    image: pfe-v2-shadow-agent-jetson:latest
+    container_name: v2-agent-jetson
+    build:
+      context: ./agent
+      dockerfile: Dockerfile.shadow
+    networks:
+      - flchain
+      - pfe-v2-besu-net
+    environment:
+      - BESU_RPC_URL=http://10.78.0.11:8545
+      - BLOCKCHAIN_SHADOW_ENABLED=${BLOCKCHAIN_SHADOW_ENABLED:-false}
+      - BESU_VOTING_PHASE_TIMEOUT_S=${BESU_VOTING_PHASE_TIMEOUT_S:-180}
+      - BESU_ROUND_OPEN_TIMEOUT_S=${BESU_ROUND_OPEN_TIMEOUT_S:-120}
+      - BESU_SHADOW_STRICT_RUN=${BESU_SHADOW_STRICT_RUN:-false}
+      - BESU_EXPECTED_CONTRACT_ADDRESS=${BESU_EXPECTED_CONTRACT_ADDRESS:?BESU_EXPECTED_CONTRACT_ADDRESS manquant (adresse du contrat v2, voir .env.example)}
+      - PYTHONPATH=/shared:/shared/blockchain
+      - BESU_PRIVATE_KEY_FILE=/run/secrets/besu_key
+    volumes:
+      - ./besu/__init__.py:/shared/blockchain/__init__.py:ro
+      - ./besu/blockchain_bridge.py:/shared/blockchain/blockchain_bridge.py:ro
+      - ./besu/fl_shadow_adapter.py:/shared/blockchain/fl_shadow_adapter.py:ro
+      - ./besu/contract_deployed.json:/shared/blockchain/contract_deployed.json:ro
+      - ./besu/network_config.json:/shared/blockchain/network_config.json:ro
+      - ./besu/runtime_keys/jetson.key:/run/secrets/besu_key:ro
+
+  agent-gateway:
+    image: pfe-v2-shadow-agent-gateway:latest
+    container_name: v2-agent-gateway
+    build:
+      context: ./agent
+      dockerfile: Dockerfile.shadow
+    networks:
+      - flchain
+      - pfe-v2-besu-net
+    environment:
+      - BESU_RPC_URL=http://10.78.0.11:8545
+      - BLOCKCHAIN_SHADOW_ENABLED=${BLOCKCHAIN_SHADOW_ENABLED:-false}
+      - BESU_VOTING_PHASE_TIMEOUT_S=${BESU_VOTING_PHASE_TIMEOUT_S:-180}
+      - BESU_ROUND_OPEN_TIMEOUT_S=${BESU_ROUND_OPEN_TIMEOUT_S:-120}
+      - BESU_SHADOW_STRICT_RUN=${BESU_SHADOW_STRICT_RUN:-false}
+      - BESU_EXPECTED_CONTRACT_ADDRESS=${BESU_EXPECTED_CONTRACT_ADDRESS:?BESU_EXPECTED_CONTRACT_ADDRESS manquant (adresse du contrat v2, voir .env.example)}
+      - PYTHONPATH=/shared:/shared/blockchain
+      - BESU_PRIVATE_KEY_FILE=/run/secrets/besu_key
+    volumes:
+      - ./besu/__init__.py:/shared/blockchain/__init__.py:ro
+      - ./besu/blockchain_bridge.py:/shared/blockchain/blockchain_bridge.py:ro
+      - ./besu/fl_shadow_adapter.py:/shared/blockchain/fl_shadow_adapter.py:ro
+      - ./besu/contract_deployed.json:/shared/blockchain/contract_deployed.json:ro
+      - ./besu/network_config.json:/shared/blockchain/network_config.json:ro
+      - ./besu/runtime_keys/gateway.key:/run/secrets/besu_key:ro

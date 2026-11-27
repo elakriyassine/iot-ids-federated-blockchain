@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------- Secrets et cles (jamais versionnes)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+runtime_keys/
+validator*/key
+validator*/data/
+docker/xmpp_pki/
+docker/besu/contract_deployed.json
+docker/besu/toEncode.json
+test_accounts.json
+events_history.json
+
+# ---------------------------------------------------------------- Donnees (CICIoT2023 et donnees derivees)
+data/
+docker/shared/
+docker/shared_v2/
+
+# ---------------------------------------------------------------- Modeles et poids
+models/*
+!models/04_best_main_config.json
+*.gguf
+*.safetensors
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.joblib
+*.onnx
+*.pkl
+# modeles globaux finaux des runs Docker v2 : non versionnes (regeneres par un run)
+docker/output/**/modele_final.safetensors
+
+# ---------------------------------------------------------------- Sorties regenerables
+results/byzantin_v2/_cache/
+results/byzantin_v2/runs/*.partiel.pt
+results/byzantin_v2_linux/_cache/
+results/byzantin_v2_linux/runs/*.partiel.pt
+results/xai_1000/partiel/
+results/llm_v2/affinage/fix4c_colab.zip
+.tmp_tests/
+
+# ---------------------------------------------------------------- Journaux
+*.log
+logs/
+demo_lab/logs/
+# journaux des runs Docker v2 et de la simulation Linux de reference : lus par les tests et les demos
+!docker/output/**/*.log
+!results/byzantin_v2_linux/journal.log
+
+# ---------------------------------------------------------------- Caches Python, notebooks, outils
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+*.egg-info/
+
+# ---------------------------------------------------------------- Environnements virtuels
+env_*/
+.venv/
+venv/
+
+# ---------------------------------------------------------------- Systeme et editeurs
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~

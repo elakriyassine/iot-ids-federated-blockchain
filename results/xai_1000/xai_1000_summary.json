@@ -1,0 +1,344 @@
+{
+ "essai": false,
+ "date": "2026-10-15",
+ "versions": {
+  "shap": "0.43.0",
+  "torch": "2.11.0+cpu",
+  "scipy": "1.17.1",
+  "numpy": "1.26.4"
+ },
+ "seuils": {
+  "p": 0.05,
+  "wilson": 0.5,
+  "entropie": 0.95,
+  "freq_topk": 0.9,
+  "n_min_classe": 5
+ },
+ "modele": {
+  "fichier": "models/main_model.pth",
+  "sha256_court": "2b4e31284edc653a"
+ },
+ "data": {
+  "T": 15,
+  "D": 39,
+  "C": 34
+ },
+ "echantillon": {
+  "n": 1000,
+  "graine": 44,
+  "n_classes_presentes": 34,
+  "n_min": 1,
+  "n_max": 62,
+  "classes_inf_seuil": [
+   "BACKDOOR_MALWARE",
+   "BROWSERHIJACKING",
+   "COMMANDINJECTION",
+   "RECON-PINGSWEEP",
+   "SQLINJECTION",
+   "UPLOADING_ATTACK",
+   "XSS"
+  ],
+  "n_classes_inf_seuil": 7,
+  "recouvrement_shap300": 59,
+  "n_shap_08v2": 300,
+  "graine_shap_08v2": 42
+ },
+ "pfi": {
+  "n": 1000,
+  "repetitions": 5,
+  "graine": 42,
+  "f1_reference": 0.8259060938347382,
+  "duree_s": 18.279628038406372,
+  "top10": [
+   "Number",
+   "Tot sum",
+   "AVG",
+   "HTTPS",
+   "ack_count",
+   "ack_flag_number",
+   "ICMP",
+   "UDP",
+   "syn_flag_number",
+   "Protocol Type"
+  ]
+ },
+ "reproductibilite": {
+  "controles": [
+   {
+    "nom": "PFI : 39 moyennes et ecarts-types egaux a 08v2_pfi_results.csv",
+    "statut": "PASS",
+    "detail": "ecart max 0.0e+00, tolerance 1e-06"
+   },
+   {
+    "nom": "PFI : F1 de reference egal a NB08a v2",
+    "statut": "PASS",
+    "detail": "0.8259"
+   },
+   {
+    "nom": "fond SHAP : ctx.fond_seq = 100 fenetres VAL (graine 43)",
+    "statut": "PASS",
+    "detail": "100 fenetres"
+   },
+   {
+    "nom": "fidelite globale (classement SHAP de NB08a v2, graine 142) egale a 08v2_fidelity_check.csv",
+    "statut": "PASS",
+    "detail": "ecart max 0.0e+00"
+   },
+   {
+    "nom": "ECS de NB08a v2 recalculee a partir de 08v2_artefacts.npz",
+    "statut": "PASS",
+    "detail": "0.8941"
+   },
+   {
+    "nom": "determinisme SHAP : 3 fenetres expliquees deux fois (graine 42), valeurs identiques",
+    "statut": "PASS",
+    "detail": "(34, 3, 39), 33 s"
+   }
+  ],
+  "n_pass": 6,
+  "n_total": 6
+ },
+ "shap": {
+  "n": 1000,
+  "fond": 100,
+  "graine_fond": 43,
+  "nsamples": 500,
+  "taille_lot": 50,
+  "n_lots": 20,
+  "graine_lot_0": 42,
+  "l1_reg": "auto",
+  "selection": "AIC (l1_reg=\"auto\" et nsamples / max_samples < 0,2)",
+  "fraction_evaluee": 4.6566128730773926e-07,
+  "M": 39,
+  "duree_s": 5494.36835840001,
+  "duree_par_fenetre_s": 5.49436835840001,
+  "part_zeros": 0.2811447963800905,
+  "top10": [
+   "Number",
+   "Tot sum",
+   "ack_flag_number",
+   "UDP",
+   "AVG",
+   "syn_flag_number",
+   "ack_count",
+   "ICMP",
+   "Tot size",
+   "HTTPS"
+  ]
+ },
+ "ecs": {
+  "same_1000": 0.8973684210526316,
+  "p": 1.03224864636884e-14,
+  "kendall": 0.7354925775978408,
+  "p_kendall": 4.316208383355362e-11,
+  "same_1000_pfi_arrondie": 0.8973684210526316,
+  "nb08a_v2": 0.8941,
+  "p_nb08a_v2": 1.7830535227046093e-14,
+  "k10": 10,
+  "k20": 20,
+  "top10_communes": 9,
+  "top10_shap_seul": [
+   "Tot size"
+  ],
+  "top10_pfi_seul": [
+   "Protocol Type"
+  ],
+  "top20_communes": 17,
+  "top20_shap_seul": [
+   "Std",
+   "TCP",
+   "Rate"
+  ],
+  "top20_pfi_seul": [
+   "IPv",
+   "DNS",
+   "ARP"
+  ],
+  "stabilite_shap_300_1000": 0.9921052631578947,
+  "p_stabilite": 5.704184026075395e-35,
+  "top10_communes_shap_300_1000": 10,
+  "top10_shap300_seul": [],
+  "top10_shap1000_seul": []
+ },
+ "bootstrap": {
+  "B": 2000,
+  "graine": 42,
+  "niveau_pct": 95,
+  "ic_percentile": [
+   0.846342163225196,
+   0.9454945282991815
+  ],
+  "ic_bca": [
+   0.8136370531353514,
+   0.9279352226720647
+  ],
+  "bca_statut": "calculé",
+  "n_nan": 0,
+  "n_top10_freq_sup_shap": 10,
+  "n_top10_freq_sup_pfi": 7,
+  "duree_s": 8.4949951171875
+ },
+ "groupes": {
+  "n": 7,
+  "slowloris": "DDoS",
+  "meilleur": "Mirai",
+  "moins_bon": "Recon"
+ },
+ "attention": {
+  "n": 1000,
+  "pas_max_global": 7,
+  "poids_max_global": 0.0960831493139267,
+  "log2_T": 3.9068905956085187,
+  "entropie_normalisee_moyenne": 0.9325988891200112,
+  "entropie_normalisee_min": 0.7920157111918644,
+  "entropie_normalisee_max": 0.9966712003465478,
+  "classe_entropie_min": "XSS",
+  "n_classes_uniforme": 10
+ },
+ "fidelite_globale": {
+  "graine": 142,
+  "n_alea": 5,
+  "n_k": 4,
+  "n_ratio_sup_1_08v2": 4,
+  "n_ratio_sup_1_1000": 4
+ },
+ "fidelite_locale": {
+  "n_attaque": 959,
+  "n_bien": 909,
+  "n_mal": 50,
+  "n_benigne_predite": 41,
+  "n_alea": 5,
+  "graine": 42,
+  "n_k": 4,
+  "n_alertes_08v2": 30,
+  "n_k_wilson_sup": 4,
+  "duree_s": 19.619449615478516
+ },
+ "exemples": {
+  "n": 4,
+  "n_erreurs": 2
+ },
+ "gradient": {
+  "statut": "calculé",
+  "n": 300,
+  "nsamples": 200,
+  "graine": 42,
+  "spearman_features": 0.9153846153846155,
+  "p_features": 3.3940702782322133e-16,
+  "spearman_temporel": -0.10357142857142855,
+  "p_temporel": 0.7133796306287292,
+  "pas_max_gradient": 2,
+  "pas_max_attention": 6,
+  "duree_s": 1737.2811484336853,
+  "top5": [
+   "Tot sum",
+   "AVG",
+   "ack_flag_number",
+   "Tot size",
+   "ack_count"
+  ]
+ },
+ "questions": {
+  "ecs_08v2_dans_ic": true,
+  "significatif": true
+ },
+ "comparaison": [
+  {
+   "mesure": "Fenêtres SHAP",
+   "format": "n",
+   "nb08a_v2": 300,
+   "xai_1000": 1000
+  },
+  {
+   "mesure": "Fenêtres PFI",
+   "format": "n",
+   "nb08a_v2": 1000,
+   "xai_1000": 1000
+  },
+  {
+   "mesure": "ECS globale (Spearman SHAP / PFI)",
+   "format": "x",
+   "nb08a_v2": 0.8941,
+   "xai_1000": 0.8973684210526316
+  },
+  {
+   "mesure": "IC95 percentile de l’ECS",
+   "format": "ic",
+   "nb08a_v2": null,
+   "xai_1000": [
+    0.846342163225196,
+    0.9454945282991815
+   ]
+  },
+  {
+   "mesure": "Features communes aux Top-20 SHAP et PFI",
+   "format": "n",
+   "nb08a_v2": 17,
+   "xai_1000": 17
+  },
+  {
+   "mesure": "Pas d’attention moyen maximal",
+   "format": "pas",
+   "nb08a_v2": "T7",
+   "xai_1000": "T7"
+  },
+  {
+   "mesure": "Entropie moyenne des profils de classe (bits)",
+   "format": "x",
+   "nb08a_v2": 3.6389,
+   "xai_1000": 3.6435618293779233
+  },
+  {
+   "mesure": "Fidélité globale K = 5 : ratio SHAP / hasard",
+   "format": "x",
+   "nb08a_v2": 1.9738,
+   "xai_1000": 1.9738
+  },
+  {
+   "mesure": "Fidélité globale K = 10 : ratio SHAP / hasard",
+   "format": "x",
+   "nb08a_v2": 1.6959,
+   "xai_1000": 1.6959
+  },
+  {
+   "mesure": "Fidélité globale K = 15 : ratio SHAP / hasard",
+   "format": "x",
+   "nb08a_v2": 1.343,
+   "xai_1000": 1.343
+  },
+  {
+   "mesure": "Fidélité globale K = 20 : ratio SHAP / hasard",
+   "format": "x",
+   "nb08a_v2": 1.2495,
+   "xai_1000": 1.2495
+  },
+  {
+   "mesure": "Fidélité locale k = 1 : part SHAP > hasard",
+   "format": "part",
+   "nb08a_v2": 0.8333333333333334,
+   "xai_1000": 0.8696558915537018
+  },
+  {
+   "mesure": "Fidélité locale k = 3 : part SHAP > hasard",
+   "format": "part",
+   "nb08a_v2": 0.9666666666666667,
+   "xai_1000": 0.9582898852971846
+  },
+  {
+   "mesure": "Fidélité locale k = 5 : part SHAP > hasard",
+   "format": "part",
+   "nb08a_v2": 0.9666666666666667,
+   "xai_1000": 0.9572471324296142
+  },
+  {
+   "mesure": "Fidélité locale k = 10 : part SHAP > hasard",
+   "format": "part",
+   "nb08a_v2": 0.9333333333333333,
+   "xai_1000": 0.9603753910323254
+  }
+ ],
+ "audit": {
+  "n_pass": 44,
+  "n_total": 44
+ }
+}

@@ -1,0 +1,19 @@
+/* demo_soc — page 2 (AI + FL + Trust), Lot 3. Local only: no external resource. */
+.ds-p2-note { font-size: .76rem; color: var(--ds-muted); margin: .2rem 0 .7rem; }
+.ds-p2-src { font: .7rem var(--ds-mono); color: var(--ds-grey); margin-top: .3rem; }
+.ds-p2-box { background: linear-gradient(180deg, var(--ds-panel2), var(--ds-panel)); border: 1px solid var(--ds-border);
+  border-radius: 10px; padding: .8rem 1rem; margin-bottom: .8rem; }
+.ds-p2-title { font-size: .78rem; color: var(--ds-muted); text-transform: uppercase; letter-spacing: .1em;
+  display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin-bottom: .45rem; }
+.ds-p2-class { font: 700 1.25rem var(--ds-mono); }
+.ds-p2-kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem .8rem; margin-top: .4rem; }
+.ds-p2-kv > div { display: flex; flex-direction: column; }
+.ds-p2-ok { color: var(--ds-green); }
+.ds-p2-bad { color: var(--ds-red); }
+.ds-p2-table { width: 100%; border-collapse: collapse; font: .78rem var(--ds-mono); }
+.ds-p2-table th { color: var(--ds-muted); font-weight: 600; text-align: left; border-bottom: 1px solid var(--ds-border); padding: .25rem .4rem; }
+.ds-p2-table td { border-bottom: 1px solid var(--ds-border); padding: .25rem .4rem; color: var(--ds-text); }
+.ds-p2-acc { color: var(--ds-green); font-weight: 700; }
+.ds-p2-rej { color: var(--ds-red); font-weight: 700; }
+.ds-p2-na { color: var(--ds-grey); }
+.ds-p2-round { font: 700 1.1rem var(--ds-mono); color: var(--ds-cyan); }

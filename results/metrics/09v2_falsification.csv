@@ -1,0 +1,10 @@
+scenario,falsification,round,detecte_par,detectee
+1att_bruit_gaussien_r1,vote ESP32->RPi_Zero inverse,5,"hash du bloc, racine de Merkle, vote",True
+1att_bruit_gaussien_r1,hash de la mise a jour de ESP32,5,"hash du bloc, racine de Merkle",True
+1att_bruit_gaussien_r1,score ESP32->RPi_Zero (F1 croise) mis a 0,5,"hash du bloc, poids, vote",True
+2att_collusion_r1,vote ESP32->RPi_Zero inverse,5,"hash du bloc, racine de Merkle, vote",True
+2att_collusion_r1,hash de la mise a jour de ESP32,5,"hash du bloc, racine de Merkle",True
+2att_collusion_r1,score ESP32->RPi_Zero (F1 croise) mis a 0,5,hash du bloc,True
+1att_sign_flip_r1,vote ESP32->RPi_Zero inverse,5,"hash du bloc, racine de Merkle, vote",True
+1att_sign_flip_r1,hash de la mise a jour de ESP32,5,"hash du bloc, racine de Merkle",True
+1att_sign_flip_r1,score ESP32->RPi_Zero (F1 croise) mis a 0,5,"hash du bloc, poids, vote",True

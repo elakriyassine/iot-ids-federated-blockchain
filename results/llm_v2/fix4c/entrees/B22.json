@@ -1,0 +1,69 @@
+{
+ "alerte": "B22",
+ "classe_predite": "DDOS-HTTP_FLOOD",
+ "score": 0.999984860420227,
+ "top_features": [
+  {
+   "rang": 1,
+   "feature": "HTTP",
+   "shap": 0.1974139250242051,
+   "signe": "+",
+   "valeur": 1.5383142232894897
+  },
+  {
+   "rang": 2,
+   "feature": "ack_count",
+   "shap": 0.13392355460960836,
+   "signe": "+",
+   "valeur": 1.6431158781051636
+  },
+  {
+   "rang": 3,
+   "feature": "ack_flag_number",
+   "shap": 0.08771663345521928,
+   "signe": "+",
+   "valeur": 1.2573647499084473
+  },
+  {
+   "rang": 4,
+   "feature": "AVG",
+   "shap": 0.06000342421256579,
+   "signe": "+",
+   "valeur": -0.006440001539885998
+  },
+  {
+   "rang": 5,
+   "feature": "Number",
+   "shap": 0.052152672167896506,
+   "signe": "+",
+   "valeur": 0.278493195772171
+  }
+ ],
+ "pas_attention_max": 8,
+ "mitre": {
+  "technique_id": "T1499.002",
+  "technique_nom": "Endpoint Denial of Service: Service Exhaustion Flood",
+  "tactiques": [
+   "Impact"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1499/002/",
+  "niveau": "explicite",
+  "version_attack": "MITRE ATT&CK Enterprise v19.2 (publiée le 28/04/2026)"
+ },
+ "tracabilite": {
+  "modele_fichier": "models/main_model.pth",
+  "modele_sha256": "2b4e31284edc653af718428856c0a043b68c9677a34f403140f8abe32eba231d",
+  "type": "modele d'entree des runs FIX3",
+  "scenario": "1att_bruit_gaussien_r1|2att_collusion_r1|1att_sign_flip_r1",
+  "round": 1,
+  "global_hash": "54ef99701dab6534feb44c8d81b8247fbbffa6f742c6fb0560ebcdd4987ae5b6",
+  "hash_bloc": null,
+  "besu_tx_register": null,
+  "besu_bloc_register": null,
+  "ancre_besu": false
+ },
+ "evaluation_seulement": {
+  "classe_reelle": "DDOS-HTTP_FLOOD",
+  "indice_test": 1005
+ }
+}

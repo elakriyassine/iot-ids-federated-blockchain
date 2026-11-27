@@ -1,0 +1,66 @@
+{
+ "alerte": "A29",
+ "classe_predite": "BROWSERHIJACKING",
+ "score": 0.7975431680679321,
+ "top_features": [
+  {
+   "rang": 1,
+   "feature": "Std",
+   "shap": -0.04330384946704487,
+   "signe": "-",
+   "valeur": 1.0288559198379517
+  },
+  {
+   "rang": 2,
+   "feature": "Rate",
+   "shap": -0.04082150068357105,
+   "signe": "-",
+   "valeur": -0.18072636425495148
+  },
+  {
+   "rang": 3,
+   "feature": "HTTPS",
+   "shap": 0.02082693340270292,
+   "signe": "+",
+   "valeur": 1.356740951538086
+  },
+  {
+   "rang": 4,
+   "feature": "UDP",
+   "shap": -0.019840499858603006,
+   "signe": "-",
+   "valeur": 0.12214835733175278
+  },
+  {
+   "rang": 5,
+   "feature": "DNS",
+   "shap": 0.01556253478793707,
+   "signe": "+",
+   "valeur": 3.3897082805633545
+  }
+ ],
+ "pas_attention_max": 3,
+ "mitre": {
+  "technique_id": null,
+  "technique_nom": null,
+  "tactiques": [],
+  "url": null,
+  "niveau": null,
+  "version_attack": "MITRE ATT&CK Enterprise v19.2 (publiée le 28/04/2026)"
+ },
+ "tracabilite": {
+  "modele_fichier": "models/main_model.pth",
+  "modele_sha256": "2b4e31284edc653af718428856c0a043b68c9677a34f403140f8abe32eba231d",
+  "type": "modele d'entree des runs FIX3",
+  "scenario": "1att_bruit_gaussien_r1|2att_collusion_r1|1att_sign_flip_r1",
+  "round": 1,
+  "global_hash": "54ef99701dab6534feb44c8d81b8247fbbffa6f742c6fb0560ebcdd4987ae5b6",
+  "hash_bloc": null,
+  "besu_tx_register": null,
+  "besu_bloc_register": null,
+  "ancre_besu": false
+ },
+ "evaluation_seulement": {
+  "classe_reelle": "BROWSERHIJACKING"
+ }
+}

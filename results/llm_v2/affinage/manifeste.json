@@ -1,0 +1,51 @@
+{
+ "protocole": "docs/PROTOCOLE_FIX4C.md",
+ "modele": {
+  "fichier": "models/main_model.pth",
+  "sha256": "2b4e31284edc653af718428856c0a043b68c9677a34f403140f8abe32eba231d"
+ },
+ "nsamples_shap": 100,
+ "seuil_a_confirmer": 0.6,
+ "graines": {
+  "train": 42,
+  "val": 43
+ },
+ "n_par_classe_train": 36,
+ "n_val": 150,
+ "essai": null,
+ "agrandissement": {
+  "initial": {
+   "n_par_classe_train": 18,
+   "n_val": 90
+  },
+  "declare": "docs/PROTOCOLE_FIX4C.md, modification du 10/10/2026"
+ },
+ "exclus_identiques_test": {
+  "train": 0,
+  "val": 0
+ },
+ "n": {
+  "train": 1011,
+  "val": 150
+ },
+ "classes_couvertes": {
+  "train": 33,
+  "val": 31
+ },
+ "score_faible": {
+  "train": 60,
+  "val": 3
+ },
+ "erreurs_modele": {
+  "train": 88,
+  "val": 5
+ },
+ "sha256": {
+  "train.jsonl": "508260be51d3e1de9bb02950692975583f01af90c136d732e3cd703ab9b0293b",
+  "val.jsonl": "351d24dae29b52ce3e9599700260e884b6dec54739f8886cef5586abc0149398",
+  "config/mitre_mapping.json": "ac07355cdc3cb42dbfffcb85cb0d4d74812b93b3860ba3a68465da96d6a59777",
+  "config/glossaire_features.json": "48a8a41de45303f6b3c4f6d9afa1e53dd2b38dc1fdeb6dfb1089f489fe7fff18",
+  "config/playbooks.json": "906d43b30a06fce84c75c7fccd14e48f87ddb5af043f8b4e5a55e817e26d2cbc"
+ },
+ "duree_s": 830.6
+}

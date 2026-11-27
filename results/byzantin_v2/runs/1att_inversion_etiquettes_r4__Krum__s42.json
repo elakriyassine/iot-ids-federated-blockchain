@@ -1,0 +1,284 @@
+{
+ "config": "1att_inversion_etiquettes_r4__Krum__s42",
+ "scenario": "1att_inversion_etiquettes_r4",
+ "n_attaquants": 1,
+ "attaque": "inversion_etiquettes",
+ "debut": 4,
+ "defense": "Krum",
+ "graine": 42,
+ "attaquants": [
+  "Gateway"
+ ],
+ "f_suppose": 1,
+ "params": {
+  "n_rounds": 10,
+  "local_epochs": 3,
+  "local_batch": 32,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "clip": 0.5,
+  "fraction_val_locale": 0.2,
+  "fraction_donnees": 0.15,
+  "graine_donnees": 42,
+  "eval_batch": 1024
+ },
+ "n_rounds": 10,
+ "parametres": {
+  "n_rounds": 10,
+  "local_epochs": 3,
+  "local_batch": 32,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "clip": 0.5,
+  "fraction_val_locale": 0.2,
+  "fraction_donnees": 0.15,
+  "graine_donnees": 42
+ },
+ "test_f1": 0.7520339241587808,
+ "test_acc": 95.25414937759335,
+ "historique": [
+  {
+   "round": 1,
+   "val_f1": 0.8268777624183844,
+   "val_acc": 95.71230982019364,
+   "actifs": [
+    "ESP32",
+    "RPi_Zero",
+    "RPi_3",
+    "Jetson_Nano",
+    "Gateway"
+   ],
+   "malveillants": [],
+   "t_round_s": 35.371718400000645,
+   "t_entrainement_s": 32.80152030000045,
+   "t_eval_croisee_s": 0.0,
+   "info": {
+    "krum_choisi": "Jetson_Nano",
+    "krum_valide": true,
+    "krum_k": 2,
+    "avertissement": null
+   }
+  },
+  {
+   "round": 2,
+   "val_f1": 0.8254822153654209,
+   "val_acc": 95.6561203319502,
+   "actifs": [
+    "ESP32",
+    "RPi_Zero",
+    "RPi_3",
+    "Jetson_Nano",
+    "Gateway"
+   ],
+   "malveillants": [],
+   "t_round_s": 35.12158600000021,
+   "t_entrainement_s": 32.78783139999996,
+   "t_eval_croisee_s": 0.0,
+   "info": {
+    "krum_choisi": "Jetson_Nano",
+    "krum_valide": true,
+    "krum_k": 2,
+    "avertissement": null
+   }
+  },
+  {
+   "round": 3,
+   "val_f1": 0.7603097267505046,
+   "val_acc": 94.40266251728907,
+   "actifs": [
+    "ESP32",
+    "RPi_Zero",
+    "RPi_3",
+    "Jetson_Nano",
+    "Gateway"
+   ],
+   "malveillants": [],
+   "t_round_s": 34.624927599999864,
+   "t_entrainement_s": 31.12513989999934,
+   "t_eval_croisee_s": 0.0,
+   "info": {
+    "krum_choisi": "Jetson_Nano",
+    "krum_valide": true,
+    "krum_k": 2,
+    "avertissement": null
+   }
+  },
+  {
+   "round": 4,
+   "val_f1": 0.7624255979749246,
+   "val_acc": 95.02506915629321,
+   "actifs": [
+    "ESP32",
+    "RPi_Zero",
+    "RPi_3",
+    "Jetson_Nano",
+    "Gateway"
+   ],
+   "malveillants": [
+    "Gateway"
+   ],
+   "t_round_s": 33.3402986000001,
+   "t_entrainement_s": 30.99970310000208,
+   "t_eval_croisee_s": 0.0,
+   "info": {
+    "krum_choisi": "Jetson_Nano",
+    "krum_valide": true,
+    "krum_k": 2,
+    "avertissement": null
+   }
+  },
+  {
+   "round": 5,
+   "val_f1": 0.7488480535838992,
+   "val_acc": 95.24982710926693,
+   "actifs": [
+    "ESP32",
+    "RPi_Zero",
+    "RPi_3",
+    "Jetson_Nano",
+    "Gateway"
+   ],
+   "malveillants": [
+    "Gateway"
+   ],
+   "t_round_s": 31.28826240000126,
+   "t_entrainement_s": 29.282766100001027,
+   "t_eval_croisee_s": 0.0,
+   "info": {
+    "krum_choisi": "Jetson_Nano",
+    "krum_valide": true,
+    "krum_k": 2,
+    "avertissement": null
+   }
+  },
+  {
+   "round": 6,
+   "val_f1": 0.7654712264532119,
+   "val_acc": 95.57831950207469,
+   "actifs": [
+    "ESP32",
+    "RPi_Zero",
+    "RPi_3",
+    "Jetson_Nano",
+    "Gateway"
+   ],
+   "malveillants": [
+    "Gateway"
+   ],
+   "t_round_s": 29.959595700001955,
+   "t_entrainement_s": 27.612779600000067,
+   "t_eval_croisee_s": 0.0,
+   "info": {
+    "krum_choisi": "RPi_Zero",
+    "krum_valide": true,
+    "krum_k": 2,
+    "avertissement": null
+   }
+  },
+  {
+   "round": 7,
+   "val_f1": 0.7629889336580746,
+   "val_acc": 95.29737206085753,
+   "actifs": [
+    "ESP32",
+    "RPi_Zero",
+    "RPi_3",
+    "Jetson_Nano",
+    "Gateway"
+   ],
+   "malveillants": [
+    "Gateway"
+   ],
+   "t_round_s": 34.31764810000095,
+   "t_entrainement_s": 32.08250840000255,
+   "t_eval_croisee_s": 0.0,
+   "info": {
+    "krum_choisi": "Jetson_Nano",
+    "krum_valide": true,
+    "krum_k": 2,
+    "avertissement": null
+   }
+  },
+  {
+   "round": 8,
+   "val_f1": 0.7871769200573628,
+   "val_acc": 94.26002766251729,
+   "actifs": [
+    "ESP32",
+    "RPi_Zero",
+    "RPi_3",
+    "Jetson_Nano",
+    "Gateway"
+   ],
+   "malveillants": [
+    "Gateway"
+   ],
+   "t_round_s": 28.62202199999956,
+   "t_entrainement_s": 26.530706699999428,
+   "t_eval_croisee_s": 0.0,
+   "info": {
+    "krum_choisi": "Jetson_Nano",
+    "krum_valide": true,
+    "krum_k": 2,
+    "avertissement": null
+   }
+  },
+  {
+   "round": 9,
+   "val_f1": 0.76338057220883,
+   "val_acc": 95.27143845089903,
+   "actifs": [
+    "ESP32",
+    "RPi_Zero",
+    "RPi_3",
+    "Jetson_Nano",
+    "Gateway"
+   ],
+   "malveillants": [
+    "Gateway"
+   ],
+   "t_round_s": 33.05495190000147,
+   "t_entrainement_s": 30.581920500000706,
+   "t_eval_croisee_s": 0.0,
+   "info": {
+    "krum_choisi": "Jetson_Nano",
+    "krum_valide": true,
+    "krum_k": 2,
+    "avertissement": null
+   }
+  },
+  {
+   "round": 10,
+   "val_f1": 0.7490477868431686,
+   "val_acc": 95.54806362378977,
+   "actifs": [
+    "ESP32",
+    "RPi_Zero",
+    "RPi_3",
+    "Jetson_Nano",
+    "Gateway"
+   ],
+   "malveillants": [
+    "Gateway"
+   ],
+   "t_round_s": 31.949980899997172,
+   "t_entrainement_s": 29.906507599996985,
+   "t_eval_croisee_s": 0.0,
+   "info": {
+    "krum_choisi": "Jetson_Nano",
+    "krum_valide": true,
+    "krum_k": 2,
+    "avertissement": null
+   }
+  }
+ ],
+ "round_detection": null,
+ "round_exclusion_par_attaquant": {},
+ "round_exclusion_tous": null,
+ "honnetes_exclus_a_tort": [],
+ "n_honnetes_exclus_a_tort": 0,
+ "n_rejets_honnetes": 0,
+ "krum_rounds_attaquant_choisi": 0,
+ "t_round_moyen_s": 32.76509916000032,
+ "val_f1_final": 0.7490477868431686
+}

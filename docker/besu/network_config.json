@@ -1,0 +1,52 @@
+{
+  "note": "PUBLIC TEST CONFIGURATION - NO SECRETS",
+  "besu_version": "24.12.2",
+  "chain_id": 1337,
+  "validators": [
+    {
+      "name": "validator1",
+      "address": "0xaB16Ae0a9c7694f9080DC5C3c9f3c58609515082"
+    },
+    {
+      "name": "validator2",
+      "address": "0x4E368C15869023eD1CEe7aBf95D4A669C63eAcf6"
+    },
+    {
+      "name": "validator3",
+      "address": "0x4acc14baE74BA96E3F9b48B54E2740Cc8add1A18"
+    },
+    {
+      "name": "validator4",
+      "address": "0xfdbC12Aa8822dD7AD054bCF726cae986F058BD39"
+    }
+  ],
+  "fl_agents": [
+    {
+      "name": "esp32",
+      "address": "0xc70cf9aF6A1EBDFe7ae5b3a308BcaDC68d85945D"
+    },
+    {
+      "name": "rpizero",
+      "address": "0x11c47E1E2C1adC40FEe48Ec75bF724f2B706eD6F"
+    },
+    {
+      "name": "rpi3",
+      "address": "0x5801c597105C8D938Ca221FCa1F3477fD231dc2C"
+    },
+    {
+      "name": "jetson",
+      "address": "0x2BC40a3eb293768a8B9C1bbD1A2B9929538fc5B3"
+    },
+    {
+      "name": "gateway",
+      "address": "0xB8EA6e85360418939c2d2ACCb3681eB3756F9503"
+    }
+  ],
+  "deployer": {
+    "address": "0xc62FEA35623008D8B39bFF03987DE50017F6EA9F"
+  },
+  "aggregator": {
+    "address": "0xf2228FC0772687379636E4CA4AFB1182f4341805"
+  },
+  "bootnode_enode": "enode://830e6324567791aa6c470591fb822a21976dd2e54c62e9dcfd03f6dc3f61f555776402b0d30e19031d061b8238fe6d5b14965f8e9d524a62838b327226f816aa@10.78.0.11:30303"
+}

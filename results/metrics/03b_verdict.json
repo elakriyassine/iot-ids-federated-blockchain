@@ -1,0 +1,39 @@
+{
+  "essai": false,
+  "protocole": "docs/PROTOCOLE_FIX10.md (section 6)",
+  "regle": "si F1 VAL du meilleur ML sur fenetres >= F1 VAL DL - 0.01 : a egalite ou mieux a unite egale ; sinon : le DL reste devant a unite egale, ecart = F1 VAL DL - F1 VAL ML",
+  "meilleur_ml_fenetre": "XGBoost",
+  "classement_val_fenetres": [
+    "XGBoost",
+    "SVM_Linear",
+    "Random_Forest",
+    "Decision_Tree",
+    "KNN",
+    "Naive_Bayes"
+  ],
+  "val_f1_macro_ml": 0.7322237305355812,
+  "test_f1_macro_ml": 0.7453807863936344,
+  "dl": {
+    "modele": "MSCNN_BiLSTM_Attention",
+    "graine": 42,
+    "val_f1_macro": 0.8563776432910131,
+    "test_f1_macro": 0.8244989115231034,
+    "source": "models/04_best_main_config.json, results/metrics/04_main_mscnn_test_metrics.json"
+  },
+  "marge": 0.01,
+  "seuil_val": 0.8463776432910131,
+  "ecart_val_dl_moins_ml": 0.12415391275543186,
+  "ecart_test_dl_moins_ml": 0.07911812512946903,
+  "verdict": "le DL reste devant a unite egale, ecart = 0.1242",
+  "complementaire_xgboost": {
+    "val_f1_ligne_non_pondere_NB03": 0.5977290737107869,
+    "val_f1_ligne_pondere": 0.6001009022449609,
+    "val_f1_fenetre_pondere": 0.7322237305355812,
+    "test_f1_ligne_non_pondere_NB03": 0.6041225014941203,
+    "test_f1_ligne_pondere": 0.6032688871176314,
+    "test_f1_fenetre_pondere": 0.7453807863936344
+  },
+  "modele_systeme": "MSCNN_BiLSTM_Attention",
+  "justification_modele_systeme": "Le modele du systeme reste MSCNN-BiLSTM-Attention : le systeme repose sur l'apprentissage federe (FedAvg / FedProx, NB05), la confidentialite differentielle (DP-SGD, NB06) et les defenses byzantines sur les poids (NB07 v2), qui supposent un modele differentiable dont on agrege des mises a jour de parametres ; les arbres, KNN et Naive_Bayes ne s'inserent pas dans cette chaine sans changer de protocole. FIX10 mesure le cout ou le gain de performance de ce choix a unite egale ; il ne le remet pas en cause. (Justification ecrite avant les resultats, docs/PROTOCOLE_FIX10.md section 6.)",
+  "date": "2026-10-25T18:51:10"
+}

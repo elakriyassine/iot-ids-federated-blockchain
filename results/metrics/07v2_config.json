@@ -1,0 +1,135 @@
+{
+  "notebook": "notebooks/07_byzantine_v2.ipynb",
+  "date": "2026-10-07",
+  "matrice": "complete",
+  "n_configurations": 459,
+  "limite_configs": null,
+  "graines": [
+    42,
+    123,
+    2026
+  ],
+  "graines_confirmation_vote_v3": [
+    7,
+    99,
+    314
+  ],
+  "scenarios": [
+    "0att",
+    "1att_sign_flip_r1",
+    "1att_bruit_gaussien_r1",
+    "1att_inversion_etiquettes_r1",
+    "1att_on_off_r1",
+    "1att_alie_r1",
+    "2att_sign_flip_r1",
+    "2att_collusion_r1",
+    "2att_alie_r1",
+    "1att_sign_flip_r4",
+    "1att_bruit_gaussien_r4",
+    "1att_inversion_etiquettes_r4",
+    "1att_on_off_r4",
+    "1att_alie_r4",
+    "2att_sign_flip_r4",
+    "2att_collusion_r4",
+    "2att_alie_r4"
+  ],
+  "defenses": [
+    "FedAvg",
+    "Krum",
+    "Mediane",
+    "TrimmedMean",
+    "Vote_Confiance",
+    "Vote_Confiance_Mediane",
+    "Vote_Confiance_v2",
+    "Vote_Confiance_v3",
+    "Vote_Confiance_v4"
+  ],
+  "params": {
+    "n_rounds": 10,
+    "local_epochs": 3,
+    "local_batch": 32,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "clip": 0.5,
+    "fraction_val_locale": 0.2,
+    "fraction_donnees": 0.15,
+    "graine_donnees": 42,
+    "eval_batch": 1024
+  },
+  "depart": {
+    "fichier": "models/main_model.pth",
+    "sha256": "2b4e31284edc653af718428856c0a043b68c9677a34f403140f8abe32eba231d"
+  },
+  "partitions": "Non-IID_Moderate de NB05, validation locale 80/20",
+  "attaques_et_protocole": {
+    "_description": "Parametres uniques des attaques et des defenses byzantines (src_fl). Lus par NB07 v2, docker/agent/trainer.py et demo_lab. Toute modification change les trois.",
+    "attaques": {
+      "sign_flip": {
+        "facteur": 5.0,
+        "formule": "w_envoye = g - facteur * (w_local - g)",
+        "reference": "Xie, Koyejo et Gupta, Fall of Empires, UAI 2019 (actes PMLR vol. 115, 2020) (inversion amplifiee de la mise a jour) ; valeur de NB07 v1, choisie par l'utilisateur le 05/10/2026"
+      },
+      "bruit_gaussien": {
+        "sigma": 0.5,
+        "formule": "w_envoye = g + sigma * N(0, 1) par coordonnee (attaquant sans connaissance, pas d'entrainement)",
+        "reference": "Fang et al., USENIX Security 2020 (Gaussian attack) ; sigma de NB07 v1"
+      },
+      "inversion_etiquettes": {
+        "formule": "y_empoisonne = (n_classes - 1) - y, puis entrainement local normal",
+        "reference": "Tolpegin et al., ESORICS 2020"
+      },
+      "on_off": {
+        "periode": 2,
+        "attaque_de_base": "sign_flip",
+        "formule": "malveillant si r >= debut et ((r - debut) // periode) % 2 == 0, honnete sinon"
+      },
+      "collusion": {
+        "attaque_de_base": "sign_flip",
+        "votes": "chaque colluder vote ACCEPT pour les autres colluders et REJECT pour tous les honnetes"
+      },
+      "alie": {
+        "z": null,
+        "formule": "w_envoye = mu - z * sigma (coordonnee par coordonnee, sur les modeles locaux honnetes du round, ecart-type de population)",
+        "z_null": "z calcule comme dans Baruch et al. : s = floor(n/2 + 1) - f ; z = Phi^-1((n - s) / n)",
+        "reference": "Baruch et al., NeurIPS 2019 (A Little Is Enough)"
+      },
+      "amplification": {
+        "facteur": 10.0,
+        "formule": "w_envoye = g + facteur * (w_local - g)",
+        "usage": "demo_lab uniquement (hors matrice NB07 v2)"
+      }
+    },
+    "defenses": {
+      "krum": {
+        "condition": "n > 2f + 2 (Blanchard et al., NeurIPS 2017) ; si elle est fausse, Krum est calcule quand meme et signale hors garantie"
+      },
+      "moyenne_tronquee": {
+        "beta": "f (nombre d'attaquants suppose)",
+        "condition": "n - 2 beta >= 1 ; si n - 2 beta == 1, equivaut a la mediane (signale)"
+      },
+      "f_suppose": "max(1, nombre reel d'attaquants)"
+    },
+    "protocole_agents": {
+      "_source": "docker/agent/contracts.py (VoteContract, TrustContract) et docker/aggregator/aggregator.py (weighted_aggregate), charges tels quels par src_fl/defenses.py",
+      "accept_ratio": 0.5,
+      "reject_ratio": 0.3,
+      "majorite": 3,
+      "mode_majorite": "absolue",
+      "controle_direction": false,
+      "seuil_direction": 0.0,
+      "reference_direction": "mediane_autres",
+      "_reference_direction": "mediane_autres = vote v3 (reference r_i = mediane des delta des autres actifs, identique pour tous les votants) ; personnelle = vote v4 (defense Vote_Confiance_v4) : le votant j compare delta_i a sa propre mise a jour, c_ij = cos(delta_i, delta_j). Vote_Confiance_v4 utilise toujours la reference personnelle.",
+      "_controle_direction": "false = v1/v2. true = vote v3 (NB07 v2, defense Vote_Confiance_v3) : delta_i = w_i - g, r_i = mediane coordonnee par coordonnee des delta des AUTRES actifs (mediane basse si pair), c_i = cos(delta_i, r_i) ; vote REJECT si c_i < seuil_direction, sinon vote de qualite. Seuil 0 fixe avant execution (aucun reglage). Vote_Confiance_v3 active toujours le controle ; les autres defenses de vote suivent cette cle.",
+      "_mode_majorite": "absolue = v1, majorite fixe ('majorite' votes ACCEPT ou REJECT) ; relative = vote v2 (NB07 v2, defense Vote_Confiance_v2) : floor(votants / 2) + 1, votants = agents actifs autres que le candidat, aucune decision si votants < 2. Vote_Confiance et Vote_Confiance_Mediane suivent cette cle ; Vote_Confiance_v2 est toujours relative.",
+      "recompense": 0.05,
+      "penalite": 0.15,
+      "seuil_exclusion": 0.2,
+      "_provenance": "valeurs par defaut des contrats ; les 6 parametres (accept 0,5, reject 0,3, majorite 3, recompense 0,05, penalite 0,15, seuil 0,20) sont confirmes par le .env de la v1 (verification de l'utilisateur, 05/10/2026) ; penalite et seuil sont aussi confirmes par les ledgers du run du 17-18/09/2026"
+    }
+  },
+  "temps_round_mesure_s": {
+    "sans_vote": 29.907285299999785,
+    "vote": 30.60442950000015
+  },
+  "test_used_for_selection": false
+}

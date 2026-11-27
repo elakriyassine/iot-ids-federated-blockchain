@@ -1,0 +1,219 @@
+{
+  "BACKDOOR_MALWARE": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 1.0
+  },
+  "BENIGN": {
+    "precision": 0.9936305732484076,
+    "recall": 0.9948979591836735,
+    "f1-score": 0.994263862332696,
+    "support": 784.0
+  },
+  "BROWSERHIJACKING": {
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1-score": 0.6666666666666666,
+    "support": 3.0
+  },
+  "COMMANDINJECTION": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 2.0
+  },
+  "DDOS-ACK_FRAGMENTATION": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 204.0
+  },
+  "DDOS-HTTP_FLOOD": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 19.0
+  },
+  "DDOS-ICMP_FLOOD": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 2670.0
+  },
+  "DDOS-ICMP_FRAGMENTATION": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 321.0
+  },
+  "DDOS-PSHACK_FLOOD": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 2000.0
+  },
+  "DDOS-RSTFINFLOOD": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 1764.0
+  },
+  "DDOS-SLOWLORIS": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 14.0
+  },
+  "DDOS-SYNONYMOUSIP_FLOOD": {
+    "precision": 0.8666288308740068,
+    "recall": 0.934516523867809,
+    "f1-score": 0.8992932862190812,
+    "support": 1634.0
+  },
+  "DDOS-SYN_FLOOD": {
+    "precision": 0.8972677595628415,
+    "recall": 0.8128712871287128,
+    "f1-score": 0.852987012987013,
+    "support": 2020.0
+  },
+  "DDOS-TCP_FLOOD": {
+    "precision": 0.916843220338983,
+    "recall": 0.8931888544891641,
+    "f1-score": 0.9048614741244119,
+    "support": 1938.0
+  },
+  "DDOS-UDP_FLOOD": {
+    "precision": 0.9954223886808157,
+    "recall": 0.9991645781119465,
+    "f1-score": 0.997289972899729,
+    "support": 2394.0
+  },
+  "DDOS-UDP_FRAGMENTATION": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 203.0
+  },
+  "DICTIONARYBRUTEFORCE": {
+    "precision": 1.0,
+    "recall": 0.8571428571428571,
+    "f1-score": 0.9230769230769231,
+    "support": 7.0
+  },
+  "DNS_SPOOFING": {
+    "precision": 0.9838709677419355,
+    "recall": 0.991869918699187,
+    "f1-score": 0.9878542510121457,
+    "support": 123.0
+  },
+  "DOS-HTTP_FLOOD": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 50.0
+  },
+  "DOS-SYN_FLOOD": {
+    "precision": 0.8770226537216829,
+    "recall": 0.9233390119250426,
+    "f1-score": 0.8995850622406639,
+    "support": 1174.0
+  },
+  "DOS-TCP_FLOOD": {
+    "precision": 0.851506456241033,
+    "recall": 0.8831845238095238,
+    "f1-score": 0.8670562454346238,
+    "support": 1344.0
+  },
+  "DOS-UDP_FLOOD": {
+    "precision": 0.998936735778841,
+    "recall": 0.9941798941798942,
+    "f1-score": 0.9965526385574118,
+    "support": 1890.0
+  },
+  "MIRAI-GREETH_FLOOD": {
+    "precision": 0.9957865168539326,
+    "recall": 1.0,
+    "f1-score": 0.9978888106966924,
+    "support": 709.0
+  },
+  "MIRAI-GREIP_FLOOD": {
+    "precision": 1.0,
+    "recall": 0.9944341372912802,
+    "f1-score": 0.9972093023255814,
+    "support": 539.0
+  },
+  "MIRAI-UDPPLAIN": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 631.0
+  },
+  "MITM-ARPSPOOFING": {
+    "precision": 0.9804878048780488,
+    "recall": 0.9710144927536232,
+    "f1-score": 0.9757281553398058,
+    "support": 207.0
+  },
+  "RECON-HOSTDISCOVERY": {
+    "precision": 0.9306930693069307,
+    "recall": 0.9894736842105263,
+    "f1-score": 0.9591836734693877,
+    "support": 95.0
+  },
+  "RECON-OSSCAN": {
+    "precision": 0.7435897435897436,
+    "recall": 0.8405797101449275,
+    "f1-score": 0.7891156462585034,
+    "support": 69.0
+  },
+  "RECON-PINGSWEEP": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 1.0
+  },
+  "RECON-PORTSCAN": {
+    "precision": 0.7209302325581395,
+    "recall": 0.5636363636363636,
+    "f1-score": 0.6326530612244898,
+    "support": 55.0
+  },
+  "SQLINJECTION": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 2.0
+  },
+  "UPLOADING_ATTACK": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 1.0
+  },
+  "VULNERABILITYSCAN": {
+    "precision": 0.9736842105263158,
+    "recall": 0.9700374531835206,
+    "f1-score": 0.9718574108818011,
+    "support": 267.0
+  },
+  "XSS": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 1.0
+  },
+  "accuracy": 0.956042531120332,
+  "macro avg": {
+    "precision": 0.8301853283500488,
+    "recall": 0.8415744485222957,
+    "f1-score": 0.8327389251690478,
+    "support": 23136.0
+  },
+  "weighted avg": {
+    "precision": 0.9562724732959189,
+    "recall": 0.956042531120332,
+    "f1-score": 0.9557759394727202,
+    "support": 23136.0
+  }
+}

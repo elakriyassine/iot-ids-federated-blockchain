@@ -1,0 +1,36 @@
+# Simulation de reference sous Linux (critere (a') de docker/PROTOCOLE_FIX3.md).
+# src_fl/simulation.py (Vote_Confiance_v2, graine 42, parametres de NB07 v2) dans l'image du runtime des agents
+# (pfe-v2-fix3-runtime : meme torch, 4 threads), sans reseau. Code et donnees montes en lecture seule ; seule
+# sortie : results/byzantin_v2_linux/ (jamais results/byzantin_v2/, resultats de NB07 v2 en lecture seule).
+# Ne jamais lancer directement : docker/v2_sim_linux.ps1 (apres le run de fumee, avant les 3 runs complets).
+name: pfe-v2-sim-linux
+
+services:
+  sim-linux:
+    image: pfe-v2-fix3-runtime:latest
+    container_name: v2-sim-linux
+    command: ["python", "-B", "-m", "fl_v2.sim_linux"]
+    environment:
+      SCENARIOS: "${SCENARIOS:-1att_bruit_gaussien_r1,2att_collusion_r1,1att_sign_flip_r1}"
+      TORCH_THREADS: "4"
+      DONNEES: /donnees
+      V2_DATA: /v2/data/processed
+      V2_MODELS: /v2/models
+      SORTIE: /sortie
+    volumes:
+      - ../src_fl:/app/src_fl:ro
+      - ./agent:/app/docker/agent:ro
+      - ./aggregator/aggregator.py:/app/docker/aggregator/aggregator.py:ro
+      - ./fl_v2:/app/docker/fl_v2:ro
+      - ./shared_v2:/donnees:ro
+      - ../data/processed:/v2/data/processed:ro
+      - ../models:/v2/models:ro
+      - ../results/byzantin_v2_linux:/sortie
+    network_mode: none
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          # 4 threads torch (comme les agents) ; memoire : X train / VAL / TEST complets (~0,4 Go) + modele
+          cpus: "4.00"
+          memory: 3G

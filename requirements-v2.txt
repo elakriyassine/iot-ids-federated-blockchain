@@ -1,0 +1,50 @@
+# requirements-v2.txt — environnement Python UNIQUE de la v2 (hote : notebooks 00-09, demo_lab, demo_soc, dashboard,
+# tests Besu hors reseau, config/). Python 3.11.8.
+#
+# Regle de choix des versions :
+#   1. version qui a PRODUIT les artefacts actuels quand elle est prouvee (pickles, sorties de notebooks) ;
+#   2. sinon version de l'env_pfe de la v1 (noyau declare par les notebooks 01-09) ;
+#   3. sinon version validee par demo_lab/dashboard (Python systeme, 89 tests) ou par les tests Besu (env_besu v1).
+# Hors de cet environnement (deliberement) :
+#   - serveur LLM (llama_cpp_python 0.3.36, transformers 5.18.0, numpy 2.4.6) : C:\PFE_IOT\env_llm, processus separe
+#     (HTTP 127.0.0.1:18504) — incompatible avec numpy 1.26 ci-dessous ;
+#   - notebook 08b_finetune_colab_v2 : execute sur Colab avec ses propres versions epinglees dans le notebook ;
+#   - images Docker : requirements propres a chaque image (docker/*/requirements*.txt).
+
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# --- calcul / donnees
+numpy==1.26.4               # systeme (env_pfe : 1.26.0) ; requis <2 par shap 0.43.0
+pandas==2.2.3               # systeme (env_pfe : 2.1.3)
+scipy==1.17.1               # systeme (env_pfe : 1.16.3)
+scikit-learn==1.8.0         # PROUVE : models/scaler.pkl et label_encoder.pkl ecrits par sklearn 1.8.0 (env_pfe v1 : 1.3.2)
+joblib==1.5.3               # identique systeme / env_pfe
+xgboost==3.2.0              # env_pfe (NB03, NB04)
+
+# --- apprentissage profond / confidentialite / XAI
+torch==2.11.0+cpu           # PROUVE : sorties NB04/NB05 « PyTorch 2.11.0+cpu » (systeme : 2.10.0 ; env_pfe actuel : 2.1.0)
+opacus==1.4.1               # PROUVE : sortie NB06 « Opacus 1.4.1 » (= env_pfe)
+shap==0.43.0                # PROUVE : sortie NB08a « SHAP version : 0.43.0 » (= env_pfe)
+
+# --- figures / interfaces
+matplotlib==3.10.9          # env_pfe (systeme : 3.10.8)
+seaborn==0.13.2             # identique systeme / env_pfe (NB09)
+plotly==6.5.2               # systeme, valide par demo_lab (env_pfe : 5.18.0)
+streamlit==1.54.0           # systeme, valide par demo_lab 89 tests (env_pfe : 1.39.1)
+
+# --- notebooks
+ipython==9.13.0             # env_pfe
+ipykernel==7.2.0            # env_pfe
+notebook==7.5.6             # env_pfe
+jupyterlab==4.5.7           # env_pfe
+nbformat==5.10.4            # identique systeme / env_pfe
+
+# --- Besu (tests hors reseau 92 OK avec ces versions, env_besu v1)
+web3==7.0.0
+eth-account==0.14.0
+eth-keys==0.8.0
+py-solc-x==2.0.5
+redis==8.1.0                # client redis-py (images Docker : 5.0.1)
+
+# --- tests
+pyyaml==6.0.1               # systeme ; tests/test_v2_isolation.py (lecture des fichiers compose)

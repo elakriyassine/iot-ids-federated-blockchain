@@ -1,0 +1,380 @@
+# Run multi-agents SPADE / XMPP de la v2 (5 agents IoT + 1 agent agregateur sur Prosody,
+# Redis protege pour les poids) relie a la chaine Besu v2.
+# Projet, conteneurs, reseaux et ports propres a la v2 : pfe-v2-fix3, v2-*, pfe-v2-fix3-net,
+# 127.0.0.1:16379 (Redis), 127.0.0.1:15222 (XMPP).
+# Ne jamais lancer directement : docker/v2_run_scenario.ps1 <scenario> [-Rounds 2] (RUN_ID, SCENARIO, RUN_DIR,
+# CONTRAT_RUN, N_ROUNDS_MAX). Images construites par v2_besu_init.ps1 : pfe-v2-fix3-runtime, pfe-v2-prosody-fix3.
+# Volumes explicites par service : la cle d'un agent n'est montee que chez lui).
+name: pfe-v2-fix3
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: v2-fix3-redis
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\" --save '' --appendonly no"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD manquant (docker/.env, v2_keys.py)}
+    ports:
+      - "127.0.0.1:16379:6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+    networks:
+      - fix3
+
+  prosody:
+    # serveur XMPP des agents SPADE : TLS obligatoire (certificat signe par l'autorite locale v2, verifie par les
+    # agents), inscription fermee, un compte et un mot de passe par agent (docker/prosody_v2/entree.sh)
+    image: pfe-v2-prosody-fix3:latest
+    container_name: v2-prosody
+    hostname: prosody
+    environment:
+      XMPP_PASSWORD_ESP32: ${XMPP_PASSWORD_ESP32:?XMPP_PASSWORD_ESP32 manquant (docker/.env, v2_keys.py)}
+      XMPP_PASSWORD_RPIZERO: ${XMPP_PASSWORD_RPIZERO:?XMPP_PASSWORD_RPIZERO manquant (docker/.env, v2_keys.py)}
+      XMPP_PASSWORD_RPI3: ${XMPP_PASSWORD_RPI3:?XMPP_PASSWORD_RPI3 manquant (docker/.env, v2_keys.py)}
+      XMPP_PASSWORD_JETSON: ${XMPP_PASSWORD_JETSON:?XMPP_PASSWORD_JETSON manquant (docker/.env, v2_keys.py)}
+      XMPP_PASSWORD_GATEWAY: ${XMPP_PASSWORD_GATEWAY:?XMPP_PASSWORD_GATEWAY manquant (docker/.env, v2_keys.py)}
+      XMPP_PASSWORD_AGGREGATOR: ${XMPP_PASSWORD_AGGREGATOR:?XMPP_PASSWORD_AGGREGATOR manquant (docker/.env, v2_keys.py)}
+    volumes:
+      - ./xmpp_pki/prosody_cert.pem:/etc/prosody/certs/prosody_cert.pem:ro
+      - ./xmpp_pki/prosody_key.pem:/etc/prosody/certs/prosody_key.pem:ro
+    ports:
+      - "127.0.0.1:15222:5222"
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/comptes_ok && nc -z localhost 5222"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+    networks:
+      - fix3
+
+  aggregator:
+    image: pfe-v2-fix3-runtime:latest
+    container_name: v2-fix3-aggregator
+    command: ["python", "-B", "-m", "fl_v2.sma"]
+    environment:
+      ROLE: aggregateur
+      RUN_ID: ${RUN_ID:?RUN_ID manquant (v2_run_scenario.ps1)}
+      SCENARIO: ${SCENARIO:?SCENARIO manquant (v2_run_scenario.ps1)}
+      N_ROUNDS_MAX: "${N_ROUNDS_MAX:-10}"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD manquant (docker/.env, v2_keys.py)}
+      BESU_RPC_URL: http://10.78.0.11:8545
+      CHAINE_ACTIVE: "true"
+      TORCH_THREADS: "4"
+      DONNEES: /donnees
+      DELAI_S: "3600"
+      SORTIE: /output
+      XMPP_DOMAINE: prosody
+      XMPP_PORT: "5222"
+      XMPP_CA: /config/xmpp_ca.pem
+      PRESENCE_S: "300"
+      PRESENCE_OBLIGATOIRE: "${PRESENCE_OBLIGATOIRE:-0}"
+      XMPP_PASSWORD: ${XMPP_PASSWORD_AGGREGATOR:?XMPP_PASSWORD_AGGREGATOR manquant (docker/.env, v2_keys.py)}
+    volumes:
+      - ../src_fl:/app/src_fl:ro
+      - ./agent:/app/docker/agent:ro
+      - ./aggregator/aggregator.py:/app/docker/aggregator/aggregator.py:ro
+      - ./fl_v2:/app/docker/fl_v2:ro
+      - ./shared_v2:/donnees:ro
+      - ./besu/network_config.json:/config/network_config.json:ro
+      - ./xmpp_pki/ca.pem:/config/xmpp_ca.pem:ro
+      - ${CONTRAT_RUN:?CONTRAT_RUN manquant (v2_run_scenario.ps1)}:/config/contract_deployed.json:ro
+      - ./besu/runtime_keys/aggregator.key:/run/secrets/besu_key:ro
+      - ./output/${RUN_DIR:?RUN_DIR manquant (v2_run_scenario.ps1)}/aggregateur:/output
+    depends_on:
+      redis:
+        condition: service_healthy
+      prosody:
+        condition: service_healthy
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 896M
+    networks:
+      - fix3
+      - besu
+
+  agent-esp32:
+    image: pfe-v2-fix3-runtime:latest
+    container_name: v2-fix3-agent-esp32
+    command: ["python", "-B", "-m", "fl_v2.sma"]
+    environment:
+      ROLE: agent
+      AGENT: esp32
+      DEVICE_TYPE: ESP32
+      RUN_ID: ${RUN_ID:?RUN_ID manquant (v2_run_scenario.ps1)}
+      SCENARIO: ${SCENARIO:?SCENARIO manquant (v2_run_scenario.ps1)}
+      N_ROUNDS_MAX: "${N_ROUNDS_MAX:-10}"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD manquant (docker/.env, v2_keys.py)}
+      BESU_RPC_URL: http://10.78.0.11:8545
+      CHAINE_ACTIVE: "true"
+      TORCH_THREADS: "4"
+      DONNEES: /donnees
+      DELAI_S: "3600"
+      SORTIE: /output
+      XMPP_DOMAINE: prosody
+      XMPP_PORT: "5222"
+      XMPP_CA: /config/xmpp_ca.pem
+      PRESENCE_S: "300"
+      PRESENCE_OBLIGATOIRE: "${PRESENCE_OBLIGATOIRE:-0}"
+      XMPP_PASSWORD: ${XMPP_PASSWORD_ESP32:?XMPP_PASSWORD_ESP32 manquant (docker/.env, v2_keys.py)}
+    volumes:
+      - ../src_fl:/app/src_fl:ro
+      - ./agent:/app/docker/agent:ro
+      - ./aggregator/aggregator.py:/app/docker/aggregator/aggregator.py:ro
+      - ./fl_v2:/app/docker/fl_v2:ro
+      - ./shared_v2:/donnees:ro
+      - ./besu/network_config.json:/config/network_config.json:ro
+      - ./xmpp_pki/ca.pem:/config/xmpp_ca.pem:ro
+      - ${CONTRAT_RUN:?CONTRAT_RUN manquant (v2_run_scenario.ps1)}:/config/contract_deployed.json:ro
+      - ./besu/runtime_keys/esp32.key:/run/secrets/besu_key:ro
+      - ./output/${RUN_DIR:?RUN_DIR manquant (v2_run_scenario.ps1)}/esp32:/output
+    depends_on:
+      redis:
+        condition: service_healthy
+      prosody:
+        condition: service_healthy
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 800M
+    networks:
+      - fix3
+      - besu
+
+  agent-rpizero:
+    image: pfe-v2-fix3-runtime:latest
+    container_name: v2-fix3-agent-rpizero
+    command: ["python", "-B", "-m", "fl_v2.sma"]
+    environment:
+      ROLE: agent
+      AGENT: rpizero
+      DEVICE_TYPE: RPi-Zero
+      RUN_ID: ${RUN_ID:?RUN_ID manquant (v2_run_scenario.ps1)}
+      SCENARIO: ${SCENARIO:?SCENARIO manquant (v2_run_scenario.ps1)}
+      N_ROUNDS_MAX: "${N_ROUNDS_MAX:-10}"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD manquant (docker/.env, v2_keys.py)}
+      BESU_RPC_URL: http://10.78.0.11:8545
+      CHAINE_ACTIVE: "true"
+      TORCH_THREADS: "4"
+      DONNEES: /donnees
+      DELAI_S: "3600"
+      SORTIE: /output
+      XMPP_DOMAINE: prosody
+      XMPP_PORT: "5222"
+      XMPP_CA: /config/xmpp_ca.pem
+      PRESENCE_S: "300"
+      PRESENCE_OBLIGATOIRE: "${PRESENCE_OBLIGATOIRE:-0}"
+      XMPP_PASSWORD: ${XMPP_PASSWORD_RPIZERO:?XMPP_PASSWORD_RPIZERO manquant (docker/.env, v2_keys.py)}
+    volumes:
+      - ../src_fl:/app/src_fl:ro
+      - ./agent:/app/docker/agent:ro
+      - ./aggregator/aggregator.py:/app/docker/aggregator/aggregator.py:ro
+      - ./fl_v2:/app/docker/fl_v2:ro
+      - ./shared_v2:/donnees:ro
+      - ./besu/network_config.json:/config/network_config.json:ro
+      - ./xmpp_pki/ca.pem:/config/xmpp_ca.pem:ro
+      - ${CONTRAT_RUN:?CONTRAT_RUN manquant (v2_run_scenario.ps1)}:/config/contract_deployed.json:ro
+      - ./besu/runtime_keys/rpizero.key:/run/secrets/besu_key:ro
+      - ./output/${RUN_DIR:?RUN_DIR manquant (v2_run_scenario.ps1)}/rpizero:/output
+    depends_on:
+      redis:
+        condition: service_healthy
+      prosody:
+        condition: service_healthy
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 800M
+    networks:
+      - fix3
+      - besu
+
+  agent-rpi3:
+    image: pfe-v2-fix3-runtime:latest
+    container_name: v2-fix3-agent-rpi3
+    command: ["python", "-B", "-m", "fl_v2.sma"]
+    environment:
+      ROLE: agent
+      AGENT: rpi3
+      DEVICE_TYPE: RPi-3
+      RUN_ID: ${RUN_ID:?RUN_ID manquant (v2_run_scenario.ps1)}
+      SCENARIO: ${SCENARIO:?SCENARIO manquant (v2_run_scenario.ps1)}
+      N_ROUNDS_MAX: "${N_ROUNDS_MAX:-10}"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD manquant (docker/.env, v2_keys.py)}
+      BESU_RPC_URL: http://10.78.0.11:8545
+      CHAINE_ACTIVE: "true"
+      TORCH_THREADS: "4"
+      DONNEES: /donnees
+      DELAI_S: "3600"
+      SORTIE: /output
+      XMPP_DOMAINE: prosody
+      XMPP_PORT: "5222"
+      XMPP_CA: /config/xmpp_ca.pem
+      PRESENCE_S: "300"
+      PRESENCE_OBLIGATOIRE: "${PRESENCE_OBLIGATOIRE:-0}"
+      XMPP_PASSWORD: ${XMPP_PASSWORD_RPI3:?XMPP_PASSWORD_RPI3 manquant (docker/.env, v2_keys.py)}
+    volumes:
+      - ../src_fl:/app/src_fl:ro
+      - ./agent:/app/docker/agent:ro
+      - ./aggregator/aggregator.py:/app/docker/aggregator/aggregator.py:ro
+      - ./fl_v2:/app/docker/fl_v2:ro
+      - ./shared_v2:/donnees:ro
+      - ./besu/network_config.json:/config/network_config.json:ro
+      - ./xmpp_pki/ca.pem:/config/xmpp_ca.pem:ro
+      - ${CONTRAT_RUN:?CONTRAT_RUN manquant (v2_run_scenario.ps1)}:/config/contract_deployed.json:ro
+      - ./besu/runtime_keys/rpi3.key:/run/secrets/besu_key:ro
+      - ./output/${RUN_DIR:?RUN_DIR manquant (v2_run_scenario.ps1)}/rpi3:/output
+    depends_on:
+      redis:
+        condition: service_healthy
+      prosody:
+        condition: service_healthy
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 1088M
+    networks:
+      - fix3
+      - besu
+
+  agent-jetson:
+    image: pfe-v2-fix3-runtime:latest
+    container_name: v2-fix3-agent-jetson
+    command: ["python", "-B", "-m", "fl_v2.sma"]
+    environment:
+      ROLE: agent
+      AGENT: jetson
+      DEVICE_TYPE: Jetson-Nano
+      RUN_ID: ${RUN_ID:?RUN_ID manquant (v2_run_scenario.ps1)}
+      SCENARIO: ${SCENARIO:?SCENARIO manquant (v2_run_scenario.ps1)}
+      N_ROUNDS_MAX: "${N_ROUNDS_MAX:-10}"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD manquant (docker/.env, v2_keys.py)}
+      BESU_RPC_URL: http://10.78.0.11:8545
+      CHAINE_ACTIVE: "true"
+      TORCH_THREADS: "4"
+      DONNEES: /donnees
+      DELAI_S: "3600"
+      SORTIE: /output
+      XMPP_DOMAINE: prosody
+      XMPP_PORT: "5222"
+      XMPP_CA: /config/xmpp_ca.pem
+      PRESENCE_S: "300"
+      PRESENCE_OBLIGATOIRE: "${PRESENCE_OBLIGATOIRE:-0}"
+      XMPP_PASSWORD: ${XMPP_PASSWORD_JETSON:?XMPP_PASSWORD_JETSON manquant (docker/.env, v2_keys.py)}
+    volumes:
+      - ../src_fl:/app/src_fl:ro
+      - ./agent:/app/docker/agent:ro
+      - ./aggregator/aggregator.py:/app/docker/aggregator/aggregator.py:ro
+      - ./fl_v2:/app/docker/fl_v2:ro
+      - ./shared_v2:/donnees:ro
+      - ./besu/network_config.json:/config/network_config.json:ro
+      - ./xmpp_pki/ca.pem:/config/xmpp_ca.pem:ro
+      - ${CONTRAT_RUN:?CONTRAT_RUN manquant (v2_run_scenario.ps1)}:/config/contract_deployed.json:ro
+      - ./besu/runtime_keys/jetson.key:/run/secrets/besu_key:ro
+      - ./output/${RUN_DIR:?RUN_DIR manquant (v2_run_scenario.ps1)}/jetson:/output
+    depends_on:
+      redis:
+        condition: service_healthy
+      prosody:
+        condition: service_healthy
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 2112M
+    networks:
+      - fix3
+      - besu
+
+  agent-gateway:
+    image: pfe-v2-fix3-runtime:latest
+    container_name: v2-fix3-agent-gateway
+    command: ["python", "-B", "-m", "fl_v2.sma"]
+    environment:
+      ROLE: agent
+      AGENT: gateway
+      DEVICE_TYPE: Gateway
+      RUN_ID: ${RUN_ID:?RUN_ID manquant (v2_run_scenario.ps1)}
+      SCENARIO: ${SCENARIO:?SCENARIO manquant (v2_run_scenario.ps1)}
+      N_ROUNDS_MAX: "${N_ROUNDS_MAX:-10}"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD manquant (docker/.env, v2_keys.py)}
+      BESU_RPC_URL: http://10.78.0.11:8545
+      CHAINE_ACTIVE: "true"
+      TORCH_THREADS: "4"
+      DONNEES: /donnees
+      DELAI_S: "3600"
+      SORTIE: /output
+      XMPP_DOMAINE: prosody
+      XMPP_PORT: "5222"
+      XMPP_CA: /config/xmpp_ca.pem
+      PRESENCE_S: "300"
+      PRESENCE_OBLIGATOIRE: "${PRESENCE_OBLIGATOIRE:-0}"
+      XMPP_PASSWORD: ${XMPP_PASSWORD_GATEWAY:?XMPP_PASSWORD_GATEWAY manquant (docker/.env, v2_keys.py)}
+    volumes:
+      - ../src_fl:/app/src_fl:ro
+      - ./agent:/app/docker/agent:ro
+      - ./aggregator/aggregator.py:/app/docker/aggregator/aggregator.py:ro
+      - ./fl_v2:/app/docker/fl_v2:ro
+      - ./shared_v2:/donnees:ro
+      - ./besu/network_config.json:/config/network_config.json:ro
+      - ./xmpp_pki/ca.pem:/config/xmpp_ca.pem:ro
+      - ${CONTRAT_RUN:?CONTRAT_RUN manquant (v2_run_scenario.ps1)}:/config/contract_deployed.json:ro
+      - ./besu/runtime_keys/gateway.key:/run/secrets/besu_key:ro
+      - ./output/${RUN_DIR:?RUN_DIR manquant (v2_run_scenario.ps1)}/gateway:/output
+    depends_on:
+      redis:
+        condition: service_healthy
+      prosody:
+        condition: service_healthy
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.00"
+          memory: 2112M
+    networks:
+      - fix3
+      - besu
+
+networks:
+  fix3:
+    name: pfe-v2-fix3-net
+    driver: bridge
+  besu:
+    # reseau de la chaine v2 (docker/besu/docker-compose-besu.yml, 10.78.0.0/24), cree par v2_besu_init.ps1
+    external: true
+    name: pfe-v2-besu-net

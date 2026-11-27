@@ -1,0 +1,68 @@
+{
+ "alerte": "A05",
+ "classe_predite": "RECON-HOSTDISCOVERY",
+ "score": 0.9999603033065796,
+ "top_features": [
+  {
+   "rang": 1,
+   "feature": "rst_flag_number",
+   "shap": 0.1598682444679026,
+   "signe": "+",
+   "valeur": 0.44618621468544006
+  },
+  {
+   "rang": 2,
+   "feature": "Time_To_Live",
+   "shap": 0.13942052001014815,
+   "signe": "+",
+   "valeur": 2.093289852142334
+  },
+  {
+   "rang": 3,
+   "feature": "Number",
+   "shap": 0.10683843019620998,
+   "signe": "+",
+   "valeur": -3.6049108505249023
+  },
+  {
+   "rang": 4,
+   "feature": "syn_flag_number",
+   "shap": 0.08361989599144126,
+   "signe": "+",
+   "valeur": 0.2278159260749817
+  },
+  {
+   "rang": 5,
+   "feature": "ARP",
+   "shap": 0.07098516766841867,
+   "signe": "+",
+   "valeur": 4.573737144470215
+  }
+ ],
+ "pas_attention_max": 9,
+ "mitre": {
+  "technique_id": "T1018",
+  "technique_nom": "Remote System Discovery",
+  "tactiques": [
+   "Discovery"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1018/",
+  "niveau": "explicite",
+  "version_attack": "MITRE ATT&CK Enterprise v19.2 (publiée le 28/04/2026)"
+ },
+ "tracabilite": {
+  "modele_fichier": "models/main_model.pth",
+  "modele_sha256": "2b4e31284edc653af718428856c0a043b68c9677a34f403140f8abe32eba231d",
+  "type": "modele d'entree des runs FIX3",
+  "scenario": "1att_bruit_gaussien_r1|2att_collusion_r1|1att_sign_flip_r1",
+  "round": 1,
+  "global_hash": "54ef99701dab6534feb44c8d81b8247fbbffa6f742c6fb0560ebcdd4987ae5b6",
+  "hash_bloc": null,
+  "besu_tx_register": null,
+  "besu_bloc_register": null,
+  "ancre_besu": false
+ },
+ "evaluation_seulement": {
+  "classe_reelle": "RECON-HOSTDISCOVERY"
+ }
+}

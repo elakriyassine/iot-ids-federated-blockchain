@@ -1,0 +1,42 @@
+/* demo_soc — page 3 (Blockchain + MITRE + LLM), Lot 4. Local only: no external resource. */
+.ds-p3-title { font-size: .78rem; color: var(--ds-muted); text-transform: uppercase; letter-spacing: .1em;
+  display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin: .3rem 0 .45rem; }
+.ds-p3-box { background: linear-gradient(180deg, var(--ds-panel2), var(--ds-panel)); border: 1px solid var(--ds-border);
+  border-radius: 10px; padding: .8rem 1rem; margin-bottom: .8rem; }
+.ds-p3-note { font-size: .76rem; color: var(--ds-muted); margin: .2rem 0 .7rem; }
+.ds-p3-kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem .9rem; }
+.ds-p3-kv > div { display: flex; flex-direction: column; min-width: 0; }
+.ds-p3-k { font-size: .68rem; color: var(--ds-muted); text-transform: uppercase; letter-spacing: .08em; }
+.ds-p3-v { font: 600 .86rem var(--ds-mono); color: var(--ds-text); overflow-wrap: anywhere; }
+.ds-p3-table { width: 100%; border-collapse: collapse; font: .76rem var(--ds-mono); margin-bottom: .6rem; }
+.ds-p3-table th { color: var(--ds-muted); font-weight: 600; text-align: left; border-bottom: 1px solid var(--ds-border); padding: .25rem .4rem; }
+.ds-p3-table td { border-bottom: 1px solid var(--ds-border); padding: .25rem .4rem; color: var(--ds-text); vertical-align: top; }
+.ds-p3-chip { display: inline-block; border-radius: 4px; padding: 0 6px; font: 700 10px/1.7 var(--ds-mono); letter-spacing: .04em;
+  border: 1px solid currentColor; white-space: nowrap; }
+.ds-p3-ok { color: var(--ds-green); }
+.ds-p3-bad { color: var(--ds-red); }
+.ds-p3-nc { color: var(--ds-amber); }
+.ds-p3-banner { border-radius: 10px; padding: .75rem 1rem; margin: .2rem 0 1rem; border: 1px solid var(--ds-border); }
+.ds-p3-banner-t { font: 700 1.02rem var(--ds-mono); letter-spacing: .06em; }
+.ds-p3-banner-d { font-size: .78rem; color: var(--ds-muted); margin-top: .25rem; }
+.ds-p3-banner-ok { border-color: var(--ds-green); background: rgba(16,185,129,.08); }
+.ds-p3-banner-ok .ds-p3-banner-t { color: var(--ds-green); }
+.ds-p3-banner-bad { border-color: var(--ds-red); background: rgba(239,68,68,.08); }
+.ds-p3-banner-bad .ds-p3-banner-t { color: var(--ds-red); }
+.ds-p3-banner-nc { border-color: var(--ds-amber); background: rgba(245,158,11,.08); }
+.ds-p3-banner-nc .ds-p3-banner-t { color: var(--ds-amber); }
+.ds-p3-banner-pending { border-style: dashed; }
+.ds-p3-banner-pending .ds-p3-banner-t { color: var(--ds-muted); }
+.ds-p3-step { display: flex; align-items: center; gap: .6rem; padding: .35rem 0; border-bottom: 1px solid var(--ds-border); }
+.ds-p3-stepn { font: 700 .8rem var(--ds-mono); color: var(--ds-cyan); width: 1.2rem; }
+.ds-p3-stept { flex: 1; font-size: .82rem; }
+.ds-p3-gauge { margin-bottom: .6rem; }
+.ds-p3-gauge-l { font-size: .78rem; color: var(--ds-text); margin-bottom: .2rem; }
+.ds-p3-gauge-row { display: grid; grid-template-columns: 7.5rem 1fr 4.5rem; align-items: center; gap: .5rem; font-size: .72rem; color: var(--ds-muted); }
+.ds-p3-gauge-row b { font: 700 .8rem var(--ds-mono); color: var(--ds-text); text-align: right; }
+.ds-p3-bar { height: 8px; background: var(--ds-border); border-radius: 4px; overflow: hidden; }
+.ds-p3-bar i { display: block; height: 100%; background: var(--ds-grey); }
+.ds-p3-bar-ft i { background: var(--ds-muted); }
+.ds-p3-report { white-space: pre-wrap; font: .78rem/1.5 var(--ds-mono); color: var(--ds-text); background: var(--ds-panel);
+  border: 1px solid var(--ds-border); border-radius: 8px; padding: .7rem .9rem; max-height: 420px; overflow-y: auto; }
+.ds-p3-mitre { font: 700 1.2rem var(--ds-mono); color: var(--ds-cyan); }

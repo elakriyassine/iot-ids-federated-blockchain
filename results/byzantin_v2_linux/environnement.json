@@ -1,0 +1,49 @@
+{
+ "scenarios": {
+  "1att_bruit_gaussien_r1": {
+   "json": "runs/1att_bruit_gaussien_r1__Vote_Confiance_v2__s42.json",
+   "sha256": "f9e95c17f472a3325d4fef987d0ca6a8f1de2277aab7d5225be13441cf8adb69",
+   "n_rounds": 10,
+   "val_f1_final": 0.7860975955457511,
+   "test_f1": 0.7603479589715784,
+   "duree_s": 366.4,
+   "source_nb07": "results/byzantin_v2/runs/1att_bruit_gaussien_r1__Vote_Confiance_v2__s42.json",
+   "source_nb07_sha256": "b4ad1f7ca955558008716035a8d8e15542ebc7687807fa1791e0282d8ba5e8b8"
+  },
+  "2att_collusion_r1": {
+   "json": "runs/2att_collusion_r1__Vote_Confiance_v2__s42.json",
+   "sha256": "ecadf2fdb473273a87a084b39c743f07faf0cafbb8b19b791ae6697411842678",
+   "n_rounds": 10,
+   "val_f1_final": 0.7493203197786669,
+   "test_f1": 0.789066972578811,
+   "duree_s": 459.2,
+   "source_nb07": "results/byzantin_v2/runs/2att_collusion_r1__Vote_Confiance_v2__s42.json",
+   "source_nb07_sha256": "f1778b2e61d98f86397d52d4be5bb528d846ee36656b44c623c8bd45c261c9c7"
+  },
+  "1att_sign_flip_r1": {
+   "json": "runs/1att_sign_flip_r1__Vote_Confiance_v2__s42.json",
+   "sha256": "88f961b87b731c2455c652d188e8aa2d11b489bac157f25f0cc010d0516e82e0",
+   "n_rounds": 10,
+   "val_f1_final": 0.7970053678045943,
+   "test_f1": 0.7591299126843325,
+   "duree_s": 416.0,
+   "source_nb07": "results/byzantin_v2/runs/1att_sign_flip_r1__Vote_Confiance_v2__s42.json",
+   "source_nb07_sha256": "c0c7ecbe3ae2f7f32a447b167fe571b32ca2cc8a96183ca90725d711c2b7d21f"
+  }
+ },
+ "environnement": {
+  "torch": "2.11.0+cpu",
+  "numpy": "1.26.4",
+  "scikit_learn": "1.8.0",
+  "threads": 4,
+  "interop": 1,
+  "mkl": true,
+  "onednn": true,
+  "cpu_capability": "AVX2",
+  "plateforme": "linux",
+  "machine": "x86_64",
+  "python": "3.11.16"
+ },
+ "date": "2026-10-09 13:14:12",
+ "manifeste_modele_initial_hash": "54ef99701dab6534feb44c8d81b8247fbbffa6f742c6fb0560ebcdd4987ae5b6"
+}

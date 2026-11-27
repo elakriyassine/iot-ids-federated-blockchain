@@ -1,0 +1,3780 @@
+{
+  "chain": [
+    {
+      "accepted_agents": [],
+      "consensus": {},
+      "contract_logs": [],
+      "evaluation_matrix": {},
+      "excluded_agents": [],
+      "hash": "166195c89dde745cfd8646e4fb0377f12f69ea06e14419b332ae6e0e3d48d827",
+      "index": 0,
+      "merkle_root": "3db12d1c6020b56c59054cb843529026909a9496910f166496860c2fa8e58bd3",
+      "model_global_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "n_transactions": 2,
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rejected_agents": [],
+      "round_id": -1,
+      "timestamp": 1735689600.0,
+      "trust_scores": {},
+      "votes": {}
+    },
+    {
+      "accepted_agents": [
+        "esp32",
+        "gateway",
+        "jetson",
+        "rpi3",
+        "rpizero"
+      ],
+      "consensus": {
+        "esp32": "ACCEPTED",
+        "gateway": "ACCEPTED",
+        "jetson": "ACCEPTED",
+        "rpi3": "ACCEPTED",
+        "rpizero": "ACCEPTED"
+      },
+      "contract_logs": [
+        {
+          "action": "cast_votes",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "c9e0b174e9004ec9d49b1b25a515df6ec5731e3500daf508708c7e0e3706b839",
+          "result": {
+            "votes": {
+              "esp32": "ACCEPT",
+              "jetson": "ACCEPT",
+              "rpi3": "ACCEPT",
+              "rpizero": "ACCEPT"
+            }
+          },
+          "timestamp": "2026-09-05T18:49:34.881339"
+        },
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "ACCEPTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:49:48.479767"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:49:48.480535"
+        }
+      ],
+      "evaluation_matrix": {
+        "esp32": {
+          "gateway": 0.9037433899663002,
+          "jetson": 0.9037952099118078,
+          "rpi3": 0.9178172931014764,
+          "rpizero": 0.9327017945911567
+        },
+        "gateway": {
+          "esp32": 0.9074835138771465,
+          "jetson": 0.9228560455409514,
+          "rpi3": 0.9273706383565582,
+          "rpizero": 0.9434751649124499
+        },
+        "jetson": {
+          "esp32": 0.8986390646092544,
+          "gateway": 0.9575701456021891,
+          "rpi3": 0.9153851221067871,
+          "rpizero": 0.9354023949874939
+        },
+        "rpi3": {
+          "esp32": 0.8743214745144846,
+          "gateway": 0.961534902465906,
+          "jetson": 0.911564703752563,
+          "rpizero": 0.946787841128942
+        },
+        "rpizero": {
+          "esp32": 0.7905732561911927,
+          "gateway": 0.9575571672928488,
+          "jetson": 0.9098029051133653,
+          "rpi3": 0.8048159425566412
+        }
+      },
+      "excluded_agents": [],
+      "hash": "b296cdc496949c58bcd420694beadd690d42951c27b6c8d509fc1838897da118",
+      "index": 1,
+      "merkle_root": "850283c2b8a2d7dccfb2d740672f185873dc2967e4abef2b33c23de65f24131b",
+      "model_global_hash": "8a5bd2745c2cc6b3e316419bd7697cd126db0d0418ff543b3737e435dfa57535",
+      "n_transactions": 10,
+      "previous_hash": "166195c89dde745cfd8646e4fb0377f12f69ea06e14419b332ae6e0e3d48d827",
+      "rejected_agents": [],
+      "round_id": 1,
+      "timestamp": 1735689660.0,
+      "trust_scores": {
+        "esp32": 1.0,
+        "gateway": 1.0,
+        "jetson": 1.0,
+        "rpi3": 1.0,
+        "rpizero": 1.0
+      },
+      "votes": {
+        "esp32": {
+          "gateway": "ACCEPT",
+          "jetson": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "gateway": {
+          "esp32": "ACCEPT",
+          "jetson": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "jetson": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "rpi3": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "rpizero": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "ACCEPT",
+          "rpi3": "ACCEPT"
+        }
+      }
+    },
+    {
+      "accepted_agents": [
+        "esp32",
+        "gateway",
+        "jetson",
+        "rpi3",
+        "rpizero"
+      ],
+      "consensus": {
+        "esp32": "ACCEPTED",
+        "gateway": "ACCEPTED",
+        "jetson": "ACCEPTED",
+        "rpi3": "ACCEPTED",
+        "rpizero": "ACCEPTED"
+      },
+      "contract_logs": [
+        {
+          "action": "cast_votes",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "c9e0b174e9004ec9d49b1b25a515df6ec5731e3500daf508708c7e0e3706b839",
+          "result": {
+            "votes": {
+              "esp32": "ACCEPT",
+              "jetson": "ACCEPT",
+              "rpi3": "ACCEPT",
+              "rpizero": "ACCEPT"
+            }
+          },
+          "timestamp": "2026-09-05T18:49:34.881339"
+        },
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "ACCEPTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:49:48.479767"
+        },
+        {
+          "action": "cast_votes",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "cbe6277faba17353a95b50c470f66f2bff9e9b1398cec780cc9fe4ff48ef1837",
+          "result": {
+            "votes": {
+              "esp32": "ACCEPT",
+              "jetson": "ACCEPT",
+              "rpi3": "ACCEPT",
+              "rpizero": "ACCEPT"
+            }
+          },
+          "timestamp": "2026-09-05T18:52:32.355044"
+        },
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "ACCEPTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:52:45.415967"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:49:48.480535"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:52:45.417189"
+        }
+      ],
+      "evaluation_matrix": {
+        "esp32": {
+          "gateway": 0.9453807476581145,
+          "jetson": 0.9621907484522395,
+          "rpi3": 0.8777344981027438,
+          "rpizero": 0.9088231531837998
+        },
+        "gateway": {
+          "esp32": 0.9522630302655953,
+          "jetson": 0.9623629046065467,
+          "rpi3": 0.947808816359471,
+          "rpizero": 0.9567790664231414
+        },
+        "jetson": {
+          "esp32": 0.9501471416457691,
+          "gateway": 0.9423115507932154,
+          "rpi3": 0.8903555021042232,
+          "rpizero": 0.9015634426488391
+        },
+        "rpi3": {
+          "esp32": 0.9364827857036266,
+          "gateway": 0.950471706800587,
+          "jetson": 0.9523324440396392,
+          "rpizero": 0.9176632631407896
+        },
+        "rpizero": {
+          "esp32": 0.86105358660164,
+          "gateway": 0.9375727462629163,
+          "jetson": 0.8446539452228117,
+          "rpi3": 0.873395896290403
+        }
+      },
+      "excluded_agents": [],
+      "hash": "4c86ff2e2fe33471d43bcbb49199ee5ccbfa6eb7d223b482041c393521e82d4e",
+      "index": 2,
+      "merkle_root": "3785b64477e29c8abf3d656ebd975fee035ac62d18bff568d82b323af39bc32f",
+      "model_global_hash": "b0072b377fa35578e4394441a5d73041ebc194cd6af54ea63f426b4f423328c6",
+      "n_transactions": 13,
+      "previous_hash": "b296cdc496949c58bcd420694beadd690d42951c27b6c8d509fc1838897da118",
+      "rejected_agents": [],
+      "round_id": 2,
+      "timestamp": 1735689720.0,
+      "trust_scores": {
+        "esp32": 1.0,
+        "gateway": 1.0,
+        "jetson": 1.0,
+        "rpi3": 1.0,
+        "rpizero": 1.0
+      },
+      "votes": {
+        "esp32": {
+          "gateway": "ACCEPT",
+          "jetson": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "gateway": {
+          "esp32": "ACCEPT",
+          "jetson": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "jetson": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "rpi3": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "rpizero": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "ACCEPT",
+          "rpi3": "ACCEPT"
+        }
+      }
+    },
+    {
+      "accepted_agents": [
+        "esp32",
+        "gateway",
+        "jetson",
+        "rpi3",
+        "rpizero"
+      ],
+      "consensus": {
+        "esp32": "ACCEPTED",
+        "gateway": "ACCEPTED",
+        "jetson": "ACCEPTED",
+        "rpi3": "ACCEPTED",
+        "rpizero": "ACCEPTED"
+      },
+      "contract_logs": [
+        {
+          "action": "cast_votes",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "c9e0b174e9004ec9d49b1b25a515df6ec5731e3500daf508708c7e0e3706b839",
+          "result": {
+            "votes": {
+              "esp32": "ACCEPT",
+              "jetson": "ACCEPT",
+              "rpi3": "ACCEPT",
+              "rpizero": "ACCEPT"
+            }
+          },
+          "timestamp": "2026-09-05T18:49:34.881339"
+        },
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "ACCEPTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:49:48.479767"
+        },
+        {
+          "action": "cast_votes",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "cbe6277faba17353a95b50c470f66f2bff9e9b1398cec780cc9fe4ff48ef1837",
+          "result": {
+            "votes": {
+              "esp32": "ACCEPT",
+              "jetson": "ACCEPT",
+              "rpi3": "ACCEPT",
+              "rpizero": "ACCEPT"
+            }
+          },
+          "timestamp": "2026-09-05T18:52:32.355044"
+        },
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "ACCEPTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:52:45.415967"
+        },
+        {
+          "action": "cast_votes",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "81b918d95a4e43b964e9ad3fa8a2904aff667c441590b0fc7c196dcd5e044303",
+          "result": {
+            "votes": {
+              "esp32": "ACCEPT",
+              "jetson": "ACCEPT",
+              "rpi3": "ACCEPT",
+              "rpizero": "ACCEPT"
+            }
+          },
+          "timestamp": "2026-09-05T18:54:57.952305"
+        },
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "ACCEPTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:55:12.520598"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:49:48.480535"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:52:45.417189"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:55:12.521648"
+        }
+      ],
+      "evaluation_matrix": {
+        "esp32": {
+          "gateway": 0.9563579811237177,
+          "jetson": 0.9628397883230295,
+          "rpi3": 0.9630099016214844,
+          "rpizero": 0.9540631669436115
+        },
+        "gateway": {
+          "esp32": 0.9196920875423769,
+          "jetson": 0.9679171704875865,
+          "rpi3": 0.9654383828911458,
+          "rpizero": 0.9661893512533295
+        },
+        "jetson": {
+          "esp32": 0.9115467986616577,
+          "gateway": 0.9443020072091161,
+          "rpi3": 0.9550383943521696,
+          "rpizero": 0.9546318861729322
+        },
+        "rpi3": {
+          "esp32": 0.897041729947931,
+          "gateway": 0.9369502544396457,
+          "jetson": 0.9483529628268174,
+          "rpizero": 0.9577336183382058
+        },
+        "rpizero": {
+          "esp32": 0.8161441010850946,
+          "gateway": 0.9113973128461184,
+          "jetson": 0.8079668272074702,
+          "rpi3": 0.8465469389764698
+        }
+      },
+      "excluded_agents": [],
+      "hash": "7ccf49a3108c7b32fb855a72399e98df4b49d1c7721f32f790efddf89d5debea",
+      "index": 3,
+      "merkle_root": "a785b645b2dbdd6da09410e7925dcae502d5c222934ed976d7278a2b11262770",
+      "model_global_hash": "4e95a83e7a0058c8fd52413e644127426986e58fe413b715e0792747f775d1fb",
+      "n_transactions": 16,
+      "previous_hash": "4c86ff2e2fe33471d43bcbb49199ee5ccbfa6eb7d223b482041c393521e82d4e",
+      "rejected_agents": [],
+      "round_id": 3,
+      "timestamp": 1735689780.0,
+      "trust_scores": {
+        "esp32": 1.0,
+        "gateway": 1.0,
+        "jetson": 1.0,
+        "rpi3": 1.0,
+        "rpizero": 1.0
+      },
+      "votes": {
+        "esp32": {
+          "gateway": "ACCEPT",
+          "jetson": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "gateway": {
+          "esp32": "ACCEPT",
+          "jetson": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "jetson": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "rpi3": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "rpizero": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "ACCEPT",
+          "rpi3": "ACCEPT"
+        }
+      }
+    },
+    {
+      "accepted_agents": [
+        "esp32",
+        "gateway",
+        "rpi3",
+        "rpizero"
+      ],
+      "consensus": {
+        "esp32": "ACCEPTED",
+        "gateway": "ACCEPTED",
+        "jetson": "REJECTED",
+        "rpi3": "ACCEPTED",
+        "rpizero": "ACCEPTED"
+      },
+      "contract_logs": [
+        {
+          "action": "cast_votes",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "cbe6277faba17353a95b50c470f66f2bff9e9b1398cec780cc9fe4ff48ef1837",
+          "result": {
+            "votes": {
+              "esp32": "ACCEPT",
+              "jetson": "ACCEPT",
+              "rpi3": "ACCEPT",
+              "rpizero": "ACCEPT"
+            }
+          },
+          "timestamp": "2026-09-05T18:52:32.355044"
+        },
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "ACCEPTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:52:45.415967"
+        },
+        {
+          "action": "cast_votes",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "81b918d95a4e43b964e9ad3fa8a2904aff667c441590b0fc7c196dcd5e044303",
+          "result": {
+            "votes": {
+              "esp32": "ACCEPT",
+              "jetson": "ACCEPT",
+              "rpi3": "ACCEPT",
+              "rpizero": "ACCEPT"
+            }
+          },
+          "timestamp": "2026-09-05T18:54:57.952305"
+        },
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "ACCEPTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:55:12.520598"
+        },
+        {
+          "action": "cast_votes",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "dfaa7344ad1b12a04d63617ecbd183b23d8d07db6e5f1ffd9dbf3c4c7e68679e",
+          "result": {
+            "votes": {
+              "esp32": "ACCEPT",
+              "jetson": "REJECT",
+              "rpi3": "ACCEPT",
+              "rpizero": "ACCEPT"
+            }
+          },
+          "timestamp": "2026-09-05T18:58:19.513581"
+        },
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "REJECTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 0,
+                "decision": "REJECTED",
+                "reject": 4
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:58:36.588665"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:49:48.480535"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:52:45.417189"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:55:12.521648"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.85,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:58:36.592296"
+        }
+      ],
+      "evaluation_matrix": {
+        "esp32": {
+          "gateway": 0.9102498713990208,
+          "jetson": 0.05340020211565215,
+          "rpi3": 0.9139327715921293,
+          "rpizero": 0.8742923174811196
+        },
+        "gateway": {
+          "esp32": 0.9667124109488253,
+          "jetson": 0.0397231786120675,
+          "rpi3": 0.9706916067155981,
+          "rpizero": 0.9392504879380725
+        },
+        "jetson": {
+          "esp32": 0.9648641828384273,
+          "gateway": 0.9514525348233493,
+          "rpi3": 0.9511775605552566,
+          "rpizero": 0.940501507647351
+        },
+        "rpi3": {
+          "esp32": 0.9289801454624615,
+          "gateway": 0.9172039971993772,
+          "jetson": 0.04411839820004424,
+          "rpizero": 0.9049866514710005
+        },
+        "rpizero": {
+          "esp32": 0.8498926767545051,
+          "gateway": 0.8023940639935263,
+          "jetson": 0.04161700467253853,
+          "rpi3": 0.8309279601608373
+        }
+      },
+      "excluded_agents": [],
+      "hash": "93b254782dbdd2b3a5b2da3ecc431939db5c608ad26adf9a3dd6ce38a2df72b8",
+      "index": 4,
+      "merkle_root": "a88af2d4e05265b4efdaca1c6de15c6f72f3bde14faaa66973514805c267c7de",
+      "model_global_hash": "ee2c554b8bf5d1521e2bf04c89ac2bea668097dedd09e4f149276f50130061c4",
+      "n_transactions": 17,
+      "previous_hash": "7ccf49a3108c7b32fb855a72399e98df4b49d1c7721f32f790efddf89d5debea",
+      "rejected_agents": [
+        "jetson"
+      ],
+      "round_id": 4,
+      "timestamp": 1735689840.0,
+      "trust_scores": {
+        "esp32": 1.0,
+        "gateway": 1.0,
+        "jetson": 0.85,
+        "rpi3": 1.0,
+        "rpizero": 1.0
+      },
+      "votes": {
+        "esp32": {
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "gateway": {
+          "esp32": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "jetson": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "rpi3": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpizero": "ACCEPT"
+        },
+        "rpizero": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT"
+        }
+      }
+    },
+    {
+      "accepted_agents": [
+        "esp32",
+        "gateway",
+        "rpi3",
+        "rpizero"
+      ],
+      "consensus": {
+        "esp32": "ACCEPTED",
+        "gateway": "ACCEPTED",
+        "jetson": "REJECTED",
+        "rpi3": "ACCEPTED",
+        "rpizero": "ACCEPTED"
+      },
+      "contract_logs": [
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "ACCEPTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:55:12.520598"
+        },
+        {
+          "action": "cast_votes",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "dfaa7344ad1b12a04d63617ecbd183b23d8d07db6e5f1ffd9dbf3c4c7e68679e",
+          "result": {
+            "votes": {
+              "esp32": "ACCEPT",
+              "jetson": "REJECT",
+              "rpi3": "ACCEPT",
+              "rpizero": "ACCEPT"
+            }
+          },
+          "timestamp": "2026-09-05T18:58:19.513581"
+        },
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "REJECTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 0,
+                "decision": "REJECTED",
+                "reject": 4
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:58:36.588665"
+        },
+        {
+          "action": "cast_votes",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "710fc4206568810ec1f0304eee2fb85dd81da3b1e932b65b11a0664d1809ac6e",
+          "result": {
+            "votes": {
+              "esp32": "ACCEPT",
+              "jetson": "REJECT",
+              "rpi3": "ACCEPT",
+              "rpizero": "ACCEPT"
+            }
+          },
+          "timestamp": "2026-09-05T19:00:26.015176"
+        },
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "REJECTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 0,
+                "decision": "REJECTED",
+                "reject": 4
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:00:39.074446"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:49:48.480535"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:52:45.417189"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:55:12.521648"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.85,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:58:36.592296"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.7,
+                "old": 0.85
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:00:39.077369"
+        }
+      ],
+      "evaluation_matrix": {
+        "esp32": {
+          "gateway": 0.907043617444999,
+          "jetson": 0.03601769320882039,
+          "rpi3": 0.9103401572933526,
+          "rpizero": 0.9083191877388851
+        },
+        "gateway": {
+          "esp32": 0.9429632804935815,
+          "jetson": 0.03299317630616188,
+          "rpi3": 0.939223306712999,
+          "rpizero": 0.9648901590263361
+        },
+        "jetson": {
+          "esp32": 0.9424712385271361,
+          "gateway": 0.9035156229209663,
+          "rpi3": 0.9260046233464124,
+          "rpizero": 0.9636969947372592
+        },
+        "rpi3": {
+          "esp32": 0.9539369009796752,
+          "gateway": 0.9153862480314687,
+          "jetson": 0.03380142260987788,
+          "rpizero": 0.9573007562342882
+        },
+        "rpizero": {
+          "esp32": 0.8310166907316833,
+          "gateway": 0.8262820594182259,
+          "jetson": 0.029525634302165035,
+          "rpi3": 0.840811779557216
+        }
+      },
+      "excluded_agents": [],
+      "hash": "e5a38b02e1fb0a79c036d2b5c2412731639789b4e3409444f9fcfa42987e5c21",
+      "index": 5,
+      "merkle_root": "7801d908e4c13b0bb8e928d8f6b2c607fb3d4319b05dc85fa9683bc412b89c35",
+      "model_global_hash": "48a64d41670ec696b93a61ceab9b0762c88187e815195a2e664cffd6cf53d95f",
+      "n_transactions": 17,
+      "previous_hash": "93b254782dbdd2b3a5b2da3ecc431939db5c608ad26adf9a3dd6ce38a2df72b8",
+      "rejected_agents": [
+        "jetson"
+      ],
+      "round_id": 5,
+      "timestamp": 1735689900.0,
+      "trust_scores": {
+        "esp32": 1.0,
+        "gateway": 1.0,
+        "jetson": 0.7,
+        "rpi3": 1.0,
+        "rpizero": 1.0
+      },
+      "votes": {
+        "esp32": {
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "gateway": {
+          "esp32": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "jetson": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "rpi3": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpizero": "ACCEPT"
+        },
+        "rpizero": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT"
+        }
+      }
+    },
+    {
+      "accepted_agents": [
+        "esp32",
+        "gateway",
+        "rpi3",
+        "rpizero"
+      ],
+      "consensus": {
+        "esp32": "ACCEPTED",
+        "gateway": "ACCEPTED",
+        "jetson": "REJECTED",
+        "rpi3": "ACCEPTED",
+        "rpizero": "ACCEPTED"
+      },
+      "contract_logs": [
+        {
+          "action": "cast_votes",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "710fc4206568810ec1f0304eee2fb85dd81da3b1e932b65b11a0664d1809ac6e",
+          "result": {
+            "votes": {
+              "esp32": "ACCEPT",
+              "jetson": "REJECT",
+              "rpi3": "ACCEPT",
+              "rpizero": "ACCEPT"
+            }
+          },
+          "timestamp": "2026-09-05T19:00:26.015176"
+        },
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "REJECTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 0,
+                "decision": "REJECTED",
+                "reject": 4
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:00:39.074446"
+        },
+        {
+          "action": "cast_votes",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "ce104a3b72a9f1b210e5ac03527038533083328f7a71d4df22649b1a025a926b",
+          "result": {
+            "votes": {
+              "esp32": "ACCEPT",
+              "jetson": "REJECT",
+              "rpi3": "ACCEPT",
+              "rpizero": "ACCEPT"
+            }
+          },
+          "timestamp": "2026-09-05T19:03:02.688046"
+        },
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "REJECTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 0,
+                "decision": "REJECTED",
+                "reject": 4
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:03:12.242513"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:49:48.480535"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:52:45.417189"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:55:12.521648"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.85,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:58:36.592296"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.7,
+                "old": 0.85
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:00:39.077369"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.5499999999999999,
+                "old": 0.7
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:03:12.244966"
+        }
+      ],
+      "evaluation_matrix": {
+        "esp32": {
+          "gateway": 0.9483230896128249,
+          "jetson": 0.0460425876575102,
+          "rpi3": 0.9355397891494491,
+          "rpizero": 0.9600248712759311
+        },
+        "gateway": {
+          "esp32": 0.9279866089032662,
+          "jetson": 0.04155919827561619,
+          "rpi3": 0.9660433397960523,
+          "rpizero": 0.9632552020996535
+        },
+        "jetson": {
+          "esp32": 0.9013314000304331,
+          "gateway": 0.9606527779781322,
+          "rpi3": 0.935976695482648,
+          "rpizero": 0.9664633680496523
+        },
+        "rpi3": {
+          "esp32": 0.9166332111746206,
+          "gateway": 0.9579891001622977,
+          "jetson": 0.04694544828773016,
+          "rpizero": 0.9315239564929608
+        },
+        "rpizero": {
+          "esp32": 0.8380263210244687,
+          "gateway": 0.8744191482525099,
+          "jetson": 0.04027826435113358,
+          "rpi3": 0.8240258483231345
+        }
+      },
+      "excluded_agents": [],
+      "hash": "8369732fe0325a83736041daa4d6f58be7a51966897429218e58e11d5483ed85",
+      "index": 6,
+      "merkle_root": "1431259db0b760c36d930bf4e467a5477493713c45c845fd707d0e8354c6af03",
+      "model_global_hash": "df76fef4e756f648dc3cda94f1d26931b4887f91c8ad40408ca8ac3a7921cfbb",
+      "n_transactions": 17,
+      "previous_hash": "e5a38b02e1fb0a79c036d2b5c2412731639789b4e3409444f9fcfa42987e5c21",
+      "rejected_agents": [
+        "jetson"
+      ],
+      "round_id": 6,
+      "timestamp": 1735689960.0,
+      "trust_scores": {
+        "esp32": 1.0,
+        "gateway": 1.0,
+        "jetson": 0.5499999999999999,
+        "rpi3": 1.0,
+        "rpizero": 1.0
+      },
+      "votes": {
+        "esp32": {
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "gateway": {
+          "esp32": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "jetson": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "rpi3": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpizero": "ACCEPT"
+        },
+        "rpizero": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT"
+        }
+      }
+    },
+    {
+      "accepted_agents": [
+        "esp32",
+        "gateway",
+        "rpi3",
+        "rpizero"
+      ],
+      "consensus": {
+        "esp32": "ACCEPTED",
+        "gateway": "ACCEPTED",
+        "jetson": "REJECTED",
+        "rpi3": "ACCEPTED",
+        "rpizero": "ACCEPTED"
+      },
+      "contract_logs": [
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "REJECTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 0,
+                "decision": "REJECTED",
+                "reject": 4
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:03:12.242513"
+        },
+        {
+          "action": "cast_votes",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "91f48130f8ba622b3c82b19c2115346ef487e859de0099434ba0123351fe6cd8",
+          "result": {
+            "votes": {
+              "esp32": "ACCEPT",
+              "jetson": "REJECT",
+              "rpi3": "ACCEPT",
+              "rpizero": "ACCEPT"
+            }
+          },
+          "timestamp": "2026-09-05T19:05:10.582873"
+        },
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "REJECTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 0,
+                "decision": "REJECTED",
+                "reject": 4
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:05:23.661972"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:49:48.480535"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:52:45.417189"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:55:12.521648"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.85,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:58:36.592296"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.7,
+                "old": 0.85
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:00:39.077369"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.5499999999999999,
+                "old": 0.7
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:03:12.244966"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.3999999999999999,
+                "old": 0.5499999999999999
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:05:23.665146"
+        }
+      ],
+      "evaluation_matrix": {
+        "esp32": {
+          "gateway": 0.9121796333504649,
+          "jetson": 0.04804356419518945,
+          "rpi3": 0.9207504405155346,
+          "rpizero": 0.9221802218798222
+        },
+        "gateway": {
+          "esp32": 0.9561668264315043,
+          "jetson": 0.0428268289133323,
+          "rpi3": 0.9543194805941035,
+          "rpizero": 0.9436966993946276
+        },
+        "jetson": {
+          "esp32": 0.9303409508744704,
+          "gateway": 0.9636325601832432,
+          "rpi3": 0.9190229078938642,
+          "rpizero": 0.9440568844156698
+        },
+        "rpi3": {
+          "esp32": 0.8924568178349925,
+          "gateway": 0.9212575410170157,
+          "jetson": 0.04445571566537553,
+          "rpizero": 0.9151596963400721
+        },
+        "rpizero": {
+          "esp32": 0.8480204179022401,
+          "gateway": 0.8538279242598281,
+          "jetson": 0.03803508771929824,
+          "rpi3": 0.8025257426000515
+        }
+      },
+      "excluded_agents": [],
+      "hash": "d790bddb61c7f685b400763b079a017cc9e7bdb47a356c860eec62bc9f7c912d",
+      "index": 7,
+      "merkle_root": "17fdd9b0991e66ad50e0724b1ae4cc159afdac5467dbe6e3eceb17759d4bd35c",
+      "model_global_hash": "b7c92b395e5f7f99fa1cfa17ed8469000e32f38edda19a75532b034a8c59439c",
+      "n_transactions": 17,
+      "previous_hash": "8369732fe0325a83736041daa4d6f58be7a51966897429218e58e11d5483ed85",
+      "rejected_agents": [
+        "jetson"
+      ],
+      "round_id": 7,
+      "timestamp": 1735690020.0,
+      "trust_scores": {
+        "esp32": 1.0,
+        "gateway": 1.0,
+        "jetson": 0.3999999999999999,
+        "rpi3": 1.0,
+        "rpizero": 1.0
+      },
+      "votes": {
+        "esp32": {
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "gateway": {
+          "esp32": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "jetson": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "rpi3": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpizero": "ACCEPT"
+        },
+        "rpizero": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT"
+        }
+      }
+    },
+    {
+      "accepted_agents": [
+        "esp32",
+        "gateway",
+        "rpi3",
+        "rpizero"
+      ],
+      "consensus": {
+        "esp32": "ACCEPTED",
+        "gateway": "ACCEPTED",
+        "jetson": "REJECTED",
+        "rpi3": "ACCEPTED",
+        "rpizero": "ACCEPTED"
+      },
+      "contract_logs": [
+        {
+          "action": "cast_votes",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "7ab2313e98067dc3a2c83bdf6c4b347cd27429b376b358355b247210e49f27fa",
+          "result": {
+            "votes": {
+              "esp32": "ACCEPT",
+              "jetson": "REJECT",
+              "rpi3": "ACCEPT",
+              "rpizero": "ACCEPT"
+            }
+          },
+          "timestamp": "2026-09-05T19:07:18.378559"
+        },
+        {
+          "action": "compute_consensus",
+          "contract": "VOTE_CONTRACT_v1",
+          "params_hash": "9b328e229fd6d09d7595321bab2ab6fbd496b8dcd8deca3fbca97ce23a7685b5",
+          "result": {
+            "consensus": {
+              "esp32": "ACCEPTED",
+              "gateway": "ACCEPTED",
+              "jetson": "REJECTED",
+              "rpi3": "ACCEPTED",
+              "rpizero": "ACCEPTED"
+            },
+            "details": {
+              "esp32": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "gateway": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "jetson": {
+                "accept": 0,
+                "decision": "REJECTED",
+                "reject": 4
+              },
+              "rpi3": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              },
+              "rpizero": {
+                "accept": 4,
+                "decision": "ACCEPTED",
+                "reject": 0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:07:28.437493"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:49:48.480535"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:52:45.417189"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:55:12.521648"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.85,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:58:36.592296"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.7,
+                "old": 0.85
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:00:39.077369"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.5499999999999999,
+                "old": 0.7
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:03:12.244966"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.3999999999999999,
+                "old": 0.5499999999999999
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:05:23.665146"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15,
+                "new": 0.24999999999999992,
+                "old": 0.3999999999999999
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:07:28.439880"
+        }
+      ],
+      "evaluation_matrix": {
+        "esp32": {
+          "gateway": 0.9076697739564937,
+          "jetson": 0.04443907051560734,
+          "rpi3": 0.9046104784975721,
+          "rpizero": 0.9065049370366806
+        },
+        "gateway": {
+          "esp32": 0.946754260633489,
+          "jetson": 0.04104179550608122,
+          "rpi3": 0.9662894791174098,
+          "rpizero": 0.961271061475331
+        },
+        "jetson": {
+          "esp32": 0.9395623656013224,
+          "gateway": 0.9519623566576894,
+          "rpi3": 0.9438106184874321,
+          "rpizero": 0.9579068056863389
+        },
+        "rpi3": {
+          "esp32": 0.9179315949991372,
+          "gateway": 0.9195635593000264,
+          "jetson": 0.04109916367980884,
+          "rpizero": 0.9221700830012362
+        },
+        "rpizero": {
+          "esp32": 0.8190150627086401,
+          "gateway": 0.8213583559957044,
+          "jetson": 0.035202763966145856,
+          "rpi3": 0.8490806718292778
+        }
+      },
+      "excluded_agents": [],
+      "hash": "85bcb69cc855203255b858fcf8bddbd3b93bc991d7212c4e2a65fd6b93f5cfbe",
+      "index": 8,
+      "merkle_root": "ffb1725c57d8c8ace85f7cc370b0cd19bebe72cd7de93b2d252eb52659b7721d",
+      "model_global_hash": "0e3c5faa29e0b98645991760c6f807713b83cd8f50d65764a0e38e1d946a2c83",
+      "n_transactions": 17,
+      "previous_hash": "d790bddb61c7f685b400763b079a017cc9e7bdb47a356c860eec62bc9f7c912d",
+      "rejected_agents": [
+        "jetson"
+      ],
+      "round_id": 8,
+      "timestamp": 1735690080.0,
+      "trust_scores": {
+        "esp32": 1.0,
+        "gateway": 1.0,
+        "jetson": 0.24999999999999992,
+        "rpi3": 1.0,
+        "rpizero": 1.0
+      },
+      "votes": {
+        "esp32": {
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "gateway": {
+          "esp32": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "jetson": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "rpi3": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpizero": "ACCEPT"
+        },
+        "rpizero": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT"
+        }
+      }
+    },
+    {
+      "accepted_agents": [
+        "esp32",
+        "gateway",
+        "rpi3",
+        "rpizero"
+      ],
+      "consensus": {
+        "esp32": "ACCEPTED",
+        "gateway": "ACCEPTED",
+        "jetson": "REJECTED",
+        "rpi3": "ACCEPTED",
+        "rpizero": "ACCEPTED"
+      },
+      "contract_logs": [
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:52:45.417189"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:55:12.521648"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.85,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:58:36.592296"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.7,
+                "old": 0.85
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:00:39.077369"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.5499999999999999,
+                "old": 0.7
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:03:12.244966"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.3999999999999999,
+                "old": 0.5499999999999999
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:05:23.665146"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15,
+                "new": 0.24999999999999992,
+                "old": 0.3999999999999999
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:07:28.439880"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15,
+                "new": 0.09999999999999992,
+                "old": 0.24999999999999992
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:09:50.741619"
+        },
+        {
+          "action": "check_exclusion",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "9e783adcae8c5f97a69e44800e77306a4d6c41aa5f891579436a57b1003c0693",
+          "result": {
+            "excluded": [
+              "jetson"
+            ],
+            "scores": {
+              "jetson": 0.09999999999999992
+            }
+          },
+          "timestamp": "2026-09-05T19:09:50.741653"
+        },
+        {
+          "action": "execute_exclusion",
+          "contract": "EXCLUSION_CONTRACT_v1",
+          "params_hash": "f8191937350c184b37f3d8ae1ceb9bb91863867e34c0979292bb0a673a597a0f",
+          "result": {
+            "action": "EXCLUDE",
+            "agent_id": "jetson",
+            "irreversible": true,
+            "proof_hash": "41294892a9730194ea056396855c128119f1eae17e5723329e6c8497bec58610",
+            "reason": "Trust 0.100 < threshold 0.2",
+            "round": 9,
+            "timestamp": "2026-09-05T19:09:50.741740",
+            "trust_score": 0.09999999999999992
+          },
+          "timestamp": "2026-09-05T19:09:50.741748"
+        }
+      ],
+      "evaluation_matrix": {
+        "esp32": {
+          "gateway": 0.9015046556874458,
+          "jetson": 0.055742751677711026,
+          "rpi3": 0.9489514444608436,
+          "rpizero": 0.9110902542035949
+        },
+        "gateway": {
+          "esp32": 0.9262813934543269,
+          "jetson": 0.0491252634109777,
+          "rpi3": 0.9623296113919796,
+          "rpizero": 0.9619233110115092
+        },
+        "jetson": {
+          "esp32": 0.894951435835645,
+          "gateway": 0.9563742632421817,
+          "rpi3": 0.9532766970880779,
+          "rpizero": 0.963646892271246
+        },
+        "rpi3": {
+          "esp32": 0.8664011343008606,
+          "gateway": 0.8921446394680927,
+          "jetson": 0.04937103233305742,
+          "rpizero": 0.9244283891824273
+        },
+        "rpizero": {
+          "esp32": 0.8074812046393296,
+          "gateway": 0.8661704609384843,
+          "jetson": 0.04364018480755538,
+          "rpi3": 0.7989592847746602
+        }
+      },
+      "excluded_agents": [
+        "jetson"
+      ],
+      "hash": "ae64f8ff93b1040bf8b77b60852e58d7b50829eabeb3055ce4e63739ad2447ef",
+      "index": 9,
+      "merkle_root": "f1c6fb2b730dc6930de323bc88f3eb1d3db9761b007dfbac5aa4edcc3dc86551",
+      "model_global_hash": "d3f34f99cf92d71f6475d9b0092ef0fafaa654270ff344ff61d632f5e8aaba8a",
+      "n_transactions": 17,
+      "previous_hash": "85bcb69cc855203255b858fcf8bddbd3b93bc991d7212c4e2a65fd6b93f5cfbe",
+      "rejected_agents": [
+        "jetson"
+      ],
+      "round_id": 9,
+      "timestamp": 1735690140.0,
+      "trust_scores": {
+        "esp32": 1.0,
+        "gateway": 1.0,
+        "jetson": 0.09999999999999992,
+        "rpi3": 1.0,
+        "rpizero": 1.0
+      },
+      "votes": {
+        "esp32": {
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "gateway": {
+          "esp32": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "jetson": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "rpi3": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpizero": "ACCEPT"
+        },
+        "rpizero": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "jetson": "REJECT",
+          "rpi3": "ACCEPT"
+        }
+      }
+    },
+    {
+      "accepted_agents": [
+        "esp32",
+        "gateway",
+        "rpi3",
+        "rpizero"
+      ],
+      "consensus": {
+        "esp32": "ACCEPTED",
+        "gateway": "ACCEPTED",
+        "rpi3": "ACCEPTED",
+        "rpizero": "ACCEPTED"
+      },
+      "contract_logs": [
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.85,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T18:58:36.592296"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.7,
+                "old": 0.85
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:00:39.077369"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.5499999999999999,
+                "old": 0.7
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:03:12.244966"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15000000000000002,
+                "new": 0.3999999999999999,
+                "old": 0.5499999999999999
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:05:23.665146"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15,
+                "new": 0.24999999999999992,
+                "old": 0.3999999999999999
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:07:28.439880"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "41dbe8b9baa8f2bafaa315d814959af336ede61347c3f20a3326b1ff64aa1399",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "jetson": {
+                "delta": -0.15,
+                "new": 0.09999999999999992,
+                "old": 0.24999999999999992
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:09:50.741619"
+        },
+        {
+          "action": "check_exclusion",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "9e783adcae8c5f97a69e44800e77306a4d6c41aa5f891579436a57b1003c0693",
+          "result": {
+            "excluded": [
+              "jetson"
+            ],
+            "scores": {
+              "jetson": 0.09999999999999992
+            }
+          },
+          "timestamp": "2026-09-05T19:09:50.741653"
+        },
+        {
+          "action": "update_scores",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "27cbf310f27b68d4bc5567f5afbb2565c8b7a2272a6ff89bbd034c903ec9f36b",
+          "result": {
+            "changes": {
+              "esp32": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "gateway": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpi3": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              },
+              "rpizero": {
+                "delta": 0.0,
+                "new": 1.0,
+                "old": 1.0
+              }
+            }
+          },
+          "timestamp": "2026-09-05T19:11:43.578654"
+        },
+        {
+          "action": "check_exclusion",
+          "contract": "TRUST_CONTRACT_v1",
+          "params_hash": "9e783adcae8c5f97a69e44800e77306a4d6c41aa5f891579436a57b1003c0693",
+          "result": {
+            "excluded": [
+              "jetson"
+            ],
+            "scores": {
+              "jetson": 0.09999999999999992
+            }
+          },
+          "timestamp": "2026-09-05T19:11:43.578712"
+        },
+        {
+          "action": "execute_exclusion",
+          "contract": "EXCLUSION_CONTRACT_v1",
+          "params_hash": "f8191937350c184b37f3d8ae1ceb9bb91863867e34c0979292bb0a673a597a0f",
+          "result": {
+            "action": "EXCLUDE",
+            "agent_id": "jetson",
+            "irreversible": true,
+            "proof_hash": "41294892a9730194ea056396855c128119f1eae17e5723329e6c8497bec58610",
+            "reason": "Trust 0.100 < threshold 0.2",
+            "round": 9,
+            "timestamp": "2026-09-05T19:09:50.741740",
+            "trust_score": 0.09999999999999992
+          },
+          "timestamp": "2026-09-05T19:09:50.741748"
+        }
+      ],
+      "evaluation_matrix": {
+        "esp32": {
+          "gateway": 0.9112213536166672,
+          "rpi3": 0.9075550987680576,
+          "rpizero": 0.9024188137083534
+        },
+        "gateway": {
+          "esp32": 0.97165182732238,
+          "rpi3": 0.9672797754863454,
+          "rpizero": 0.9729843862541604
+        },
+        "rpi3": {
+          "esp32": 0.901512188543831,
+          "gateway": 0.9268823454249809,
+          "rpizero": 0.9227350330969958
+        },
+        "rpizero": {
+          "esp32": 0.8249605294415825,
+          "gateway": 0.8240109630607763,
+          "rpi3": 0.8232483295336754
+        }
+      },
+      "excluded_agents": [
+        "jetson"
+      ],
+      "hash": "8f1fb3381c9186d3031e6ea6e41b9535281d33f964c2aebfea6a3bbcc1a3cccb",
+      "index": 10,
+      "merkle_root": "0e58cd0d251b902e59ef29e7e83b4fdfbe65e82ddfbc6639b7a59d9dde9537f1",
+      "model_global_hash": "0cac546a52d16897984c5da37b322a85e4c4325abe252ac93adf051c5f6734a6",
+      "n_transactions": 16,
+      "previous_hash": "ae64f8ff93b1040bf8b77b60852e58d7b50829eabeb3055ce4e63739ad2447ef",
+      "rejected_agents": [],
+      "round_id": 10,
+      "timestamp": 1735690200.0,
+      "trust_scores": {
+        "esp32": 1.0,
+        "gateway": 1.0,
+        "jetson": 0.09999999999999992,
+        "rpi3": 1.0,
+        "rpizero": 1.0
+      },
+      "votes": {
+        "esp32": {
+          "gateway": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "gateway": {
+          "esp32": "ACCEPT",
+          "rpi3": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "rpi3": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "rpizero": "ACCEPT"
+        },
+        "rpizero": {
+          "esp32": "ACCEPT",
+          "gateway": "ACCEPT",
+          "rpi3": "ACCEPT"
+        }
+      }
+    }
+  ],
+  "last_hash": "8f1fb3381c9186d3031e6ea6e41b9535281d33f964c2aebfea6a3bbcc1a3cccb",
+  "length": 11
+}

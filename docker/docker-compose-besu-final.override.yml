@@ -1,0 +1,23 @@
+# =============================================================================
+# FL-Chain-MAS Final 10-Round Compose Override (Resource-Hardened)
+#
+# PURPOSE:
+# Makes auxiliary services (dashboard, llm-reporter) optional via Docker Compose profiles.
+# This frees ~5 GB of RAM on the 16 GB host machine so that only the core FL services
+# (redis, prosody, aggregator, 5 edge agents) run alongside the 4 Besu validators.
+#
+# USAGE FOR CORE FINAL RUN:
+#   docker compose -f docker-compose.yml -f docker-compose-besu-shadow.override.yml -f docker-compose-besu-final.override.yml up -d
+#
+# USAGE IF AUXILIARY SERVICES ARE DESIRED:
+#   docker compose --profile aux -f docker-compose.yml -f docker-compose-besu-shadow.override.yml -f docker-compose-besu-final.override.yml up -d
+# =============================================================================
+
+services:
+  dashboard:
+    profiles:
+      - aux
+
+  llm-reporter:
+    profiles:
+      - aux

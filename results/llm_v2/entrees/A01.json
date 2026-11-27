@@ -1,0 +1,68 @@
+{
+ "alerte": "A01",
+ "classe_predite": "XSS",
+ "score": 0.3409523367881775,
+ "top_features": [
+  {
+   "rang": 1,
+   "feature": "HTTPS",
+   "shap": 0.02614947254063977,
+   "signe": "+",
+   "valeur": 1.6451431512832642
+  },
+  {
+   "rang": 2,
+   "feature": "Number",
+   "shap": -0.020176131359974557,
+   "signe": "-",
+   "valeur": -3.6049108505249023
+  },
+  {
+   "rang": 3,
+   "feature": "HTTP",
+   "shap": -0.01664871532454105,
+   "signe": "-",
+   "valeur": 0.17109884321689606
+  },
+  {
+   "rang": 4,
+   "feature": "AVG",
+   "shap": 0.0164838358225551,
+   "signe": "+",
+   "valeur": 0.6749157309532166
+  },
+  {
+   "rang": 5,
+   "feature": "Rate",
+   "shap": 0.015685445588242444,
+   "signe": "+",
+   "valeur": -0.6872785687446594
+  }
+ ],
+ "pas_attention_max": 9,
+ "mitre": {
+  "technique_id": "T1189",
+  "technique_nom": "Drive-by Compromise",
+  "tactiques": [
+   "Initial Access"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1189/",
+  "niveau": "explicite",
+  "version_attack": "MITRE ATT&CK Enterprise v19.2 (publiée le 28/04/2026)"
+ },
+ "tracabilite": {
+  "modele_fichier": "models/main_model.pth",
+  "modele_sha256": "2b4e31284edc653af718428856c0a043b68c9677a34f403140f8abe32eba231d",
+  "type": "modele d'entree des runs FIX3",
+  "scenario": "1att_bruit_gaussien_r1|2att_collusion_r1|1att_sign_flip_r1",
+  "round": 1,
+  "global_hash": "54ef99701dab6534feb44c8d81b8247fbbffa6f742c6fb0560ebcdd4987ae5b6",
+  "hash_bloc": null,
+  "besu_tx_register": null,
+  "besu_bloc_register": null,
+  "ancre_besu": false
+ },
+ "evaluation_seulement": {
+  "classe_reelle": "XSS"
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "protocole": "docs/PROTOCOLE_XAI1000.md",
+ "essai": false,
+ "date": "2026-10-15",
+ "versions": {
+  "shap": "0.43.0",
+  "torch": "2.11.0+cpu",
+  "scipy": "1.17.1",
+  "numpy": "1.26.4"
+ },
+ "modele": {
+  "fichier": "models/main_model.pth",
+  "sha256": "2b4e31284edc653af718428856c0a043b68c9677a34f403140f8abe32eba231d",
+  "hash_modele": "54ef99701dab6534feb44c8d81b8247fbbffa6f742c6fb0560ebcdd4987ae5b6"
+ },
+ "echantillon": {
+  "n": 1000,
+  "graine": 44,
+  "indices_sha256": "46a60e3a6b8290de50dbe22ee23b53b0896e5747a9e61971b1c9c7c6087d886f"
+ },
+ "shap": {
+  "methode": "KernelExplainer",
+  "wrapper": "moyenne temporelle (15, 39) -> (39,), repetition constante",
+  "sortie": "softmax 34 classes",
+  "fond": 100,
+  "graine_fond": 43,
+  "nsamples": 500,
+  "l1_reg_passe_par_xai_py": null,
+  "explainer_apres_calcul": {
+   "l1_reg": "auto",
+   "nsamples": 500,
+   "max_samples": 1073741824,
+   "M": 39
+  },
+  "fraction_evaluee": 4.6566128730773926e-07,
+  "selection": "AIC (l1_reg=\"auto\" et nsamples / max_samples < 0,2)",
+  "taille_lot": 50,
+  "graine_lot": "42 + numero du lot",
+  "durees_lots_s": [
+   311.9456175000014,
+   276.4589621999985,
+   276.10867860000144,
+   278.49402140000166,
+   275.11735520000366,
+   269.4551951999965,
+   273.4307054000019,
+   278.9045750000005,
+   268.71730820000084,
+   271.5882111999963,
+   267.3956443999996,
+   268.98501650000253,
+   269.1486135000014,
+   272.37383019999834,
+   275.8732002999968,
+   270.63682760000665,
+   274.475577600002,
+   275.01371619999554,
+   269.5466325000016,
+   270.69866970000294
+  ]
+ },
+ "pfi": {
+  "graine": 42,
+  "repetitions": 5,
+  "lot_prediction": 128
+ },
+ "bootstrap": {
+  "B": 2000,
+  "graine": 42,
+  "niveau": 0.95,
+  "bca": "scipy.stats.bootstrap(method=\"BCa\")"
+ },
+ "fidelite_globale": {
+  "K": [
+   5,
+   10,
+   15,
+   20
+  ],
+  "graine": 142,
+  "tirages": 5
+ },
+ "fidelite_locale": {
+  "k": [
+   1,
+   3,
+   5,
+   10
+  ],
+  "graine": 42,
+  "tirages": 5
+ },
+ "gradient": {
+  "n": 300,
+  "nsamples": 200,
+  "graine": 42,
+  "indices_sha256": "74c5f103cff5522a7f5008f92148d8abbc58f9dfd0d462aa4975018b36202d41",
+  "fond_sha256": "e3517c7c03329416f553b933f5b962f6a1e94ea309dfa7f95b1ff4a6e40abea4",
+  "modele_sha256": "2b4e31284edc653af718428856c0a043b68c9677a34f403140f8abe32eba231d"
+ },
+ "groupes": {
+  "BENIGN": [
+   "BENIGN"
+  ],
+  "DDoS": [
+   "DDOS-ACK_FRAGMENTATION",
+   "DDOS-HTTP_FLOOD",
+   "DDOS-ICMP_FLOOD",
+   "DDOS-ICMP_FRAGMENTATION",
+   "DDOS-PSHACK_FLOOD",
+   "DDOS-RSTFINFLOOD",
+   "DDOS-SLOWLORIS",
+   "DDOS-SYNONYMOUSIP_FLOOD",
+   "DDOS-SYN_FLOOD",
+   "DDOS-TCP_FLOOD",
+   "DDOS-UDP_FLOOD",
+   "DDOS-UDP_FRAGMENTATION"
+  ],
+  "DoS": [
+   "DOS-HTTP_FLOOD",
+   "DOS-SYN_FLOOD",
+   "DOS-TCP_FLOOD",
+   "DOS-UDP_FLOOD"
+  ],
+  "Mirai": [
+   "MIRAI-GREETH_FLOOD",
+   "MIRAI-GREIP_FLOOD",
+   "MIRAI-UDPPLAIN"
+  ],
+  "Recon": [
+   "RECON-HOSTDISCOVERY",
+   "RECON-OSSCAN",
+   "RECON-PINGSWEEP",
+   "RECON-PORTSCAN"
+  ],
+  "Injection": [
+   "SQLINJECTION",
+   "COMMANDINJECTION",
+   "XSS",
+   "BROWSERHIJACKING",
+   "BACKDOOR_MALWARE"
+  ],
+  "Other": [
+   "DNS_SPOOFING",
+   "MITM-ARPSPOOFING",
+   "VULNERABILITYSCAN",
+   "DICTIONARYBRUTEFORCE",
+   "UPLOADING_ATTACK"
+  ]
+ },
+ "seuils": {
+  "p": 0.05,
+  "wilson": 0.5,
+  "entropie": 0.95,
+  "freq_topk": 0.9,
+  "n_min_classe": 5
+ },
+ "empreintes_08v2": {
+  "results/figures/08v2_alerte_exemple.png": "91b321f0ce0836449814602981dbda6e329559dc079c828e100dae46951ea135",
+  "results/figures/08v2_attention_heatmap.png": "12f2a1b619288840d2f0bb8d8bb6b3b00af4c848c542a7cba479c20ac476fde8",
+  "results/figures/08v2_fidelity_check.png": "0157a6c7fb843d0d513ba76217a13a0462d7a822bc935f2795432986f521e46e",
+  "results/figures/08v2_individual_explanations.png": "e7b9f3385ab0302fd02a6f03a3d6663203fe7caea343b0e6f51e8d55e800c60a",
+  "results/figures/08v2_shap_by_group.png": "3ea7cf2616240651d71a23d9aedbc7cde8de4fc02d6da41f92a946faf1ad50b4",
+  "results/figures/08v2_shap_top20.png": "ea3b850d57cff64ffe9da1c5822cc2437ccb51106be68d5de6c96a3d3cfe5bdf",
+  "results/figures/08v2_shap_vs_pfi.png": "706058fe6c9ce8df8a12a14144eec1e14da225f23a74f2a8256cb621e2eb83d6",
+  "results/metrics/08v2_artefacts.npz": "8528855c3590d67ae0e5d6a4b55f3bd73643afa8468185a8ff6415c64fd04b4c",
+  "results/metrics/08v2_explications_alertes.csv": "ac54f9c3a6f16fa2073dba07a2985c57c74e71803b3311bc8c8fb680d3a55089",
+  "results/metrics/08v2_explications_alertes.json": "6abdef8d1c1928e30927e2a42c55a7991d79d5acb3d6c76b93c75c70975e64e4",
+  "results/metrics/08v2_fidelite_xai.csv": "8e146c75d08af34c5dd8c907c53bf6bf02433b924cb2c727a6274767816fd70c",
+  "results/metrics/08v2_fidelity_check.csv": "abdfe197aadc5c2a27868853a2a30e65cbd7e77b5e2b8bdb6c017d73102e320c",
+  "results/metrics/08v2_pfi_results.csv": "fcb6c5be50db615175248ce93a219c234e7b48d95ff6900f97c38f3d58b3d167",
+  "results/metrics/08v2_shap_config.json": "a08c76f38c7f5f68c6d6e31a93cbec5dcbffebe671bb29adde6b04a60886d18c"
+ },
+ "duree_totale_session_s": 1834.077677488327
+}

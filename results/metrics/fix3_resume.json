@@ -1,0 +1,140 @@
+{
+ "protocole": "docker/PROTOCOLE_FIX3.md",
+ "validateurs_qbft": 4,
+ "f_tolere": 1,
+ "tolerance_val_f1": 0.01,
+ "criteres": {
+  "a_decisions_identiques": false,
+  "a_prime_linux_bit_a_bit": false,
+  "b_val_f1": false,
+  "c_onchain_et_registres": true,
+  "d_securite": true,
+  "e_phases_acl": true
+ },
+ "scenarios": [
+  {
+   "scenario": "1att_bruit_gaussien_r1",
+   "rounds_docker": 10,
+   "rounds_simulation": 10,
+   "rounds_detection_exclusion": {
+    "simulation": {
+     "round_detection": 1,
+     "round_exclusion_par_attaquant": {
+      "Gateway": 6
+     },
+     "round_exclusion_tous": 6
+    },
+    "docker": {
+     "round_detection": 1,
+     "round_exclusion_par_attaquant": {
+      "Gateway": 6
+     },
+     "round_exclusion_tous": 6
+    }
+   },
+   "test_f1": {
+    "simulation": 0.7768327718771935,
+    "docker": 0.7758931223314867
+   },
+   "motif_a_prime": "decision ou F1 VAL differents (voir fix3_sim_vs_docker.csv)",
+   "simulation_linux": {
+    "test_f1": 0.7603479589715784,
+    "ecart_val_f1_max_vs_nb07": 0.03952805918761182
+   },
+   "messages_refuses": 0,
+   "raisons_refus": [],
+   "criteres": {
+    "a_decisions_identiques": true,
+    "a_prime_linux_bit_a_bit": false,
+    "b_val_f1": false,
+    "c_onchain_et_registres": true,
+    "d_securite": true,
+    "e_phases_acl": true
+   },
+   "ecart_val_f1_max": 0.030277886351855354,
+   "honnetes_exclus": 0
+  },
+  {
+   "scenario": "2att_collusion_r1",
+   "rounds_docker": 10,
+   "rounds_simulation": 10,
+   "rounds_detection_exclusion": {
+    "simulation": {
+     "round_detection": 2,
+     "round_exclusion_par_attaquant": {
+      "Gateway": 7,
+      "RPi_Zero": 7
+     },
+     "round_exclusion_tous": 7
+    },
+    "docker": {
+     "round_detection": 2,
+     "round_exclusion_par_attaquant": {
+      "Gateway": 7,
+      "RPi_Zero": 7
+     },
+     "round_exclusion_tous": 7
+    }
+   },
+   "test_f1": {
+    "simulation": 0.7938762156786631,
+    "docker": 0.789066972578811
+   },
+   "motif_a_prime": null,
+   "simulation_linux": {
+    "test_f1": 0.789066972578811,
+    "ecart_val_f1_max_vs_nb07": 0.005740828177979496
+   },
+   "messages_refuses": 0,
+   "raisons_refus": [],
+   "criteres": {
+    "a_decisions_identiques": true,
+    "a_prime_linux_bit_a_bit": true,
+    "b_val_f1": true,
+    "c_onchain_et_registres": true,
+    "d_securite": true,
+    "e_phases_acl": true
+   },
+   "ecart_val_f1_max": 0.005740828177979496,
+   "honnetes_exclus": 0
+  },
+  {
+   "scenario": "1att_sign_flip_r1",
+   "rounds_docker": 10,
+   "rounds_simulation": 10,
+   "rounds_detection_exclusion": {
+    "simulation": {
+     "round_detection": 10,
+     "round_exclusion_par_attaquant": {},
+     "round_exclusion_tous": null
+    },
+    "docker": {
+     "round_detection": null,
+     "round_exclusion_par_attaquant": {},
+     "round_exclusion_tous": null
+    }
+   },
+   "test_f1": {
+    "simulation": 0.7661283200785755,
+    "docker": 0.7591299126843325
+   },
+   "motif_a_prime": null,
+   "simulation_linux": {
+    "test_f1": 0.7591299126843325,
+    "ecart_val_f1_max_vs_nb07": 0.11729064837821968
+   },
+   "messages_refuses": 0,
+   "raisons_refus": [],
+   "criteres": {
+    "a_decisions_identiques": false,
+    "a_prime_linux_bit_a_bit": true,
+    "b_val_f1": false,
+    "c_onchain_et_registres": true,
+    "d_securite": true,
+    "e_phases_acl": true
+   },
+   "ecart_val_f1_max": 0.11729064837821968,
+   "honnetes_exclus": 0
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "alerte": "A04",
+ "classe_predite": "RECON-OSSCAN",
+ "score": 0.9978727102279663,
+ "top_features": [
+  {
+   "rang": 1,
+   "feature": "ack_flag_number",
+   "shap": 0.1048202812853838,
+   "signe": "+",
+   "valeur": 1.8293735980987549
+  },
+  {
+   "rang": 2,
+   "feature": "Time_To_Live",
+   "shap": -0.10005312456601775,
+   "signe": "-",
+   "valeur": 1.8950740098953247
+  },
+  {
+   "rang": 3,
+   "feature": "Number",
+   "shap": 0.09791181881154931,
+   "signe": "+",
+   "valeur": -3.6049108505249023
+  },
+  {
+   "rang": 4,
+   "feature": "ece_flag_number",
+   "shap": -0.0819189195495852,
+   "signe": "-",
+   "valeur": 3.200138568878174
+  },
+  {
+   "rang": 5,
+   "feature": "HTTPS",
+   "shap": -0.07962177946677809,
+   "signe": "-",
+   "valeur": 1.6189247369766235
+  }
+ ],
+ "pas_attention_max": 10,
+ "mitre": {
+  "technique_id": "T1046",
+  "technique_nom": "Network Service Discovery",
+  "tactiques": [
+   "Discovery"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1046/",
+  "niveau": "parent",
+  "version_attack": "MITRE ATT&CK Enterprise v19.2 (publiée le 28/04/2026)"
+ },
+ "tracabilite": {
+  "modele_fichier": "models/main_model.pth",
+  "modele_sha256": "2b4e31284edc653af718428856c0a043b68c9677a34f403140f8abe32eba231d",
+  "type": "modele d'entree des runs FIX3",
+  "scenario": "1att_bruit_gaussien_r1|2att_collusion_r1|1att_sign_flip_r1",
+  "round": 1,
+  "global_hash": "54ef99701dab6534feb44c8d81b8247fbbffa6f742c6fb0560ebcdd4987ae5b6",
+  "hash_bloc": null,
+  "besu_tx_register": null,
+  "besu_bloc_register": null,
+  "ancre_besu": false
+ },
+ "evaluation_seulement": {
+  "classe_reelle": "RECON-OSSCAN"
+ }
+}

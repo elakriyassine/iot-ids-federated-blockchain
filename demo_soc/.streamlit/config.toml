@@ -1,0 +1,18 @@
+# demo_soc — used when Streamlit is launched with demo_soc\ as the working directory.
+[theme]
+base = "dark"
+primaryColor = "#00d4ff"
+backgroundColor = "#070b14"
+secondaryBackgroundColor = "#0d1424"
+textColor = "#e2e8f0"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+port = 18502          # v2 : ports hote decales (v1 = 8502)
+headless = true
+runOnSave = false

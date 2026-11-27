@@ -1,0 +1,117 @@
+{
+ "donnees_sha256": {
+  "train.jsonl": "508260be51d3e1de9bb02950692975583f01af90c136d732e3cd703ab9b0293b",
+  "val.jsonl": "351d24dae29b52ce3e9599700260e884b6dec54739f8886cef5586abc0149398"
+ },
+ "tinyllama": {
+  "entraine": true,
+  "reprise": false,
+  "duree_min_session": 93.9,
+  "perte_train": 0.27889115488718424,
+  "jetons_max": 1497,
+  "pertes": {
+   "1": 0.17179276049137115,
+   "2": 0.08061441034078598,
+   "3": 0.07121780514717102,
+   "4": 0.06636633723974228,
+   "5": 0.06545070558786392
+  },
+  "points": {
+   "1": "/content/drive/MyDrive/pfe_fix4c/tinyllama/checkpoint-63",
+   "2": "/content/drive/MyDrive/pfe_fix4c/tinyllama/checkpoint-126",
+   "3": "/content/drive/MyDrive/pfe_fix4c/tinyllama/checkpoint-189",
+   "4": "/content/drive/MyDrive/pfe_fix4c/tinyllama/checkpoint-253",
+   "5": "/content/drive/MyDrive/pfe_fix4c/tinyllama/checkpoint-315"
+  },
+  "evaluations": {
+   "5": {
+    "n": 150,
+    "conformite": 0.9933333333333333,
+    "mitre_conforme": 0.9933333333333333,
+    "taux_non_verifiables_moyen": 0.0019039230061526076,
+    "part_critere5": 0.9666666666666667,
+    "duree_min": 10.3,
+    "perte_val": 0.06545070558786392
+   },
+   "4": {
+    "n": 150,
+    "conformite": 0.9933333333333333,
+    "mitre_conforme": 0.9933333333333333,
+    "taux_non_verifiables_moyen": 0.0022642660681085726,
+    "part_critere5": 0.9666666666666667,
+    "duree_min": 10.1,
+    "perte_val": 0.06636633723974228
+   }
+  },
+  "n_parametres": 1100048384
+ },
+ "qwen2.5": {
+  "entraine": true,
+  "reprise": true,
+  "duree_min_session": 37.3,
+  "perte_train": 0.03385679657970156,
+  "jetons_max": 1226,
+  "pertes": {
+   "1": 0.28929123282432556,
+   "2": 0.10159364342689514,
+   "3": 0.08901646733283997,
+   "4": 0.08410371094942093,
+   "5": 0.08310868591070175
+  },
+  "points": {
+   "1": "/content/drive/MyDrive/pfe_fix4c/qwen2.5/checkpoint-63",
+   "2": "/content/drive/MyDrive/pfe_fix4c/qwen2.5/checkpoint-126",
+   "3": "/content/drive/MyDrive/pfe_fix4c/qwen2.5/checkpoint-189",
+   "4": "/content/drive/MyDrive/pfe_fix4c/qwen2.5/checkpoint-252",
+   "5": "/content/drive/MyDrive/pfe_fix4c/qwen2.5/checkpoint-315"
+  },
+  "evaluations": {
+   "5": {
+    "n": 150,
+    "conformite": 1.0,
+    "mitre_conforme": 1.0,
+    "taux_non_verifiables_moyen": 0.007753526171479694,
+    "part_critere5": 0.76,
+    "duree_min": 10.5,
+    "perte_val": 0.08310868591070175
+   },
+   "4": {
+    "n": 150,
+    "conformite": 0.9933333333333333,
+    "mitre_conforme": 0.9933333333333333,
+    "taux_non_verifiables_moyen": 0.006439679630621659,
+    "part_critere5": 0.76,
+    "duree_min": 10.6,
+    "perte_val": 0.08410371094942093
+   }
+  },
+  "n_parametres": 1543714304
+ },
+ "choix": {
+  "base_retenue": "tinyllama",
+  "resultats_val": {
+   "tinyllama": {
+    "n": 150,
+    "conformite": 0.9933333333333333,
+    "mitre_conforme": 0.9933333333333333,
+    "taux_non_verifiables_moyen": 0.0019039230061526076,
+    "part_critere5": 0.9666666666666667,
+    "duree_min": 10.3,
+    "perte_val": 0.06545070558786392,
+    "epoque": 5,
+    "n_parametres": 1100048384
+   },
+   "qwen2.5": {
+    "n": 150,
+    "conformite": 0.9933333333333333,
+    "mitre_conforme": 0.9933333333333333,
+    "taux_non_verifiables_moyen": 0.006439679630621659,
+    "part_critere5": 0.76,
+    "duree_min": 10.6,
+    "perte_val": 0.08410371094942093,
+    "epoque": 4,
+    "n_parametres": 1543714304
+   }
+  }
+ }
+}

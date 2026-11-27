@@ -1,0 +1,70 @@
+{
+ "alerte": "B13",
+ "classe_predite": "MITM-ARPSPOOFING",
+ "score": 0.9999755620956421,
+ "top_features": [
+  {
+   "rang": 1,
+   "feature": "HTTPS",
+   "shap": 0.3524802959778084,
+   "signe": "+",
+   "valeur": 2.2481651306152344
+  },
+  {
+   "rang": 2,
+   "feature": "AVG",
+   "shap": 0.15927539834216775,
+   "signe": "+",
+   "valeur": 1.265008568763733
+  },
+  {
+   "rang": 3,
+   "feature": "Number",
+   "shap": 0.1435927836603006,
+   "signe": "+",
+   "valeur": -3.6049108505249023
+  },
+  {
+   "rang": 4,
+   "feature": "ack_flag_number",
+   "shap": -0.1240447473909636,
+   "signe": "-",
+   "valeur": 1.686880111694336
+  },
+  {
+   "rang": 5,
+   "feature": "Tot size",
+   "shap": 0.12143608086756669,
+   "signe": "+",
+   "valeur": 1.265008568763733
+  }
+ ],
+ "pas_attention_max": 6,
+ "mitre": {
+  "technique_id": "T1557.002",
+  "technique_nom": "Adversary-in-the-Middle: ARP Cache Poisoning",
+  "tactiques": [
+   "Credential Access",
+   "Collection"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1557/002/",
+  "niveau": "explicite",
+  "version_attack": "MITRE ATT&CK Enterprise v19.2 (publiée le 28/04/2026)"
+ },
+ "tracabilite": {
+  "modele_fichier": "models/main_model.pth",
+  "modele_sha256": "2b4e31284edc653af718428856c0a043b68c9677a34f403140f8abe32eba231d",
+  "type": "modele d'entree des runs FIX3",
+  "scenario": "1att_bruit_gaussien_r1|2att_collusion_r1|1att_sign_flip_r1",
+  "round": 1,
+  "global_hash": "54ef99701dab6534feb44c8d81b8247fbbffa6f742c6fb0560ebcdd4987ae5b6",
+  "hash_bloc": null,
+  "besu_tx_register": null,
+  "besu_bloc_register": null,
+  "ancre_besu": false
+ },
+ "evaluation_seulement": {
+  "classe_reelle": "MITM-ARPSPOOFING",
+  "indice_test": 22593
+ }
+}

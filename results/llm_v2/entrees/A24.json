@@ -1,0 +1,68 @@
+{
+ "alerte": "A24",
+ "classe_predite": "DDOS-UDP_FRAGMENTATION",
+ "score": 0.9999998807907104,
+ "top_features": [
+  {
+   "rang": 1,
+   "feature": "Tot sum",
+   "shap": 0.2293611295786408,
+   "signe": "+",
+   "valeur": 3.920358180999756
+  },
+  {
+   "rang": 2,
+   "feature": "AVG",
+   "shap": 0.1390669912279926,
+   "signe": "+",
+   "valeur": 2.77602481842041
+  },
+  {
+   "rang": 3,
+   "feature": "Std",
+   "shap": 0.1139938430526437,
+   "signe": "+",
+   "valeur": 2.4525187015533447
+  },
+  {
+   "rang": 4,
+   "feature": "ack_flag_number",
+   "shap": 0.10791135798454055,
+   "signe": "+",
+   "valeur": -0.43016260862350464
+  },
+  {
+   "rang": 5,
+   "feature": "UDP",
+   "shap": 0.059588513938945764,
+   "signe": "+",
+   "valeur": 0.6423928141593933
+  }
+ ],
+ "pas_attention_max": 6,
+ "mitre": {
+  "technique_id": "T1498.001",
+  "technique_nom": "Network Denial of Service: Direct Network Flood",
+  "tactiques": [
+   "Impact"
+  ],
+  "url": "https://attack.mitre.org/techniques/T1498/001/",
+  "niveau": "generale",
+  "version_attack": "MITRE ATT&CK Enterprise v19.2 (publiée le 28/04/2026)"
+ },
+ "tracabilite": {
+  "modele_fichier": "models/main_model.pth",
+  "modele_sha256": "2b4e31284edc653af718428856c0a043b68c9677a34f403140f8abe32eba231d",
+  "type": "modele d'entree des runs FIX3",
+  "scenario": "1att_bruit_gaussien_r1|2att_collusion_r1|1att_sign_flip_r1",
+  "round": 1,
+  "global_hash": "54ef99701dab6534feb44c8d81b8247fbbffa6f742c6fb0560ebcdd4987ae5b6",
+  "hash_bloc": null,
+  "besu_tx_register": null,
+  "besu_bloc_register": null,
+  "ancre_besu": false
+ },
+ "evaluation_seulement": {
+  "classe_reelle": "DDOS-UDP_FRAGMENTATION"
+ }
+}

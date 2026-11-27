@@ -1,0 +1,19 @@
+{
+ "alerte": "A21",
+ "type": "gabarit",
+ "texte": "DETECT\n- Detected class: DDOS-TCP_FLOOD, model confidence 100.0%.\n- Decisive features (SHAP, this window): TCP (SHAP +0.1143, value 0.8814); ack_flag_number (SHAP +0.1025, value -0.4464); Rate (SHAP +0.0803, value 0.3645); Std (SHAP +0.0714, value -0.2796); syn_flag_number (SHAP +0.0701, value -0.5239).\n- Temporal focus: T5 of 15 (attention).\n- ATT&CK context (not an attribution): T1498.001 - Network Denial of Service: Direct Network Flood (Impact).\n- FIX3 traceability: input model of the FIX3 runs (1att_bruit_gaussien_r1, 2att_collusion_r1, 1att_sign_flip_r1) Round: 1 Global model hash (prefix): 54ef99701dab6534 Ledger block hash (prefix): not available Besu anchoring: not available for this model hash\n\nRESPOND\n- Isolate or rate-limit the source of the flagged traffic and preserve the window for analysis.\n- Confirm the alert with the network team before any blocking rule is made permanent.\n\nRECOVER\n- Restore normal service once the traffic returns to its baseline and monitor for recurrence.\n- Record the alert, the evidence above and the model hash in the incident log.",
+ "controle": {
+  "conforme": true,
+  "conforme_mitre": true,
+  "ids_cites": [
+   "T1498.001"
+  ],
+  "sections": [
+   "DETECT",
+   "RESPOND",
+   "RECOVER"
+  ],
+  "motifs": []
+ },
+ "empreinte_entree": "3e049401def0db81637245c6857b8555c1a1f8c39ddb643a49a7ff494480022b"
+}

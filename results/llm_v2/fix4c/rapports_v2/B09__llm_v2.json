@@ -1,0 +1,71 @@
+{
+ "alerte": "B09",
+ "type": "llm_v2",
+ "texte": "DETECT\n- Detected class: DDOS-PSHACK_FLOOD, model confidence 100.0%.\n- Decisive features (SHAP, this window): ack_count (SHAP +0.3024, value 3.15); psh_flag_number (SHAP +0.2470, value 3.225); ack_flag_number (SHAP +0.0586, value 2.536); Max (SHAP +0.0322, value -0.3438); Tot sum (SHAP +0.0300, value -0.3602).\n- Temporal focus: T6 of 15 (attention).\n- ATT&CK context (not an attribution): T1498.001 - Network Denial of Service: Direct Network Flood (Impact).\n- FIX3 traceability: input model of the FIX3 runs (1att_bruit_gaussien_r1, 2att_collusion_r1, 1att_sign_flip_r1) Round: 1 Global model hash (prefix): 54ef99701dab6534 Ledger block hash (prefix): not available Besu anchoring: not available for this model hash\n\nANALYSIS\n- ack_count (number of packets with the ACK flag set in the same flow): SHAP +0.3024, raises the score of DDOS-PSHACK_FLOOD; window value 3.15, above the training mean.\n- psh_flag_number (PSH flag value of the packets): SHAP +0.2470, raises the score of DDOS-PSHACK_FLOOD; window value 3.225, above the training mean.\n- ack_flag_number (ACK flag value of the packets): SHAP +0.0586, raises the score of DDOS-PSHACK_FLOOD; window value 2.536, above the training mean.\n- Max (maximum packet length in the flow): SHAP +0.0322, raises the score of DDOS-PSHACK_FLOOD; window value -0.3438, below the training mean.\n- Tot sum (sum of the packet lengths in the flow): SHAP +0.0300, raises the score of DDOS-PSHACK_FLOOD; window value -0.3602, below the training mean.\n- The attention of the model peaks at T6 of 1\n\nRESPOND\n- Confirm the traffic surge on the targeted service and record its sources and protocols.\n- Ask the upstream provider or the DDoS mitigation service to filter the flood traffic.\n- Apply rate limiting for the flooding protocol at the network edge.\n\nRECOVER\n- Restore normal service capacity once traffic returns to its baseline and keep monitoring for renewed floods.\n- Report the incident and its timeline to the stakeholders named in the response plan.",
+ "sections": {
+  "ANALYSIS": "- ack_count (number of packets with the ACK flag set in the same flow): SHAP +0.3024, raises the score of DDOS-PSHACK_FLOOD; window value 3.15, above the training mean.\n- psh_flag_number (PSH flag value of the packets): SHAP +0.2470, raises the score of DDOS-PSHACK_FLOOD; window value 3.225, above the training mean.\n- ack_flag_number (ACK flag value of the packets): SHAP +0.0586, raises the score of DDOS-PSHACK_FLOOD; window value 2.536, above the training mean.\n- Max (maximum packet length in the flow): SHAP +0.0322, raises the score of DDOS-PSHACK_FLOOD; window value -0.3438, below the training mean.\n- Tot sum (sum of the packet lengths in the flow): SHAP +0.0300, raises the score of DDOS-PSHACK_FLOOD; window value -0.3602, below the training mean.\n- The attention of the model peaks at T6 of 1",
+  "RESPOND": "- Confirm the traffic surge on the targeted service and record its sources and protocols.\n- Ask the upstream provider or the DDoS mitigation service to filter the flood traffic.\n- Apply rate limiting for the flooding protocol at the network edge.",
+  "RECOVER": "- Restore normal service capacity once traffic returns to its baseline and keep monitoring for renewed floods.\n- Report the incident and its timeline to the stakeholders named in the response plan."
+ },
+ "controle": {
+  "conforme": true,
+  "conforme_mitre": true,
+  "ids_cites": [
+   "T1498.001"
+  ],
+  "sections": [
+   "DETECT",
+   "RESPOND",
+   "RECOVER"
+  ],
+  "motifs": []
+ },
+ "empreinte_entree": "818f7eda1057caf8e1bf39dd98ece0413c94e2d39381e69fdd94fd0028afc069",
+ "prompt": "<|system|>\nYou are a SOC analyst specializing in IoT security. The DETECT section of the report is written by the system from verified facts: do not rewrite it. Write only the sections ANALYSIS, RESPOND and RECOVER. Use only the supplied facts, the feature glossary and the playbook actions; copy numbers exactly as supplied; never invent hosts, indicators, tools or metrics. The MITRE ATT&CK technique, if supplied, is context for the analyst, never an attribution.</s>\n<|user|>\nNETWORK INCIDENT REPORT\n========================\nDetected Class: DDOS-PSHACK_FLOOD\nModel Confidence: 100.0%\nDetection Model: FL-IDS-IoT (MSCNN+BiLSTM+Attention)\nModel file SHA-256 (prefix): 2b4e31284edc653a\n\nMITRE ATT&CK Technique (context, not attribution): T1498.001 - Network Denial of Service: Direct Network Flood\nMITRE Tactic: Impact\nMITRE version: MITRE ATT&CK Enterprise v19.2\n\nTOP 5 DECISIVE FEATURES (SHAP, computed on this window):\n  - ack_count (SHAP +0.3024, value 3.15)\n  - psh_flag_number (SHAP +0.2470, value 3.225)\n  - ack_flag_number (SHAP +0.0586, value 2.536)\n  - Max (SHAP +0.0322, value -0.3438)\n  - Tot sum (SHAP +0.0300, value -0.3602)\n\nTEMPORAL FOCUS: T6 of 15 (attention)\n\nFIX3 traceability: input model of the FIX3 runs (1att_bruit_gaussien_r1, 2att_collusion_r1, 1att_sign_flip_r1)\nRound: 1\nGlobal model hash (prefix): 54ef99701dab6534\nLedger block hash (prefix): not available\nBesu anchoring: not available for this model hash\n\nCONFIDENCE LEVEL: high\n\nFEATURE GLOSSARY (CICIoT2023; values are standardized window means, above or below the training mean):\n  - ack_count: number of packets with the ACK flag set in the same flow\n  - psh_flag_number: PSH flag value of the packets\n  - ack_flag_number: ACK flag value of the packets\n  - Max: maximum packet length in the flow\n  - Tot sum: sum of the packet lengths in the flow\n\nATTACK FAMILY: DDoS (distributed flood against a service or network)\n\nPLAYBOOK RESPOND ACTIONS:\n  - Confirm the traffic surge on the targeted service and record its sources and protocols.\n  - Ask the upstream provider or the DDoS mitigation service to filter the flood traffic.\n  - Apply rate limiting for the flooding protocol at the network edge.\n\nPLAYBOOK RECOVER ACTIONS:\n  - Restore normal service capacity once traffic returns to its baseline and keep monitoring for renewed floods.\n  - Report the incident and its timeline to the stakeholders named in the response plan.\n\nThe DETECT section is already written. Write the sections ANALYSIS, RESPOND and RECOVER.</s>\n<|assistant|>\nANALYSIS\n",
+ "params": {
+  "max_tokens": 350,
+  "temperature": 0.0,
+  "top_k": 1,
+  "top_p": 1.0,
+  "min_p": 0.0,
+  "repeat_penalty": 1.15,
+  "seed": 42
+ },
+ "etapes": [
+  {
+   "section": "ANALYSIS",
+   "jetons_prompt": 898,
+   "jetons_generes": 300,
+   "fin": "length",
+   "duree_s": 39.06
+  },
+  {
+   "section": "RESPOND",
+   "jetons_prompt": 1205,
+   "jetons_generes": 65,
+   "fin": "stop",
+   "duree_s": 4.38
+  },
+  {
+   "section": "RECOVER",
+   "jetons_prompt": 1271,
+   "jetons_generes": 43,
+   "fin": "stop",
+   "duree_s": 2.97
+  }
+ ],
+ "jetons_generes": 408,
+ "duree_s": 46.42,
+ "llm": {
+  "gguf": "tinyllama_fix4c_rev3_q8_0.gguf",
+  "gguf_sha256": "a8e29d27b7a2a27b9d00635e2192623ff4cb55d507a09883da09b51ccba5c3c9",
+  "base_model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "base_revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+  "adapter_sha256": "b2f0abbbae91882700e99db54fd6da11748f6a742d7b6b58d6cd86b4299f9391",
+  "chat_format": "zephyr",
+  "base_retenue": "tinyllama",
+  "epoque": 5,
+  "format": "Q8_0",
+  "llama_cpp_commit": "46ca246de9bb1c35269722a6240d37d9dfd79cad"
+ }
+}

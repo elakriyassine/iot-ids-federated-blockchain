@@ -1,0 +1,218 @@
+﻿"id";"classe";"audience";"technique_mitre_attendue";"texte_du_rapport";"exactitude_technique_0_2";"hallucination_oui_non_detail";"utilite_0_2";"lisibilite_pour_le_public_0_2";"commentaire"
+"TEST-002/expert";"DDOS-ICMP_FRAGMENTATION";"expert";"T1498.001";"### INCIDENT ANALYSIS (NIST SP 800-61)
+
+**MITRE ATT&CK:** Network Denial of Service: Direct Network Flood (T1498.001)
+**Tactic:** Impact
+**Reference:** https://attack.mitre.org/techniques/T1498/001/
+**Classification:** DDOS-ICMP_FRAGMENTATION
+
+**1. Preparation:** Maintain an IoT playbook and MITRE T1498.001 detection rules.
+
+**2. Detection & Analysis:** Adversaries may cause denial of service by sending high-volume network traffic to a target. FL-IDS SHAP evidence: ICMP, Tot sum, ack_count, syn_flag_number, AVG. Monitor abnormal traffic volume and packet rates before service availability is affected.
+
+**3. Containment:** Isolate segments, block attack vectors and preserve captures.
+
+**4. Eradication:** Remove persistence and correct exposed configuration.
+
+**5. Recovery:** Use upstream DDoS filtering, rate limiting and a tested continuity plan. Restore service under monitoring.
+
+**6. Post-Incident:** Update MITRE T1498.001 detection rules and review IDS configurations.
+
+**7. Follow-Up:** Check periodically for continued impactor presence and update IDS configurations.";"";"";"";"";""
+"TEST-004/expert";"BACKDOOR_MALWARE";"expert";"T1105";"### INCIDENT ANALYSIS (NIST SP 800-61)
+
+**MITRE ATT&CK:** Ingress Tool Transfer (T1105)
+**Tactic:** Command and Control
+**Reference:** https://attack.mitre.org/techniques/T1105/
+**Classification:** BACKDOOR_MALWARE
+
+**1. Preparation:** Maintain an IoT playbook and MITRE T1105 detection rules.
+
+**2. Detection & Analysis:** Adversaries may transfer command and control traffic to remote locations. FL-IDS SHAP evidence: Time_To_Live, Std, ack_flag_number, Tot sum, psh_flag_number. Monitor unusual uplink bandwidth and packet rates.
+
+**3. Containment:** Isolate segments, block attack vectors and preserve captures.
+
+**4. Eradication:** Remove persistence and correct exposed configuration.
+
+**5. Recovery:** Restrict remote execution and segment command and control traffic. Restore service under monitoring.
+
+**6. Post-Incident:** Update MITRE T1105 detection rules and review IDS configurations.
+
+**7. Follow Up:** Check periodically for further intrusion attempts. Report detected classes and techniques to the perimeter.
+
+**8. Continuity:** Train IDS detectors to recognize similar attacks. Monitor continuously and update containment plans.";"";"";"";"";""
+"TEST-007/expert";"RECON-PORTSCAN";"expert";"T1046";"### INCIDENT ANALYSIS (NIST SP 800-61)
+
+**MITRE ATT&CK:** Network Service Discovery (T1046)
+**Tactic:** Discovery
+**Reference:** https://attack.mitre.org/techniques/T1046/
+**Classification:** RECON-PORTSCAN
+
+**1. Preparation:** Maintain an IoT playbook and MITRE T1046 detection rules.
+
+**2. Detection & Analysis:** Adversaries may discover services on network segments. FL-IDS SHAP evidence: Number, ack_flag_number, rst_flag_number, Time_To_Live, syn_flag_number. Monitor service availability and rate before service exposure.
+
+**3. Containment:** Isolate segments, block attack vectors and preserve captures.
+
+**4. Eradication:** Remove persistence and correct exposed configuration.
+
+**5. Recovery:** Restrict exposed ports and segment exposed segments. Restore service under monitoring.
+
+**6. Post-Incident:** Update MITRE T1046 detection rules and review IDS configurations.
+
+**7. Follow Up:** Check periodically for new service availability and continuity. Report detected classes to the perimeter.
+
+**8. Continuous Exercise:** Keep the incident response plan up-to-date and tested against continuously changing threat models.
+
+**9. Period";"";"";"";"";""
+"TEST-003/manager";"DOS-UDP_FLOOD";"manager";"T1498.001";"### SECURITY BRIEFING
+
+**MITRE ATT&CK:** Network Denial of Service: Direct Network Flood (T1498.001)
+**Tactic:** Impact
+**Severity:** CRITICAL
+**Threat Category:** DoS
+
+**Summary:** FL-IDS detected DOS-UDP_FLOOD, mapped to MITRE T1498.001 (impact phase).
+
+**Business Impact:** Potential service disruption or data breach requiring immediate response. Response window: < 1 hour.
+
+**Required Response:** Use upstream DDoS filtering, rate limiting and a tested continuity plan. Coordinate NIST containment and recovery with the SOC using the MITRE T1498.001 playbook.
+
+**Response Plan:** Activate monitoring, testing and a post-incident review of DDoS protection configurations. Map service-specific routing patterns and use a tested continuity plan. Coordinate NIST containment and recovery using the MITRE T1498.001 playbook.
+
+**Containment and Recovery:** Start with a test plan based on MITRE T1498.001 steps and containment plans. Monitor service availability and update DDoS filtering under constant review. Use the MITRE T1498.001 playbook for containment and close the door. Restore service after containment using a tested continuity plan.";"";"";"";"";""
+"TEST-005/manager";"MIRAI-UDPPLAIN";"manager";"T0883";"### SECURITY BRIEFING
+
+**MITRE ATT&CK:** Internet Accessible Device (T0883)
+**Tactic:** Initial Access
+**Severity:** HIGH
+**Threat Category:** Mirai
+
+**Summary:** FL-IDS detected MIRAI-UDPPLAIN, mapped to MITRE T0883 (initial access phase).
+
+**Business Impact:** Potential service disruption or data breach requiring immediate response. Response window: < 4 hours.
+
+**Required Response:** Remove default credentials, update firmware and segment exposed IoT devices. Coordinate NIST containment and recovery with the SOC using the MITRE T0883 playbook.
+
+**Response Plan:** Remote evaluation and containment using upstream filtering and DDoS blocking. Coordinate containment with the SOC using the MITRE T0883 playbook and the prepared NIST response. Restore service after containment.
+
+**Containment and Recovery:** Isolate exposed devices, block known vectors and use containment techniques. Use the MITRE T0883 playbook to plan containment and a coordinated NIST recovery. Restore service after containment.
+
+**Post-Incident Analysis:** Monitor required services and periodically scan IoT devices for vulnerabilities. Update firmware and segment exposed segments. Continuously review MITRE T0883 playbooks and update detection models.
+
+**Classification:** MIRAI";"";"";"";"";""
+"TEST-006/manager";"UPLOADING_ATTACK";"manager";"T1105";"### SECURITY BRIEFING
+
+**MITRE ATT&CK:** Ingress Tool Transfer (T1105)
+**Tactic:** Command and Control
+**Severity:** HIGH
+**Threat Category:** Other
+
+**Summary:** FL-IDS detected UPLOADING_ATTACK, mapped to MITRE T1105 (command and control phase).
+
+**Business Impact:** Potential service disruption or data breach requiring immediate response. Response window: < 4 hours.
+
+**Required Response:** Use upstream filtering, rate limiting and containment techniques. Coordinate NIST containment and recovery with the SOC using the MITRE T1105 playbook.
+
+**Response Plan:** Restrict exposed ports, use strong passwords and change default configurations. Map command-and-control traffic to common destinations and block unusual routes. Use the MITRE T1105 playbook and containment technique. Coordinate containment and recovery with the SOC using the MITRE T1105 playbook.
+
+**Containment:** Shut down exposed services and contain attacker propagation. Block traffcice to known command-and-control destinations. Use the MITRE T1105 containment technique.
+
+**Recovery:** Restore service under monitoring and contain attacker activity. Restore exposed services and use the MITRE T1105 containment technique. Continuously monitor the environment for anomalies and respond to incidents.";"";"";"";"";""
+"TEST-012/novice";"MIRAI-GREETH_FLOOD";"novice";"T0883";"### SIMPLE EXPLANATION
+
+**MITRE ATT&CK:** Internet Accessible Device (T0883)
+**MITRE Category:** Initial Access
+
+**Summary:** Think of this like a burglar breaking into a home. The system detected MIRAI-GREETH_FLOOD, part of Mirai and MITRE technique T0883.
+
+**Impact:** It could disrupt services or affect devices. MITRE ATT&CK catalogs this as Internet Accessible Device.
+
+**Response and Action:** Report it immediately to the IT team. The MITRE catalog is T0883, so address it immediately. Coordinate containment and recovery with the perimeter intrusion prevention system.
+
+**Action:** Keep up-to-date security patches and firmware updates. Use only reputable IoT providers and configure strict access control.
+
+**Containment and Eradication:** Start by blocking known good traffic and containing the attacker's network. Use the MITRE T0883 detection model and contain the exposed device.
+
+**Post-Incident:** Close the containment and review MITRE T0883 signatures. Update the IDS and IPS playbook. Wait for the post-incident review before reporting.
+
+**Remediation:** Monitor the post-incident response plan and update the IDS and IPS playbook.
+
+**Classification:** MIRAI-GREETH_FLOOD, part of";"";"";"";"";""
+"TEST-013/novice";"DNS_SPOOFING";"novice";"T1557.004";"### SIMPLE EXPLANATION
+
+**MITRE ATT&CK:** Adversary-in-the-Middle: DNS Spoofing (T1557.004)
+**MITRE Category:** Credential Access
+
+**Summary:** Think of this like a thief faking IDs at airport checkpoints. The system detected DOD-spooking NIC.
+
+**Impact:** It could disrupt services or affect devices. MITRE ATT&CK catalogs this as Adversary-in-the-Middle: DNS Spokeing.
+
+**Response and Action:** Report it immediately to the IT team. The MITRE Tactic is Credential Access.
+
+**Next Step:** Review the MITRE Technique: Adversary-in-the-Middle: DNS Spokeing.
+
+**Remediation:** Keep up IoT security by blocking known DNS spoofing sources.
+
+**Reference:** https://attack.mitre.org/techniques/T1557/004/
+
+**NIST Response:** Security review and classification should be conducted regularly.
+
+* * *
+
+**Alternative Summaries:**
+* Like a fake ID at airports.
+* Potential service interference or device attacks.
+* MITRE Attack: Adversary-in-the-Middle: DNS Spokeing.
+* Watch for service disruptions or device attacks.
+* Prevent known DNS spoofing sources.
+
+**Other Context:** Treat the incident report like";"";"";"";"";""
+"TEST-009/novice";"DDOS-SLOWLORIS";"novice";"T1499.002";"### SIMPLE EXPLANATION
+
+**MITRE ATT&CK:** Endpoint Denial of Service: Service Exhaustion Flood (T1499.002)
+**MITRE Category:** Impact
+
+**Summary:** Think of this like thousands of prank callers blocking a phone line. The system detected DDOS-SLOWLORIS, part of DDoS and MITRE technique T1499.002.
+
+**Impact:** It could disrupt services or affect devices. MITRE ATT&CK catalogs this as Endpoint Denial of Service: Service Exhaustion Flood.
+
+**Response and Action:** Report it immediately to the IT team. The unit should be fixed quickly. Coordinate response with the rest of the perimeter.
+
+**Action:** Keep monitoring Infrastructure and IoT networks for similar threats. Contain attack plans and test recovery routines.
+
+**Followup:** MITRE ATT&CK tracks this as Endpoint Denial of Service: Service Exhaustion Flood. Report it immediately to the IT team.
+
+**Remediation:** Coordinate containment and restoration of service under control. Monitor the same periodically.
+
+**Post-Incident:** Update the playbook and review continuity plans.
+
+**Updates:** MITRE ATT&CK updated.
+
+**Classification:** DDoS and MITRE T1499.002.
+
+**Notes:** This";"";"";"";"";""
+"TEST-001/expert";"BENIGN";"expert";"NONE";"### INCIDENT ANALYSIS (NIST SP 800-61)
+
+**MITRE ATT&CK:** N/A (benign traffic)
+**Classification:** BENIGN
+
+**Summary:** Think of this like being caught red-handed. The system detected class A against the known benign trafficsuite.
+
+**Impact:** It could disrupt services or affect devices. MITRE ATT&CK catalogs this as N/A.
+
+**Response and Action:** Report it immediately to the IT team. Then coordinate containment and recovery with the SOC.
+
+**Containment and Recovery:** Isolation and containment under control. Restore service under monitoring. Coordinate containment with the SOC using the MITRE ATT&CK decription.
+
+**Post-Incident Analysis:** Close all connection and update firmware. Then review shipment logs for unusual activity.
+
+**Classification:** BENIGN
+
+**To the SOC:** Keep an eye on this. Containment is our first priority. Once contained, restore service under monitoring. Post-incident analysis is next.
+
+**Reference:** https://www.mitre.org/attack/dtn/
+
+**NIST SP 800-61:** Traffic segmentation and filtering were not used.
+
+**Credit:** <|system|>";"";"";"";"";""

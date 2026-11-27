@@ -1,0 +1,52 @@
+{
+  "architecture": {
+    "blockchain_replicas": 5,
+    "communication": "Redis only",
+    "containers": 9,
+    "services": [
+      "redis",
+      "agent-esp32",
+      "agent-rpizero",
+      "agent-rpi3",
+      "agent-jetson",
+      "agent-gateway",
+      "aggregator",
+      "llm-reporter",
+      "dashboard"
+    ]
+  },
+  "byzantine_agents": {
+    "jetson": {
+      "attack": "signflip",
+      "start_round": 4
+    }
+  },
+  "consensus": {
+    "aggregation": "ACCEPT-support \u00d7 trust, normalized",
+    "majority": 3,
+    "trust_threshold": 0.2
+  },
+  "observed_results": {
+    "chain_integrity_ok": true,
+    "copies_identical": true,
+    "final_mean_local_f1": 0.912171405551758,
+    "jetson_exclusion_round": 9,
+    "llm_reports": 4,
+    "mitre_ids": [
+      "T1499"
+    ],
+    "tamper_detected": true
+  },
+  "references": [
+    "Wooldridge (2009), An Introduction to MultiAgent Systems",
+    "Nakamoto (2008), Bitcoin: A Peer-to-Peer Electronic Cash System",
+    "McMahan et al. (2017), Communication-Efficient Learning of Deep Networks from Decentralized Data",
+    "Blanchard et al. (2017), Machine Learning with Adversaries: Byzantine Tolerant Gradient Descent"
+  ],
+  "rounds": 10,
+  "seed": 42,
+  "trust": {
+    "penalty": 0.15,
+    "reward": 0.05
+  }
+}

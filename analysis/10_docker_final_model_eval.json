@@ -1,0 +1,163 @@
+{
+  "description": "Modele sequentiel du runtime Docker (classe MSCNN_BiLSTM_Attention de docker/agent/model.py), modele global final du run Docker/Besu 10 rounds, evalue a posteriori sur TEST.",
+  "evaluated_at": "2026-10-04T11:44:02.685247+00:00",
+  "model_class": "docker/agent/model.py::MSCNN_BiLSTM_Attention",
+  "model_dims": {
+    "input_dim": 39,
+    "seq_len": 15,
+    "n_classes": 34
+  },
+  "n_parameters": 241891,
+  "weights_file": "docker/output/aggregator/final_global_model.pth",
+  "weights_sha256": "28576474b0117aeefda74b4862b70b0a91fd9c11d2f533d37785752fcf9c85fd",
+  "load_state_dict_strict": true,
+  "test_set": {
+    "X": "data/processed/X_test.pkl",
+    "y": "data/processed/y_test.pkl",
+    "n_windows": 23136,
+    "x_test_sha256": "57a25d74693903e4abd8fe27dae21cf565dd87bd5b6127cd098cfdb4dd88d98e",
+    "y_test_sha256": "3054b5b31f8a4abafc9fc291257a72c9b0bf6b671eda36a05686b51d68dec5af"
+  },
+  "test_accuracy_pct": 94.0569,
+  "test_f1_macro": 0.7592,
+  "test_f1_weighted": 0.9392,
+  "f1_per_class": {
+    "BACKDOOR_MALWARE": {
+      "f1": 0.0,
+      "support": 1
+    },
+    "BENIGN": {
+      "f1": 0.9886,
+      "support": 784
+    },
+    "BROWSERHIJACKING": {
+      "f1": 0.4,
+      "support": 3
+    },
+    "COMMANDINJECTION": {
+      "f1": 0.0,
+      "support": 2
+    },
+    "DDOS-ACK_FRAGMENTATION": {
+      "f1": 1.0,
+      "support": 204
+    },
+    "DDOS-HTTP_FLOOD": {
+      "f1": 1.0,
+      "support": 19
+    },
+    "DDOS-ICMP_FLOOD": {
+      "f1": 0.9998,
+      "support": 2670
+    },
+    "DDOS-ICMP_FRAGMENTATION": {
+      "f1": 1.0,
+      "support": 321
+    },
+    "DDOS-PSHACK_FLOOD": {
+      "f1": 1.0,
+      "support": 2000
+    },
+    "DDOS-RSTFINFLOOD": {
+      "f1": 1.0,
+      "support": 1764
+    },
+    "DDOS-SLOWLORIS": {
+      "f1": 1.0,
+      "support": 14
+    },
+    "DDOS-SYNONYMOUSIP_FLOOD": {
+      "f1": 0.8473,
+      "support": 1634
+    },
+    "DDOS-SYN_FLOOD": {
+      "f1": 0.7603,
+      "support": 2020
+    },
+    "DDOS-TCP_FLOOD": {
+      "f1": 0.8855,
+      "support": 1938
+    },
+    "DDOS-UDP_FLOOD": {
+      "f1": 0.9954,
+      "support": 2394
+    },
+    "DDOS-UDP_FRAGMENTATION": {
+      "f1": 1.0,
+      "support": 203
+    },
+    "DICTIONARYBRUTEFORCE": {
+      "f1": 0.9231,
+      "support": 7
+    },
+    "DNS_SPOOFING": {
+      "f1": 0.976,
+      "support": 123
+    },
+    "DOS-HTTP_FLOOD": {
+      "f1": 1.0,
+      "support": 50
+    },
+    "DOS-SYN_FLOOD": {
+      "f1": 0.883,
+      "support": 1174
+    },
+    "DOS-TCP_FLOOD": {
+      "f1": 0.8509,
+      "support": 1344
+    },
+    "DOS-UDP_FLOOD": {
+      "f1": 0.9941,
+      "support": 1890
+    },
+    "MIRAI-GREETH_FLOOD": {
+      "f1": 0.9887,
+      "support": 709
+    },
+    "MIRAI-GREIP_FLOOD": {
+      "f1": 0.9851,
+      "support": 539
+    },
+    "MIRAI-UDPPLAIN": {
+      "f1": 1.0,
+      "support": 631
+    },
+    "MITM-ARPSPOOFING": {
+      "f1": 0.9734,
+      "support": 207
+    },
+    "RECON-HOSTDISCOVERY": {
+      "f1": 0.9495,
+      "support": 95
+    },
+    "RECON-OSSCAN": {
+      "f1": 0.7317,
+      "support": 69
+    },
+    "RECON-PINGSWEEP": {
+      "f1": 0.0,
+      "support": 1
+    },
+    "RECON-PORTSCAN": {
+      "f1": 0.7103,
+      "support": 55
+    },
+    "SQLINJECTION": {
+      "f1": 0.0,
+      "support": 2
+    },
+    "UPLOADING_ATTACK": {
+      "f1": 0.0,
+      "support": 1
+    },
+    "VULNERABILITYSCAN": {
+      "f1": 0.9703,
+      "support": 267
+    },
+    "XSS": {
+      "f1": 0.0,
+      "support": 1
+    }
+  },
+  "n_classes_f1_zero": 6
+}

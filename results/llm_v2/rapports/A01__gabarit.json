@@ -1,0 +1,19 @@
+{
+ "alerte": "A01",
+ "type": "gabarit",
+ "texte": "DETECT\n- Detected class: XSS, model confidence 34.1%.\n- Decisive features (SHAP, this window): HTTPS (SHAP +0.0261, value 1.645); Number (SHAP -0.0202, value -3.605); HTTP (SHAP -0.0166, value 0.1711); AVG (SHAP +0.0165, value 0.6749); Rate (SHAP +0.0157, value -0.6873).\n- Temporal focus: T9 of 15 (attention).\n- ATT&CK context (not an attribution): T1189 - Drive-by Compromise (Initial Access).\n- FIX3 traceability: input model of the FIX3 runs (1att_bruit_gaussien_r1, 2att_collusion_r1, 1att_sign_flip_r1) Round: 1 Global model hash (prefix): 54ef99701dab6534 Ledger block hash (prefix): not available Besu anchoring: not available for this model hash\n\nRESPOND\n- Isolate or rate-limit the source of the flagged traffic and preserve the window for analysis.\n- Confirm the alert with the network team before any blocking rule is made permanent.\n\nRECOVER\n- Restore normal service once the traffic returns to its baseline and monitor for recurrence.\n- Record the alert, the evidence above and the model hash in the incident log.",
+ "controle": {
+  "conforme": true,
+  "conforme_mitre": true,
+  "ids_cites": [
+   "T1189"
+  ],
+  "sections": [
+   "DETECT",
+   "RESPOND",
+   "RECOVER"
+  ],
+  "motifs": []
+ },
+ "empreinte_entree": "4ac8c127ea3b326fa79bce5798a213be33a7b2ddfffa40417348d4647e894d66"
+}
